@@ -374,6 +374,7 @@ def main():
         "device": "MacBook Pro（Apple Silicon，macOS）",
         "login_items": LOGIN_ITEMS,
         "overrides_updated": (ov or {}).get("updated"),
+        "site": (ov or {}).get("site") or {},
         "totals": {"count": len(visible), "size": size_text(total_kb),
                    "mas": kinds["App Store"], "github": kinds["GitHub"], "official": kinds["官方网站"]},
         "apps": apps,

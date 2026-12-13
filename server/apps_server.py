@@ -128,7 +128,9 @@ def merged_apps():
         "github": sum(1 for a in vis if a.get("source_kind") == "GitHub"),
         "official": sum(1 for a in vis if a.get("source_kind") == "官方网站"),
     }
-    base["overrides_updated"] = read_json(OVERRIDES, {}).get("updated")
+    ov_all = read_json(OVERRIDES, {})
+    base["site"] = ov_all.get("site") or {}
+    base["overrides_updated"] = ov_all.get("updated")
     return base
 
 
@@ -301,16 +303,24 @@ class Handler(BaseHTTPRequestHandler):
                     patch["hidden"] = bool(v["hidden"])
                 if patch:
                     clean[str(k)[:200]] = patch
+            site = {}
+            raw_site = d.get("site")
+            if isinstance(raw_site, dict):
+                for f in ("check_title", "check_desc", "check_cmd"):
+                    v = raw_site.get(f)
+                    if isinstance(v, str) and v.strip():
+                        site[f] = v.strip()[:600]
             payload = {
                 "updated": time.strftime("%Y-%m-%dT%H:%M:%S"),
                 "by": self.session_user(),
                 "items": clean,
+                "site": site,
             }
             try:
                 write_atomic(OVERRIDES, json.dumps(payload, ensure_ascii=False, indent=1))
             except Exception as exc:
                 return self.send_json(500, {"error": "写入失败: %s" % exc})
-            return self.send_json(200, {"ok": True, "count": len(clean), "updated": payload["updated"]})
+            return self.send_json(200, {"ok": True, "count": len(clean), "site": len(site), "updated": payload["updated"]})
 
         self.send(404, "not found", "text/plain; charset=utf-8")
 

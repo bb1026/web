@@ -154,8 +154,8 @@
     </div>
 
     <div class="checker" id="checker" hidden>
-      <div class="ci">🧪 检查我这台电脑</div>
-      <div class="ct">在这台 Mac 的「终端」里粘一行命令，直接读出本机 <code>/Applications</code> 与清单的差异：哪些没装、哪些能升级、哪些清单没收。只读 Info.plist，不下载、不安装。</div>
+      <div class="ci" id="checkTitle">🧪 检查我这台电脑</div>
+      <div class="ct" id="checkDesc">在这台 Mac 的「终端」里粘一行命令，直接读出本机 <code>/Applications</code> 与清单的差异：哪些没装、哪些能升级、哪些清单没收。只读 Info.plist，不下载、不安装。</div>
       <div class="cmdline">
         <code id="checkCmd">curl -fsSL https://8004-agrgtoy6ce2hxecbbxubsknsay.instabox.tech/check.sh | bash</code>
         <button class="btn-line" id="copyCheck">复制命令</button>
@@ -353,6 +353,10 @@
         document.getElementById("s-count").textContent = t.count + " 个";
         document.getElementById("s-size").textContent = t.size;
         document.getElementById("s-src").innerHTML = `<small>App Store ${t.mas} · GitHub ${t.github} · 官网 ${t.official}</small>`;
+        const site = DATA.site || {};
+        if (site.check_title) document.getElementById("checkTitle").textContent = site.check_title;
+        if (site.check_desc) document.getElementById("checkDesc").textContent = site.check_desc;
+        if (site.check_cmd) document.getElementById("checkCmd").textContent = site.check_cmd;
         document.title = `软件备份（${t.count} 个应用）`;
         if (DATA.login_items) {
           const el = document.getElementById("login");

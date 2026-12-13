@@ -8,22 +8,27 @@
       :root { --bg:#f6f5f3; --card:#fff; --text:#2f2f2f; --sub:#77716a; --line:#e4e0da; --brand:#8B7355; }
       * { box-sizing: border-box; }
       body { margin:0 auto; max-width:980px; padding:14px 14px 110px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.55; }
-      .top { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+      .top { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
       .top h1 { font-size:19px; margin:0; }
       .sp { flex:1; }
       .btn { border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:9px; padding:7px 12px; font-size:13px; cursor:pointer; text-decoration:none; }
       .btn.primary { background:var(--brand); color:#fff; border-color:var(--brand); font-weight:600; }
       .btn.ghost { color:var(--sub); }
-      .bar { display:flex; gap:8px; margin:10px 0 14px; flex-wrap:wrap; }
-      .search { flex:1 1 200px; padding:9px 12px; border:1px solid var(--line); border-radius:9px; font-size:14px; background:var(--card); }
       .hint { font-size:12px; color:var(--sub); }
-      .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; }
-      .card.dim { opacity:.55; }
+      .bar { display:flex; gap:8px; margin:10px 0 14px; flex-wrap:wrap; align-items:center; }
+      .search { flex:1 1 180px; padding:9px 12px; border:1px solid var(--line); border-radius:9px; font-size:14px; background:var(--card); }
+      .card { background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:10px; overflow:hidden; }
+      .card.dim { opacity:.6; }
       .card.touched { border-color:color-mix(in srgb, var(--brand) 45%, var(--line)); }
-      .c-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
-      .c-top b { font-size:15px; }
+      .card.open { box-shadow:0 2px 8px rgba(0,0,0,.04); }
+      .c-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:11px 14px; cursor:pointer; user-select:none; }
+      .c-head b { font-size:15px; }
+      .c-head .caret { margin-left:auto; color:var(--sub); font-size:12px; transition:transform .15s; }
+      .card.open .caret { transform:rotate(90deg); }
       .pill { font-size:11px; padding:2px 7px; border-radius:6px; background:#efece7; color:var(--sub); }
-      .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; }
+      .c-body { padding:0 14px 13px; display:none; }
+      .card.open .c-body { display:block; }
+      .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; border-top:1px dashed var(--line); padding-top:11px; }
       @media (max-width:680px){ .grid { grid-template-columns:1fr; } }
       label { display:block; font-size:12px; color:var(--sub); margin-bottom:3px; }
       input[type=text], input[type=url], textarea, select {
@@ -31,9 +36,9 @@
         background:#fff; color:var(--text); font-size:13.5px; font-family:inherit; outline:none;
       }
       input:focus, textarea:focus, select:focus { border-color:var(--brand); }
-      textarea { min-height:74px; resize:vertical; line-height:1.6; }
+      textarea { min-height:70px; resize:vertical; line-height:1.6; }
       .full { grid-column:1 / -1; }
-      .row-act { display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+      .row-act { display:flex; gap:8px; align-items:center; margin-top:9px; flex-wrap:wrap; }
       .switch { display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--sub); }
       .savebar { position:fixed; left:0; right:0; bottom:0; background:rgba(255,255,255,.96); border-top:1px solid var(--line); padding:10px 14px; display:flex; gap:10px; align-items:center; backdrop-filter:blur(8px); }
       .savebar .msg { font-size:13px; color:var(--brand); }
@@ -50,13 +55,16 @@
       <span class="pill" id="who">—</span>
       <button class="btn" id="logout">退出</button>
     </div>
-    <div class="hint">与 8000 状态页同一套账号密码。可改名称、分类、功能说明、功能要点、链接、备注，或隐藏应用；保存后公开页立即生效，下次本地扫描也会合并进 md 与备份。</div>
+    <div class="hint">与 8000 状态页同一套账号密码。可改页面文案、应用功能与链接，勾选「隐藏」可下架；保存后公开页立即生效，下次本地扫描会合并进 md 与备份。</div>
 
     <div class="bar">
       <input class="search" id="q" type="search" placeholder="筛选应用…" />
+      <button class="btn" id="expandAll">展开全部</button>
+      <button class="btn" id="collapseAll">收起全部</button>
       <span class="hint" id="stat"></span>
     </div>
 
+    <div id="siteCard"></div>
     <div id="list"></div>
 
     <div class="savebar">
@@ -69,13 +77,17 @@
 
     <script>
       const CATS = ["办公与文档", "开发与 AI", "社交与娱乐", "系统工具", "浏览器与下载", "虚拟机"];
-      let APPS = [], OV = {}, Q = "", isDirty = false;
+      const DEF_SITE = {
+        check_title: "🧪 检查我这台电脑",
+        check_desc: "在这台 Mac 的「终端」里粘一行命令，直接读出本机 /Applications 与清单的差异：哪些没装、哪些能升级、哪些清单没收。只读 Info.plist，不下载、不安装。",
+        check_cmd: "curl -fsSL https://8004-agrgtoy6ce2hxecbbxubsknsay.instabox.tech/check.sh | bash",
+      };
+      let APPS = [], OV = {}, SITE = {}, Q = "", isDirty = false;
 
       const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
       const keyOf = (a) => a.id || a.bundle_id || a.name;
       const toast = (t) => { const el = document.getElementById("toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1800); };
       const dirty = (v) => { isDirty = v; document.getElementById("msg").textContent = v ? "有未保存的修改" : ""; };
-
       const FIELDS = ["name", "category", "desc", "note", "url"];
 
       function pget(a, f) {
@@ -86,7 +98,23 @@
         return p[f] ?? a[f] ?? "";
       }
 
+      function siteCard() {
+        const v = (f) => SITE[f] ?? DEF_SITE[f];
+        document.getElementById("siteCard").innerHTML = `<div class="card open" id="sc">
+          <div class="c-head" data-toggle="sc"><b>页面文案 · 检查我这台电脑</b><span class="pill">站点设置</span><span class="caret">▸</span></div>
+          <div class="c-body">
+            <div class="grid">
+              <div><label>标题</label><input type="text" data-site="check_title" value="${esc(v("check_title"))}" /></div>
+              <div class="full"><label>说明文字</label><textarea data-site="check_desc">${esc(v("check_desc"))}</textarea></div>
+              <div class="full"><label>命令（页面显示与一键复制的内容）</label><input type="text" data-site="check_cmd" value="${esc(v("check_cmd"))}" /></div>
+            </div>
+            <div class="row-act"><span class="hint">留空保存即恢复默认文案</span></div>
+          </div>
+        </div>`;
+      }
+
       function draw() {
+        siteCard();
         const pool = APPS.filter((a) => !Q || [pget(a, "name"), pget(a, "desc"), pget(a, "category"), (pget(a, "features") || []).join(" ")].join(" ").toLowerCase().includes(Q));
         document.getElementById("stat").textContent = `共 ${APPS.length} 个，显示 ${pool.length} 个`;
         if (!pool.length) { document.getElementById("list").innerHTML = '<p class="empty">没有匹配的应用</p>'; return; }
@@ -95,28 +123,51 @@
           const hidden = pget(a, "hidden");
           const touched = !!OV[k] && Object.keys(OV[k]).length;
           return `<div class="card${hidden ? " dim" : ""}${touched ? " touched" : ""}" data-k="${esc(k)}">
-            <div class="c-top">
+            <div class="c-head" data-toggle="${esc(k)}">
               <b>${esc(pget(a, "name"))}</b>
               <span class="pill">v${esc(a.version)}</span>
               <span class="pill">${esc(a.source_kind)}</span>
-              <span class="pill">${esc(a.bundle_id || "")}</span>
+              ${hidden ? '<span class="pill">已隐藏</span>' : ""}
+              ${touched ? '<span class="pill">已修改</span>' : ""}
+              <span class="caret">▸</span>
             </div>
-            <div class="grid">
-              <div><label>显示名</label><input type="text" data-f="name" value="${esc(pget(a, "name"))}" /></div>
-              <div><label>分类</label><select data-f="category">${CATS.map((c) => `<option${c === pget(a, "category") ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
-              <div class="full"><label>一句话功能</label><input type="text" data-f="desc" value="${esc(pget(a, "desc"))}" /></div>
-              <div class="full"><label>功能要点（每行一条，最多 6 条）</label><textarea data-f="features">${esc((pget(a, "features") || []).join("\n"))}</textarea></div>
-              <div class="full"><label>官网 / 仓库页链接</label><input type="url" data-f="url" value="${esc(pget(a, "url"))}" /></div>
-              <div class="full"><label>安装包直链（可选，填了会替换“一键安装”的下载地址）</label><input type="url" data-f="install_url" value="${esc(pget(a, "install_url"))}" placeholder="${esc((a.install && a.install.url) || "")}" /></div>
-              <div class="full"><label>备注</label><input type="text" data-f="note" value="${esc(pget(a, "note"))}" /></div>
-            </div>
-            <div class="row-act">
-              <label class="switch"><input type="checkbox" data-f="hidden" ${hidden ? "checked" : ""} /> 在公开页面隐藏</label>
-              <span class="sp"></span>
-              <button class="btn ghost" data-reset="${esc(k)}">恢复默认</button>
+            <div class="c-body">
+              <div class="grid">
+                <div><label>显示名</label><input type="text" data-f="name" value="${esc(pget(a, "name"))}" /></div>
+                <div><label>分类</label><select data-f="category">${CATS.map((c) => `<option${c === pget(a, "category") ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+                <div class="full"><label>一句话功能</label><input type="text" data-f="desc" value="${esc(pget(a, "desc"))}" /></div>
+                <div class="full"><label>功能要点（每行一条，最多 6 条）</label><textarea data-f="features">${esc((pget(a, "features") || []).join("\n"))}</textarea></div>
+                <div class="full"><label>官网 / 仓库页链接</label><input type="url" data-f="url" value="${esc(pget(a, "url"))}" /></div>
+                <div class="full"><label>安装包直链（可选，留空沿用清单里的地址）</label><input type="url" data-f="install_url" value="${esc(pget(a, "install_url"))}" placeholder="${esc((a.install && a.install.url) || "")}" /></div>
+                <div class="full"><label>备注</label><input type="text" data-f="note" value="${esc(pget(a, "note"))}" /></div>
+              </div>
+              <div class="row-act">
+                <label class="switch"><input type="checkbox" data-f="hidden" ${hidden ? "checked" : ""} /> 在公开页面隐藏</label>
+                <span class="sp"></span>
+                <button class="btn ghost" data-reset="${esc(k)}">恢复默认</button>
+              </div>
             </div>
           </div>`;
         }).join("");
+      }
+
+      // 展开 / 收起（记忆哪个卡片打开）
+      const openK = new Set();
+      document.addEventListener("click", (e) => {
+        const t = e.target.closest("[data-toggle]");
+        if (!t) return;
+        const k = t.dataset.toggle;
+        const card = t.closest(".card");
+        if (!card) return;
+        if (openK.has(k)) { openK.delete(k); card.classList.remove("open"); }
+        else { openK.add(k); card.classList.add("open"); }
+      });
+
+      function syncOpenState() {
+        document.querySelectorAll(".card").forEach((c) => {
+          const k = c.dataset.k || (c.id === "sc" ? "sc" : "");
+          if (k && openK.has(k)) c.classList.add("open");
+        });
       }
 
       function setField(a, f, val) {
@@ -127,7 +178,9 @@
         else p[f] = val;
       }
 
-      document.getElementById("list").addEventListener("input", (e) => {
+      document.addEventListener("input", (e) => {
+        const st = e.target.dataset.site;
+        if (st) { SITE[st] = e.target.value; dirty(true); return; }
         const card = e.target.closest(".card");
         const f = e.target.dataset.f;
         if (!card || !f) return;
@@ -140,7 +193,7 @@
         dirty(true);
       });
 
-      document.getElementById("list").addEventListener("change", (e) => {
+      document.addEventListener("change", (e) => {
         if (e.target.dataset.f === "category") {
           const card = e.target.closest(".card");
           const a = APPS.find((x) => keyOf(x) === card.dataset.k);
@@ -150,11 +203,14 @@
         }
       });
 
-      document.getElementById("list").addEventListener("click", (e) => {
+      document.addEventListener("click", (e) => {
         const k = e.target.dataset.reset;
         if (!k) return;
         delete OV[k];
         draw();
+        syncOpenState();
+        const card = document.querySelector(`.card[data-k="${CSS.escape(k)}"]`);
+        if (card) card.classList.add("open");
         dirty(true);
         toast("已恢复默认值（保存后生效）");
       });
@@ -174,10 +230,14 @@
           if (typeof p.install_url === "string" && p.install_url.trim()) patch.install_url = p.install_url.trim();
           if (Object.keys(patch).length) items[k] = patch;
         });
-        const r = await fetch("./api/overrides", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items }) });
+        const site = {};
+        ["check_title", "check_desc", "check_cmd"].forEach((f) => {
+          if (typeof SITE[f] === "string" && SITE[f].trim() && SITE[f].trim() !== DEF_SITE[f]) site[f] = SITE[f].trim();
+        });
+        const r = await fetch("./api/overrides", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items, site }) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) { toast(j.error || "保存失败"); return; }
-        toast(`已保存 ${j.count || 0} 处修改`);
+        toast(`已保存 ${j.count || 0} 处应用修改${j.site ? "、" + j.site + " 处文案" : ""}`);
         await load(true);
       }
 
@@ -188,13 +248,26 @@
         ]);
         APPS = apps.apps || [];
         OV = JSON.parse(JSON.stringify((ov && ov.items) || {}));
+        SITE = JSON.parse(JSON.stringify((ov && ov.site) || {}));
         document.getElementById("ovtime").textContent = ov.updated ? "覆盖保存于 " + ov.updated : "";
         draw();
-        if (!silent) dirty(false);
-        else dirty(false);
+        syncOpenState();
+        dirty(false);
       }
 
-      document.getElementById("q").addEventListener("input", (e) => { Q = e.target.value.trim().toLowerCase(); draw(); });
+      document.getElementById("q").addEventListener("input", (e) => { Q = e.target.value.trim().toLowerCase(); draw(); syncOpenState(); });
+      document.getElementById("expandAll").addEventListener("click", () => {
+        openK.clear();
+        document.querySelectorAll(".card").forEach((c) => {
+          c.classList.add("open");
+          if (c.dataset.k) openK.add(c.dataset.k);
+        });
+        openK.add("sc");
+      });
+      document.getElementById("collapseAll").addEventListener("click", () => {
+        openK.clear();
+        document.querySelectorAll(".card").forEach((c) => c.classList.remove("open"));
+      });
       document.getElementById("save").addEventListener("click", save);
       document.getElementById("logout").addEventListener("click", async () => { await fetch("./api/logout", { method: "POST" }); location.reload(); });
       window.addEventListener("beforeunload", (e) => { if (isDirty) { e.preventDefault(); e.returnValue = ""; } });
