@@ -281,6 +281,45 @@ def load_old():
     return {"apps": [], "changes": [], "removed": []}
 
 
+def fetch_overrides():
+    """读取云电脑后台保存的覆盖项（公开只读接口）。"""
+    import urllib.request
+    try:
+        url = SERVER_PAGE.rstrip("/") + "/api/overrides"
+        with urllib.request.urlopen(url, timeout=20) as r:
+            return json.loads(r.read().decode())
+    except Exception:
+        return {"items": {}}
+
+
+def apply_overrides(apps, ov):
+    items = (ov or {}).get("items") or {}
+    hit = 0
+    for a in apps:
+        p = items.get(a["id"]) or items.get(a.get("bundle_id") or "") or {}
+        if not p:
+            continue
+        hit += 1
+        for f in ("name", "category", "desc", "note", "version"):
+            if isinstance(p.get(f), str) and p[f].strip():
+                a[f] = p[f].strip()
+        if isinstance(p.get("url"), str) and p["url"].strip():
+            a["url"] = p["url"].strip()
+            if a.get("install", {}).get("mode") == "page":
+                a["install"]["open_url"] = a["url"]
+        if isinstance(p.get("features"), list) and p["features"]:
+            a["features"] = p["features"]
+        if p.get("install_url"):
+            u = p["install_url"].strip()
+            a["install"].update({"url": u,
+                                 "mode": "dmg" if u.lower().endswith((".dmg", ".zip", ".tgz")) else "page",
+                                 "cmd": (f'curl -L "{u}" -o /tmp/pkg.dmg && open /tmp/pkg.dmg'
+                                         if u.lower().endswith(".dmg") else "")})
+        if "hidden" in p:
+            a["hidden"] = bool(p["hidden"])
+    return hit
+
+
 def main():
     date = today_str()
     push = "--push" in sys.argv
@@ -295,6 +334,8 @@ def main():
         old_map[x.get("id") or x.get("bundle_id") or x.get("name")] = x
 
     apps = enrich(scan(), cache, fast)
+    ov = fetch_overrides()
+    ov_hits = apply_overrides(apps, ov)
 
     changes = old.get("changes", [])[:]
     removed = old.get("removed", [])
@@ -322,13 +363,15 @@ def main():
             if name not in removed_names:
                 removed.append({"date": date, "name": name, "version": x.get("version", "—")})
 
-    total_kb = sum(a["size_kb"] for a in apps)
-    kinds = {k: sum(1 for a in apps if a["source_kind"] == k) for k in ("App Store", "GitHub", "官方网站")}
+    visible = [a for a in apps if not a.get("hidden")]
+    total_kb = sum(a["size_kb"] for a in visible)
+    kinds = {k: sum(1 for a in visible if a["source_kind"] == k) for k in ("App Store", "GitHub", "官方网站")}
     data = {
         "updated": date,
         "device": "MacBook Pro（Apple Silicon，macOS）",
         "login_items": LOGIN_ITEMS,
-        "totals": {"count": len(apps), "size": size_text(total_kb),
+        "overrides_updated": (ov or {}).get("updated"),
+        "totals": {"count": len(visible), "size": size_text(total_kb),
                    "mas": kinds["App Store"], "github": kinds["GitHub"], "official": kinds["官方网站"]},
         "apps": apps,
         "changes": changes,
@@ -366,7 +409,7 @@ def write_md(d):
     L.append(f"| 开机登录项 | {d['login_items']} |")
     L.append("\n---\n")
     for c in CATS:
-        items = [a for a in d["apps"] if a["category"] == c]
+        items = [a for a in d["apps"] if a["category"] == c and not a.get("hidden")]
         items.sort(key=lambda x: -x["size_kb"])
         cap = sum(a["size_kb"] for a in items)
         L.append(f"## {c}（约 {size_text(cap)}）\n")
@@ -449,6 +492,14 @@ def push_server(d):
         if os.path.exists(chk):
             run(f"cat > {SERVER_DIR}/check.sh.tmp && mv {SERVER_DIR}/check.sh.tmp {SERVER_DIR}/check.sh && chmod 644 {SERVER_DIR}/check.sh",
                 open(chk, encoding="utf-8").read())
+        extras = [(os.path.join(WEB, "server", "apps_server.py"), "server.py"),
+                  (os.path.join(WEB, "admin.html"), "admin.html"),
+                  (os.path.join(WEB, "admin-login.html"), "admin-login.html")]
+        for src, dst in extras:
+            if os.path.exists(src):
+                run(f"cat > {SERVER_DIR}/{dst}.tmp && mv {SERVER_DIR}/{dst}.tmp {SERVER_DIR}/{dst} && chmod 644 {SERVER_DIR}/{dst}",
+                    open(src, encoding="utf-8").read())
+        run("python3 -m py_compile %s/server.py && (sudo -n systemctl restart muse-apps 2>/dev/null || systemctl restart muse-apps)" % SERVER_DIR)
         run("systemctl is-active --quiet muse-apps || (systemctl daemon-reload; systemctl enable --now muse-apps)")
         print(f"云电脑已同步：{SERVER_PAGE}（{d['updated']}，{len(d['apps'])} 个应用）")
     except Exception as e:
@@ -458,7 +509,8 @@ def push_server(d):
 def git_push(date):
     def run(*a):
         return subprocess.run(a, cwd=WEB, capture_output=True, text=True)
-    run("git", "add", "json/apps.json", "pages/apps.html", "scripts/sync_apps.py", "index.html", "sitemap.xml", "check.sh")
+    run("git", "add", "json/apps.json", "pages/apps.html", "scripts/sync_apps.py", "index.html", "sitemap.xml", "check.sh",
+        "admin.html", "admin-login.html", "server/apps_server.py")
     st = run("git", "status", "--porcelain")
     if not st.stdout.strip():
         print("无改动，跳过提交")

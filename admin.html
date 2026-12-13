@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>后台 · 软件清单编辑</title>
+    <style>
+      :root { --bg:#f6f5f3; --card:#fff; --text:#2f2f2f; --sub:#77716a; --line:#e4e0da; --brand:#8B7355; }
+      * { box-sizing: border-box; }
+      body { margin:0 auto; max-width:980px; padding:14px 14px 110px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.55; }
+      .top { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+      .top h1 { font-size:19px; margin:0; }
+      .sp { flex:1; }
+      .btn { border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:9px; padding:7px 12px; font-size:13px; cursor:pointer; text-decoration:none; }
+      .btn.primary { background:var(--brand); color:#fff; border-color:var(--brand); font-weight:600; }
+      .btn.ghost { color:var(--sub); }
+      .bar { display:flex; gap:8px; margin:10px 0 14px; flex-wrap:wrap; }
+      .search { flex:1 1 200px; padding:9px 12px; border:1px solid var(--line); border-radius:9px; font-size:14px; background:var(--card); }
+      .hint { font-size:12px; color:var(--sub); }
+      .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; }
+      .card.dim { opacity:.55; }
+      .card.touched { border-color:color-mix(in srgb, var(--brand) 45%, var(--line)); }
+      .c-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+      .c-top b { font-size:15px; }
+      .pill { font-size:11px; padding:2px 7px; border-radius:6px; background:#efece7; color:var(--sub); }
+      .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; }
+      @media (max-width:680px){ .grid { grid-template-columns:1fr; } }
+      label { display:block; font-size:12px; color:var(--sub); margin-bottom:3px; }
+      input[type=text], input[type=url], textarea, select {
+        width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px;
+        background:#fff; color:var(--text); font-size:13.5px; font-family:inherit; outline:none;
+      }
+      input:focus, textarea:focus, select:focus { border-color:var(--brand); }
+      textarea { min-height:74px; resize:vertical; line-height:1.6; }
+      .full { grid-column:1 / -1; }
+      .row-act { display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+      .switch { display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--sub); }
+      .savebar { position:fixed; left:0; right:0; bottom:0; background:rgba(255,255,255,.96); border-top:1px solid var(--line); padding:10px 14px; display:flex; gap:10px; align-items:center; backdrop-filter:blur(8px); }
+      .savebar .msg { font-size:13px; color:var(--brand); }
+      .toast { position:fixed; left:50%; top:22%; transform:translateX(-50%); background:#2f2f2f; color:#fff; padding:10px 16px; border-radius:10px; font-size:13.5px; opacity:0; pointer-events:none; transition:.2s; z-index:99; }
+      .toast.show { opacity:1; }
+      .empty { text-align:center; color:var(--sub); padding:40px 0; }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <h1>软件清单 · 后台</h1>
+      <span class="sp"></span>
+      <a class="btn ghost" href="./">← 返回站点</a>
+      <span class="pill" id="who">—</span>
+      <button class="btn" id="logout">退出</button>
+    </div>
+    <div class="hint">与 8000 状态页同一套账号密码。可改名称、分类、功能说明、功能要点、链接、备注，或隐藏应用；保存后公开页立即生效，下次本地扫描也会合并进 md 与备份。</div>
+
+    <div class="bar">
+      <input class="search" id="q" type="search" placeholder="筛选应用…" />
+      <span class="hint" id="stat"></span>
+    </div>
+
+    <div id="list"></div>
+
+    <div class="savebar">
+      <button class="btn primary" id="save">保存修改</button>
+      <span class="msg" id="msg"></span>
+      <span class="sp"></span>
+      <span class="hint" id="ovtime"></span>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const CATS = ["办公与文档", "开发与 AI", "社交与娱乐", "系统工具", "浏览器与下载", "虚拟机"];
+      let APPS = [], OV = {}, Q = "", isDirty = false;
+
+      const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+      const keyOf = (a) => a.id || a.bundle_id || a.name;
+      const toast = (t) => { const el = document.getElementById("toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1800); };
+      const dirty = (v) => { isDirty = v; document.getElementById("msg").textContent = v ? "有未保存的修改" : ""; };
+
+      const FIELDS = ["name", "category", "desc", "note", "url"];
+
+      function pget(a, f) {
+        const p = OV[keyOf(a)] || {};
+        if (f === "features") return p.features ?? a.features ?? [];
+        if (f === "hidden") return p.hidden ?? false;
+        if (f === "install_url") return p.install_url ?? "";
+        return p[f] ?? a[f] ?? "";
+      }
+
+      function draw() {
+        const pool = APPS.filter((a) => !Q || [pget(a, "name"), pget(a, "desc"), pget(a, "category"), (pget(a, "features") || []).join(" ")].join(" ").toLowerCase().includes(Q));
+        document.getElementById("stat").textContent = `共 ${APPS.length} 个，显示 ${pool.length} 个`;
+        if (!pool.length) { document.getElementById("list").innerHTML = '<p class="empty">没有匹配的应用</p>'; return; }
+        document.getElementById("list").innerHTML = pool.map((a) => {
+          const k = keyOf(a);
+          const hidden = pget(a, "hidden");
+          const touched = !!OV[k] && Object.keys(OV[k]).length;
+          return `<div class="card${hidden ? " dim" : ""}${touched ? " touched" : ""}" data-k="${esc(k)}">
+            <div class="c-top">
+              <b>${esc(pget(a, "name"))}</b>
+              <span class="pill">v${esc(a.version)}</span>
+              <span class="pill">${esc(a.source_kind)}</span>
+              <span class="pill">${esc(a.bundle_id || "")}</span>
+            </div>
+            <div class="grid">
+              <div><label>显示名</label><input type="text" data-f="name" value="${esc(pget(a, "name"))}" /></div>
+              <div><label>分类</label><select data-f="category">${CATS.map((c) => `<option${c === pget(a, "category") ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+              <div class="full"><label>一句话功能</label><input type="text" data-f="desc" value="${esc(pget(a, "desc"))}" /></div>
+              <div class="full"><label>功能要点（每行一条，最多 6 条）</label><textarea data-f="features">${esc((pget(a, "features") || []).join("\n"))}</textarea></div>
+              <div class="full"><label>官网 / 仓库页链接</label><input type="url" data-f="url" value="${esc(pget(a, "url"))}" /></div>
+              <div class="full"><label>安装包直链（可选，填了会替换“一键安装”的下载地址）</label><input type="url" data-f="install_url" value="${esc(pget(a, "install_url"))}" placeholder="${esc((a.install && a.install.url) || "")}" /></div>
+              <div class="full"><label>备注</label><input type="text" data-f="note" value="${esc(pget(a, "note"))}" /></div>
+            </div>
+            <div class="row-act">
+              <label class="switch"><input type="checkbox" data-f="hidden" ${hidden ? "checked" : ""} /> 在公开页面隐藏</label>
+              <span class="sp"></span>
+              <button class="btn ghost" data-reset="${esc(k)}">恢复默认</button>
+            </div>
+          </div>`;
+        }).join("");
+      }
+
+      function setField(a, f, val) {
+        const k = keyOf(a);
+        const p = OV[k] || (OV[k] = {});
+        if (f === "features") p.features = val;
+        else if (f === "hidden") p.hidden = val;
+        else p[f] = val;
+      }
+
+      document.getElementById("list").addEventListener("input", (e) => {
+        const card = e.target.closest(".card");
+        const f = e.target.dataset.f;
+        if (!card || !f) return;
+        const a = APPS.find((x) => keyOf(x) === card.dataset.k);
+        if (!a) return;
+        if (f === "features") setField(a, "features", e.target.value.split("\n").map((s) => s.trim()).filter(Boolean));
+        else if (f === "hidden") { setField(a, "hidden", e.target.checked); card.classList.toggle("dim", e.target.checked); }
+        else setField(a, f, e.target.value);
+        card.classList.add("touched");
+        dirty(true);
+      });
+
+      document.getElementById("list").addEventListener("change", (e) => {
+        if (e.target.dataset.f === "category") {
+          const card = e.target.closest(".card");
+          const a = APPS.find((x) => keyOf(x) === card.dataset.k);
+          setField(a, "category", e.target.value);
+          card.classList.add("touched");
+          dirty(true);
+        }
+      });
+
+      document.getElementById("list").addEventListener("click", (e) => {
+        const k = e.target.dataset.reset;
+        if (!k) return;
+        delete OV[k];
+        draw();
+        dirty(true);
+        toast("已恢复默认值（保存后生效）");
+      });
+
+      async function save() {
+        const items = {};
+        APPS.forEach((a) => {
+          const k = keyOf(a);
+          const p = OV[k];
+          if (!p) return;
+          const patch = {};
+          FIELDS.forEach((f) => {
+            if (typeof p[f] === "string" && p[f].trim() && p[f].trim() !== String(a[f] ?? "").trim()) patch[f] = p[f].trim();
+          });
+          if (Array.isArray(p.features) && p.features.join("\n") !== (a.features || []).join("\n")) patch.features = p.features;
+          if (typeof p.hidden === "boolean") patch.hidden = p.hidden;
+          if (typeof p.install_url === "string" && p.install_url.trim()) patch.install_url = p.install_url.trim();
+          if (Object.keys(patch).length) items[k] = patch;
+        });
+        const r = await fetch("./api/overrides", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) { toast(j.error || "保存失败"); return; }
+        toast(`已保存 ${j.count || 0} 处修改`);
+        await load(true);
+      }
+
+      async function load(silent) {
+        const [apps, ov] = await Promise.all([
+          fetch("./api/apps/raw?v=" + Date.now()).then((r) => r.json()),
+          fetch("./api/overrides?v=" + Date.now()).then((r) => r.json()).catch(() => ({})),
+        ]);
+        APPS = apps.apps || [];
+        OV = JSON.parse(JSON.stringify((ov && ov.items) || {}));
+        document.getElementById("ovtime").textContent = ov.updated ? "覆盖保存于 " + ov.updated : "";
+        draw();
+        if (!silent) dirty(false);
+        else dirty(false);
+      }
+
+      document.getElementById("q").addEventListener("input", (e) => { Q = e.target.value.trim().toLowerCase(); draw(); });
+      document.getElementById("save").addEventListener("click", save);
+      document.getElementById("logout").addEventListener("click", async () => { await fetch("./api/logout", { method: "POST" }); location.reload(); });
+      window.addEventListener("beforeunload", (e) => { if (isDirty) { e.preventDefault(); e.returnValue = ""; } });
+
+      fetch("./api/me").then((r) => r.json()).then((m) => {
+        document.getElementById("who").textContent = m.user ? "已登录：" + m.user : "未登录";
+        if (!m.user) location.href = "./admin";
+      });
+      load();
+    </script>
+  </body>
+</html>

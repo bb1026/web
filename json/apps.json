@@ -2,12 +2,13 @@
  "updated": "2026-12-13",
  "device": "MacBook Pro（Apple Silicon，macOS）",
  "login_items": "Stats、Snipaste、Thaw、豆包、FineTune",
+ "overrides_updated": null,
  "totals": {
   "count": 30,
   "size": "25.7 GB",
   "mas": 2,
-  "github": 9,
-  "official": 19
+  "github": 8,
+  "official": 20
  },
  "apps": [
   {
@@ -67,36 +68,6 @@
    },
    "days": 2,
    "share": 5.6,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "id": "com.onkesh.CloseAll",
-   "bundle_id": "com.onkesh.CloseAll",
-   "version": "1.0.0",
-   "size_kb": 2936,
-   "installed": "2026-12-09",
-   "name": "CloseAll",
-   "category": "系统工具",
-   "url": "https://github.com/Alhamou/closeAll/releases",
-   "note": "",
-   "desc": "菜单栏一键退出所有应用",
-   "features": [
-    "一键强制退出 Dock 里的应用",
-    "保留访达等常驻进程",
-    "菜单栏常驻、零打扰"
-   ],
-   "size": "3 MB",
-   "repo": "Alhamou/closeAll",
-   "source_kind": "GitHub",
-   "install": {
-    "mode": "dmg",
-    "url": "https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip",
-    "open_url": "https://github.com/Alhamou/closeAll/releases",
-    "tag": "v1.1.0",
-    "cmd": "curl -L \"https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip\" -o /tmp/CloseAll.dmg && open /tmp/CloseAll.dmg"
-   },
-   "days": 4,
-   "share": 0.0,
    "first_seen": "2026-12-11"
   },
   {
@@ -830,6 +801,31 @@
    "first_seen": "2026-12-11"
   },
   {
+   "id": "app.closeall.closeAll",
+   "bundle_id": "app.closeall.closeAll",
+   "version": "1.1.0",
+   "size_kb": 664,
+   "installed": "2026-11-07",
+   "name": "closeAll",
+   "category": "系统工具",
+   "url": "",
+   "note": "待确认下载地址",
+   "desc": "",
+   "features": [],
+   "size": "1 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "",
+    "open_url": "",
+    "cmd": ""
+   },
+   "days": 36,
+   "share": 0.0,
+   "first_seen": "2026-12-13"
+  },
+  {
    "id": "com.bytedance.douyin.desktop",
    "bundle_id": "com.bytedance.douyin.desktop",
    "version": "8.8.1",
@@ -897,9 +893,23 @@
    "size": "255 MB",
    "source": "官方网站",
    "url": "https://www.datatool.vip/"
+  },
+  {
+   "date": "2026-12-13",
+   "name": "closeAll",
+   "version": "1.1.0",
+   "size": "1 MB",
+   "source": "官方网站",
+   "url": ""
   }
  ],
- "removed": [],
+ "removed": [
+  {
+   "date": "2026-12-13",
+   "name": "CloseAll",
+   "version": "1.0.0"
+  }
+ ],
  "install_cache": {
   "Mak5er/AirCard": {
    "checked": "2026-12-13",

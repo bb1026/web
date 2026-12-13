@@ -177,6 +177,10 @@
 
     <div id="sections"></div>
 
+    <script>
+      if (location.pathname.indexOf("/pages/") < 0) document.getElementById("adminEntry").hidden = false;
+    </script>
+
     <div class="mask" id="mask"></div>
     <div class="sheet" id="sheet"><button class="close" id="closeBtn">×</button><div id="sheetBody"></div></div>
 
@@ -185,6 +189,7 @@
       <div>· 来源判定：带 App Store 收据记 <strong>App Store</strong>；下载页在 GitHub 记 <strong>GitHub</strong>；其余记 <strong>官方网站</strong>。</div>
       <div>· 「一键安装」提供官方安装包直链或 App Store 入口，命令可复制到终端执行；网页本身无权在你电脑上直接安装。</div>
       <div>· 数据源：<code>json/apps.json</code> 与本地 <code>已安装软件清单.md</code> 由同一个同步脚本生成，两边内容一致。</div>
+      <div id="adminEntry" hidden>· 维护入口：<a href="./admin" style="color:var(--accent)">后台编辑（与 8000 状态页同账号）</a></div>
       <div id="login" style="display:none"></div>
     </footer>
 
@@ -276,6 +281,7 @@
         const q = (document.getElementById("q").value || "").trim().toLowerCase();
         const mode = document.getElementById("sort").value;
         const pool = DATA.apps.filter((a) => {
+          if (a.hidden) return false;
           const okCat = cat === "全部" || a.category === cat;
           const okQ = !q || [a.name, a.version, a.source_kind, a.bundle_id, a.desc, (a.features || []).join(" ")].join(" ").toLowerCase().includes(q);
           return okCat && okQ;
@@ -284,7 +290,7 @@
         for (const c of (cat === "全部" ? CATS : [cat])) {
           const items = pool.filter((a) => a.category === c).sort(sortFn(mode));
           if (!items.length) continue;
-          const all = DATA.apps.filter((a) => a.category === c);
+          const all = DATA.apps.filter((a) => a.category === c && !a.hidden);
           html += `<h2>${esc(c)}<span>${all.length} 个 · 约 ${gb(all.reduce((s, a) => s + a.size_kb, 0))}</span></h2><div class="list">${items.map(card).join("")}</div>`;
         }
         document.getElementById("sections").innerHTML = html || `<p class="empty">没有匹配的应用</p>`;
