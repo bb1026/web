@@ -5,11 +5,11 @@
  "overrides_updated": "2026-12-13T10:41:53",
  "site": {},
  "totals": {
-  "count": 36,
-  "size": "27.9 GB",
+  "count": 37,
+  "size": "28.4 GB",
   "mas": 3,
   "github": 9,
-  "official": 24
+  "official": 25
  },
  "apps": [
   {
@@ -68,8 +68,37 @@
     "cmd": "curl -L \"https://persistent.oaistatic.com/sidekick/public/ChatGPT.dmg\" -o /tmp/ChatGPT.dmg && open /tmp/ChatGPT.dmg"
    },
    "days": 2,
-   "share": 5.2,
+   "share": 5.1,
    "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.cloudflare.1dot1dot1dot1.macos",
+   "bundle_id": "com.cloudflare.1dot1dot1dot1.macos",
+   "version": "2026.9.3927.0",
+   "size_kb": 515020,
+   "installed": "2026-12-13",
+   "name": "Cloudflare WARP",
+   "category": "系统工具",
+   "url": "https://1.1.1.1/download",
+   "note": "Zero Trust 客户端，需登录团队域名",
+   "desc": "零信任客户端，接入 Cloudflare 内网",
+   "features": [
+    "登录团队域名后加密接入",
+    "访问隧道暴露的私有网络设备",
+    "可配合 Gateway 做流量审计与过滤"
+   ],
+   "size": "503 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "dmg",
+    "url": "https://downloads.cloudflareclient.com/v1/download/macos/ga",
+    "open_url": "https://1.1.1.1/download",
+    "cmd": "curl -L \"https://downloads.cloudflareclient.com/v1/download/macos/ga\" -o /tmp/CloudflareWARP.dmg && open /tmp/CloudflareWARP.dmg"
+   },
+   "days": 0,
+   "share": 1.7,
+   "first_seen": "2026-12-13"
   },
   {
    "id": "com.todesktop.241012ess7yxs0e",
@@ -132,9 +161,9 @@
   {
    "id": "com.bot.pc.doubao",
    "bundle_id": "com.bot.pc.doubao",
-   "version": "2.39.16",
-   "size_kb": 1397044,
-   "installed": "2026-12-08",
+   "version": "2.39.22",
+   "size_kb": 1403120,
+   "installed": "2026-12-13",
    "name": "豆包",
    "category": "开发与 AI",
    "url": "https://www.doubao.com/download",
@@ -154,8 +183,8 @@
     "open_url": "https://www.doubao.com/download",
     "cmd": ""
    },
-   "days": 5,
-   "share": 4.8,
+   "days": 0,
+   "share": 4.7,
    "first_seen": "2026-12-11"
   },
   {
@@ -357,7 +386,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 9.2,
+   "share": 9.1,
    "first_seen": "2026-12-11"
   },
   {
@@ -386,7 +415,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 9.5,
+   "share": 9.3,
    "first_seen": "2026-12-11"
   },
   {
@@ -415,7 +444,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 8.3,
+   "share": 8.1,
    "first_seen": "2026-12-11"
   },
   {
@@ -444,7 +473,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 10.0,
+   "share": 9.8,
    "first_seen": "2026-12-11"
   },
   {
@@ -501,7 +530,7 @@
     "cmd": ""
    },
    "days": 3,
-   "share": 3.6,
+   "share": 3.5,
    "first_seen": "2026-12-11"
   },
   {
@@ -588,7 +617,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 4.0,
+   "share": 3.9,
    "first_seen": "2026-12-11"
   },
   {
@@ -794,7 +823,7 @@
     "cmd": ""
    },
    "days": 117,
-   "share": 3.3,
+   "share": 3.2,
    "first_seen": "2026-12-11"
   },
   {
@@ -823,7 +852,7 @@
     "cmd": "curl -L \"https://update.code.visualstudio.com/latest/darwin-arm64/stable\" -o /tmp/VSCode.dmg && open /tmp/VSCode.dmg"
    },
    "days": 17,
-   "share": 3.3,
+   "share": 3.2,
    "first_seen": "2026-12-11"
   },
   {
@@ -881,7 +910,7 @@
     "cmd": "curl -L \"https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release\" -o /tmp/WhatsApp.dmg && open /tmp/WhatsApp.dmg"
    },
    "days": 0,
-   "share": 3.2,
+   "share": 3.1,
    "first_seen": "2026-12-13"
   },
   {
@@ -939,7 +968,7 @@
     "cmd": "mas install 497799835"
    },
    "days": 5,
-   "share": 13.4,
+   "share": 13.1,
    "first_seen": "2026-12-11"
   },
   {
@@ -1027,7 +1056,7 @@
     "cmd": ""
    },
    "days": 9,
-   "share": 2.8,
+   "share": 2.7,
    "first_seen": "2026-12-11"
   },
   {
@@ -1125,6 +1154,14 @@
    "size": "38 MB",
    "source": "App Store",
    "url": "https://apps.apple.com/sg/app/id932747118"
+  },
+  {
+   "date": "2026-12-13",
+   "name": "Cloudflare WARP",
+   "version": "2026.9.3927.0",
+   "size": "503 MB",
+   "source": "官方网站",
+   "url": "https://1.1.1.1/download"
   }
  ],
  "removed": [
