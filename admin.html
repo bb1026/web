@@ -106,9 +106,12 @@
             <div class="grid">
               <div><label>标题</label><input type="text" data-site="check_title" value="${esc(v("check_title"))}" /></div>
               <div class="full"><label>说明文字</label><textarea data-site="check_desc">${esc(v("check_desc"))}</textarea></div>
-              <div class="full"><label>命令（页面显示与一键复制的内容）</label><input type="text" data-site="check_cmd" value="${esc(v("check_cmd"))}" /></div>
+              <div class="full"><label>命令（留空即用默认命令）</label><input type="text" data-site="check_cmd" value="${SITE.check_cmd ? esc(SITE.check_cmd) : ""}" placeholder="${esc(DEF_SITE.check_cmd)}" /></div>
             </div>
-            <div class="row-act"><span class="hint">留空保存即恢复默认文案</span></div>
+            <div class="row-act">
+              <a class="btn" href="./" target="_blank" rel="noopener">↗ 打开公开页</a>
+              <span class="hint">标题、说明同理：留空即用默认</span>
+            </div>
           </div>
         </div>`;
       }
@@ -122,6 +125,15 @@
           const k = keyOf(a);
           const hidden = pget(a, "hidden");
           const touched = !!OV[k] && Object.keys(OV[k]).length;
+          const pp = OV[k] || {};
+          const insUrl = pp.install_url || (a.install && a.install.url) || "";
+          const pageUrl = pp.url || a.url || "";
+          const mode = (a.install && a.install.mode) || "page";
+          const dlLabel = mode === "appstore" ? "去 App Store"
+            : (insUrl && /\.(dmg|zip|tgz)(\?|$)/i.test(insUrl) ? "⬇ 下载安装包" : "↗ 去官网");
+          const extraLinks =
+            (pageUrl ? '<a class="btn" href="' + esc(pageUrl) + '" target="_blank" rel="noopener">↗ 官网</a>' : '') +
+            (insUrl ? '<a class="btn" href="' + esc(insUrl) + '" target="_blank" rel="noopener">' + dlLabel + '</a>' : '');
           return `<div class="card${hidden ? " dim" : ""}${touched ? " touched" : ""}" data-k="${esc(k)}">
             <div class="c-head" data-toggle="${esc(k)}">
               <b>${esc(pget(a, "name"))}</b>
@@ -144,6 +156,7 @@
               <div class="row-act">
                 <label class="switch"><input type="checkbox" data-f="hidden" ${hidden ? "checked" : ""} /> 在公开页面隐藏</label>
                 <span class="sp"></span>
+                ${extraLinks}
                 <button class="btn ghost" data-reset="${esc(k)}">恢复默认</button>
               </div>
             </div>
