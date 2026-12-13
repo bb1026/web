@@ -599,17 +599,21 @@
    "installed": "2026-12-13",
    "name": "Shadowrocket",
    "category": "系统工具",
-   "url": "",
-   "note": "待确认下载地址",
-   "desc": "",
-   "features": [],
+   "url": "https://apps.apple.com/sg/app/id932747118",
+   "note": "iPad 版在 Mac 上运行，需 App Store 购买",
+   "desc": "按规则分流的代理客户端",
+   "features": [
+    "导入订阅链接或二维码，规则自动分流",
+    "全局 / 直连 / 规则三种模式",
+    "支持 ss / vmess 等常见协议"
+   ],
    "size": "38 MB",
    "repo": null,
    "source_kind": "App Store",
    "install": {
     "mode": "appstore",
-    "url": "",
-    "open_url": "",
+    "url": "https://apps.apple.com/sg/app/id932747118",
+    "open_url": "https://apps.apple.com/sg/app/id932747118",
     "cmd": ""
    },
    "days": 0,
@@ -1120,7 +1124,7 @@
    "version": "2.2.93",
    "size": "38 MB",
    "source": "App Store",
-   "url": ""
+   "url": "https://apps.apple.com/sg/app/id932747118"
   }
  ],
  "removed": [
