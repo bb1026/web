@@ -235,7 +235,7 @@
         const ins = a.install || {};
         const primaryLabel = ins.mode === "appstore" ? "打开 App Store 安装" : ins.mode === "dmg" ? "下载安装包" : "前往下载页";
         const newer = ins.tag && verCmp(ins.tag, a.version) > 0;
-        const older = ins.tag && verCmp(ins.tag, a.version) <= 0;
+        const older = ins.tag && verCmp(ins.tag, a.version) < 0;
         const tagTxt = newer ? `<span class="tag ${cls}">可升级 ${esc(ins.tag)}</span>` : "";
         document.getElementById("sheetBody").innerHTML = `
           <h3>${esc(a.name)} <span class="ver">v${esc(a.version)}</span> <span class="tag ${cls}">${esc(a.source_kind)}</span> ${tagTxt}</h3>
