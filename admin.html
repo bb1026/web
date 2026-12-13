@@ -106,11 +106,11 @@
             <div class="grid">
               <div><label>标题</label><input type="text" data-site="check_title" value="${esc(v("check_title"))}" /></div>
               <div class="full"><label>说明文字</label><textarea data-site="check_desc">${esc(v("check_desc"))}</textarea></div>
-              <div class="full"><label>命令（留空即用默认命令）</label><input type="text" data-site="check_cmd" value="${SITE.check_cmd ? esc(SITE.check_cmd) : ""}" placeholder="${esc(DEF_SITE.check_cmd)}" /></div>
+              <div class="full" style="display:none"><input type="hidden" data-site="check_cmd" value="${esc(SITE.check_cmd || "")}" /></div>
             </div>
             <div class="row-act">
               <a class="btn" href="./" target="_blank" rel="noopener">↗ 打开公开页</a>
-              <span class="hint">标题、说明同理：留空即用默认</span>
+              <span class="hint">命令使用页面内置默认值，这里不再展示</span>
             </div>
           </div>
         </div>`;
