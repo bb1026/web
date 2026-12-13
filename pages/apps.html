@@ -270,7 +270,8 @@
         }
       }
 
-      fetch("../json/apps.json?v=" + Date.now())
+      const DATA_URL = location.pathname.indexOf("/pages/") >= 0 ? "../json/apps.json" : "./apps.json";
+      fetch(DATA_URL + "?v=" + Date.now())
         .then((r) => r.json())
         .then((d) => { DATA = d; fillSummary(); renderChips(); render(); })
         .catch(() => {

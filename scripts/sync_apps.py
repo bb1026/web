@@ -192,6 +192,7 @@ def main():
     write_md(data)
     write_baseline(data)
     sync_onedrive()
+    push_server(data)
     if push:
         git_push(date)
     print(f"完成：{len(apps)} 个应用，分类写盘，日期 {date}")
@@ -207,7 +208,7 @@ def write_md(d):
     L.append("# Mac 已安装软件清单\n")
     L.append(f"> 最近更新：{d['updated']}　设备：{d['device']}")
     L.append("> 统计范围：`/Applications` 顶层应用，Safari 与系统自带应用（`/System/Applications`）不计入。")
-    L.append("> 这份清单是唯一数据源：同一份数据同时生成本地 md 与网站页面 https://0515364.xyz/pages/apps.html\n")
+    L.append("> 这份清单是唯一数据源：同一份数据同时生成本地 md、网站镜像与云电脑页面 " + SERVER_PAGE + "\n")
     L.append("## 概览\n")
     L.append("| 指标 | 数值 |")
     L.append("| --- | --- |")
@@ -246,7 +247,7 @@ def write_md(d):
     L.append("- `Safari.app` 只是指向系统 Cryptex 目录的别名，未计入；`豆包浏览器.app` 是指向「豆包」的 Mac 别名文件，不算独立应用。")
     L.append("- 体积按 `du -sk` 统计，含应用内资源；安装日期取应用包体更新时间。")
     L.append("- App Store 应用带 `_MASReceipt` 收据，链接为 App Store 商品页；其余为官网或 GitHub Release。")
-    L.append("- 同步方式：`python3 ~/Github/web/scripts/sync_apps.py --push`，一条命令刷新 md、网站数据并推送。")
+    L.append("- 同步方式：`python3 ~/Github/web/scripts/sync_apps.py --push`，一条命令刷新 md、云电脑页面、OneDrive 备份并推送 GitHub。")
     os.makedirs(os.path.dirname(MD), exist_ok=True)
     with open(MD, "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
@@ -269,6 +270,44 @@ def sync_onedrive():
             print(f"OneDrive 备份已覆盖：{ONEDRIVE}（{os.path.getsize(ONEDRIVE)} 字节）")
     except Exception as e:
         print(f"！OneDrive 备份失败：{e}")
+
+
+SERVER_MACHINE = "m_agrgtoy6ce2hxecbbxubsknsay"
+SERVER_API = "https://api.instabox.sh/v1/machines/" + SERVER_MACHINE + "/exec"
+SERVER_DIR = "/data/apps"
+SERVER_PAGE = "https://8004-agrgtoy6ce2hxecbbxubsknsay.instabox.tech"
+KEY_FILE = os.path.expanduser("~/.config/doubao/instabox.key")
+
+
+def push_server(d):
+    """把页面与数据同步到云电脑（instabox），保证两边数据完全一致"""
+    import urllib.request, urllib.error
+    if not os.path.exists(KEY_FILE):
+        print(f"！未找到 API Key（{KEY_FILE}），跳过云电脑同步")
+        return
+    key = open(KEY_FILE).read().strip()
+    def run(cmd, stdin_text=""):
+        body = json.dumps({"cmd": cmd, "stdin": stdin_text, "timeoutSeconds": 120}).encode()
+        req = urllib.request.Request(SERVER_API, data=body, method="POST",
+                                     headers={"Authorization": "Bearer " + key,
+                                              "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=150) as r:
+            res = json.loads(r.read().decode())
+        if res.get("exitCode") not in (0, None):
+            raise RuntimeError((res.get("stderr") or "")[:300])
+        return res
+
+    try:
+        run(f"mkdir -p {SERVER_DIR}")
+        page = open(os.path.join(WEB, "pages", "apps.html"), encoding="utf-8").read()
+        run(f"cat > {SERVER_DIR}/index.html.tmp && mv {SERVER_DIR}/index.html.tmp {SERVER_DIR}/index.html", page)
+        run(f"cat > {SERVER_DIR}/apps.json.tmp && mv {SERVER_DIR}/apps.json.tmp {SERVER_DIR}/apps.json",
+            json.dumps(d, ensure_ascii=False, indent=1))
+        # 确保服务已启动（idempotent）
+        run("systemctl is-active --quiet muse-apps || (systemctl daemon-reload; systemctl enable --now muse-apps)")
+        print(f"云电脑已同步：{SERVER_PAGE}（{d['updated']}，{len(d['apps'])} 个应用）")
+    except Exception as e:
+        print(f"！云电脑同步失败：{e}")
 
 
 def git_push(date):
