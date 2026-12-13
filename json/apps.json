@@ -20,6 +20,12 @@
    "category": "系统工具",
    "url": "https://github.com/Mak5er/AirCard/releases",
    "note": "",
+   "desc": "自定义 iPhone 钱包卡片外观",
+   "features": [
+    "替换钱包卡片的图案样式",
+    "支持 iOS 18+，免越狱",
+    "开源小工具"
+   ],
    "size": "8 MB",
    "repo": "Mak5er/AirCard",
    "source_kind": "GitHub",
@@ -44,6 +50,12 @@
    "category": "开发与 AI",
    "url": "https://chatgpt.com/download",
    "note": "",
+   "desc": "OpenAI 官方 AI 对话客户端",
+   "features": [
+    "多轮对话与联网搜索",
+    "文件上传、图片理解",
+    "语音输入与快捷唤起"
+   ],
    "size": "1.4 GB",
    "repo": null,
    "source_kind": "官方网站",
@@ -67,6 +79,12 @@
    "category": "系统工具",
    "url": "https://github.com/Alhamou/closeAll/releases",
    "note": "",
+   "desc": "菜单栏一键退出所有应用",
+   "features": [
+    "一键强制退出 Dock 里的应用",
+    "保留访达等常驻进程",
+    "菜单栏常驻、零打扰"
+   ],
    "size": "3 MB",
    "repo": "Alhamou/closeAll",
    "source_kind": "GitHub",
@@ -91,6 +109,12 @@
    "category": "开发与 AI",
    "url": "https://www.comfy.org/download",
    "note": "",
+   "desc": "节点式 AI 图像 / 视频生成",
+   "features": [
+    "ComfyUI 图形化工作流",
+    "文生图、图生图、图生视频",
+    "本地模型管理，数据不出本机"
+   ],
    "size": "465 MB",
    "repo": null,
    "source_kind": "官方网站",
@@ -114,6 +138,12 @@
    "category": "浏览器与下载",
    "url": "https://www.datatool.vip/",
    "note": "视频下载工具（DataTool.vip）",
+   "desc": "视频下载工具",
+   "features": [
+    "多站点视频解析下载",
+    "按清晰度、字幕选择",
+    "批量任务队列"
+   ],
    "size": "255 MB",
    "repo": null,
    "source_kind": "官方网站",
@@ -137,6 +167,12 @@
    "category": "开发与 AI",
    "url": "https://www.doubao.com/download",
    "note": "",
+   "desc": "字节 AI 助手桌面端",
+   "features": [
+    "问答、写作与翻译",
+    "文档 / 图片 / PDF 解析",
+    "划词与截图问答"
+   ],
    "size": "1.3 GB",
    "repo": null,
    "source_kind": "官方网站",
@@ -160,6 +196,12 @@
    "category": "系统工具",
    "url": "https://github.com/ronitsingh10/FineTune/releases",
    "note": "",
+   "desc": "按应用独立控制音量",
+   "features": [
+    "每个应用单独调音量",
+    "多设备音频输出与路由",
+    "10 段均衡器，SoundSource 替代"
+   ],
    "size": "10 MB",
    "repo": "ronitsingh10/FineTune",
    "source_kind": "GitHub",
@@ -184,6 +226,12 @@
    "category": "浏览器与下载",
    "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases",
    "note": "",
+   "desc": "多线程下载器",
+   "features": [
+    "HTTP / BT 多任务并行",
+    "断点续传与限速",
+    "浏览器扩展接管下载"
+   ],
    "size": "134 MB",
    "repo": "XiaoYouChR/Ghost-Downloader-3",
    "source_kind": "GitHub",
@@ -208,6 +256,12 @@
    "category": "浏览器与下载",
    "url": "https://www.google.com/chrome/",
    "note": "",
+   "desc": "Google 浏览器",
+   "features": [
+    "多标签与标签组",
+    "账号同步书签 / 密码 / 扩展",
+    "内置 PDF 阅读与开发者工具"
+   ],
    "size": "753 MB",
    "repo": null,
    "source_kind": "官方网站",
@@ -231,6 +285,12 @@
    "category": "系统工具",
    "url": "https://folivora.ai/keyboardcleantool",
    "note": "",
+   "desc": "锁住键盘，方便清洁",
+   "features": [
+    "一键屏蔽键盘输入",
+    "屏幕提示防误触",
+    "解锁即恢复，无需拔线"
+   ],
    "size": "5 MB",
    "repo": null,
    "source_kind": "官方网站",
@@ -254,6 +314,12 @@
    "category": "系统工具",
    "url": "https://github.com/p0deje/Maccy/releases",
    "note": "",
+   "desc": "剪贴板历史管理",
+   "features": [
+    "记录文本 / 图片 / 文件复制历史",
+    "快捷搜索、回车即粘贴",
+    "可置顶常用片段"
+   ],
    "size": "11 MB",
    "repo": "p0deje/Maccy",
    "source_kind": "GitHub",
@@ -278,6 +344,12 @@
    "category": "办公与文档",
    "url": "https://www.microsoft.com/zh-cn/microsoft-365",
    "note": "",
+   "desc": "表格计算与数据分析",
+   "features": [
+    "公式函数与数据透视表",
+    "图表、条件格式与切片器",
+    "几十万行数据汇总分析"
+   ],
    "size": "2.6 GB",
    "repo": null,
    "source_kind": "官方网站",
@@ -301,6 +373,12 @@
    "category": "办公与文档",
    "url": "https://www.microsoft.com/zh-cn/microsoft-365",
    "note": "",
+   "desc": "邮件、日历与联系人一体",
+   "features": [
+    "多邮箱统一收发",
+    "日历与会议邀请",
+    "规则过滤与全局搜索"
+   ],
    "size": "2.7 GB",
    "repo": null,
    "source_kind": "官方网站",
@@ -324,6 +402,12 @@
    "category": "办公与文档",
    "url": "https://www.microsoft.com/zh-cn/microsoft-365",
    "note": "",
+   "desc": "制作演示文稿与幻灯片",
+   "features": [
+    "母版版式、动画与切换",
+    "演示者视图与批注",
+    "导出 PDF / 视频"
+   ],
    "size": "2.3 GB",
    "repo": null,
    "source_kind": "官方网站",
@@ -347,6 +431,12 @@
    "category": "办公与文档",
    "url": "https://www.microsoft.com/zh-cn/microsoft-365",
    "note": "",
+   "desc": "写文档、排版与协作",
+   "features": [
+    "富文本排版、样式与目录",
+    "批注 / 修订 / 多人协作",
+    "导出 PDF，兼容 docx"
+   ],
    "size": "2.8 GB",
    "repo": null,
    "source_kind": "官方网站",
@@ -370,6 +460,11 @@
    "category": "开发与 AI",
    "url": "https://www.meta.com/",
    "note": "Meta 内测原型应用，无公开下载页",
+   "desc": "Meta 内测原型应用，功能未公开",
+   "features": [
+    "Endo 项目实验性客户端",
+    "无公开下载渠道"
+   ],
    "size": "277 MB",
    "repo": null,
    "source_kind": "官方网站",
@@ -393,6 +488,12 @@
    "category": "办公与文档",
    "url": "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/download",
    "note": "",
+   "desc": "微软云盘，自动同步与备份",
+   "features": [
+    "桌面 / 文档目录按需同步",
+    "版本历史与回收站",
+    "与 Office 深度联动"
+   ],
    "size": "1016 MB",
    "repo": null,
    "source_kind": "官方网站",
@@ -416,6 +517,12 @@
    "category": "办公与文档",
    "url": "https://apps.apple.com/cn/app/id6469021132",
    "note": "",
+   "desc": "免费 PDF 阅读、编辑与转换",
+   "features": [
+    "阅读、批注、表单填写",
+    "PDF 转 Word / Excel / 图片",
+    "合并、拆分、压缩、加密"
+   ],
    "size": "192 MB",
    "repo": null,
    "source_kind": "App Store",
@@ -439,6 +546,12 @@
    "category": "社交与娱乐",
    "url": "https://im.qq.com/macqq/index.shtml",
    "note": "",
+   "desc": "即时通讯与群组协作",
+   "features": [
+    "好友 / 群聊、文件互传",
+    "语音视频与屏幕共享",
+    "QQ 空间、邮箱入口"
+   ],
    "size": "1.1 GB",
    "repo": null,
    "source_kind": "官方网站",
@@ -462,6 +575,12 @@
    "category": "系统工具",
    "url": "https://www.snipaste.com/download.html",
    "note": "",
+   "desc": "截图、贴图与标注",
+   "features": [
+    "区域截图与滚动截图",
+    "把截图贴回屏幕当参照",
+    "箭头、文字、马赛克标注"
+   ],
    "size": "93 MB",
    "repo": null,
    "source_kind": "官方网站",
@@ -482,9 +601,15 @@
    "size_kb": 34432,
    "installed": "2026-11-29",
    "name": "SnowTale",
-   "category": "办公与文档",
+   "category": "系统工具",
    "url": "https://github.com/zeyu-snowtale/SnowTale/releases",
    "note": "ad-hoc 签名，重装后若打不开执行 xattr -cr",
+   "desc": "桌面下雪特效与圣诞桌宠",
+   "features": [
+    "全屏飘雪氛围动画",
+    "桌面小宠物互动",
+    "开源，占用极小"
+   ],
    "size": "34 MB",
    "repo": "zeyu-snowtale/SnowTale",
    "source_kind": "GitHub",
@@ -509,6 +634,12 @@
    "category": "系统工具",
    "url": "https://github.com/exelban/stats/releases",
    "note": "",
+   "desc": "菜单栏系统监控",
+   "features": [
+    "CPU / 内存 / 磁盘 / 网络曲线",
+    "温度、风扇转速、电池健康",
+    "模块可自定义显示"
+   ],
    "size": "21 MB",
    "repo": "exelban/stats",
    "source_kind": "GitHub",
@@ -531,17 +662,23 @@
    "installed": "2026-12-10",
    "name": "Thaw",
    "category": "系统工具",
-   "url": "https://github.com/stonerl/Thaw/releases",
+   "url": "https://github.com/thaw-app/Thaw/releases",
    "note": "",
+   "desc": "菜单栏图标管理（Ice 类）",
+   "features": [
+    "隐藏拥挤的菜单栏图标",
+    "分组、悬停展开",
+    "开源，Bartender 替代"
+   ],
    "size": "45 MB",
-   "repo": "stonerl/Thaw",
+   "repo": "thaw-app/Thaw",
    "source_kind": "GitHub",
    "install": {
-    "mode": "page",
-    "url": "https://github.com/stonerl/Thaw/releases",
-    "open_url": "https://github.com/stonerl/Thaw/releases",
-    "tag": null,
-    "cmd": ""
+    "mode": "dmg",
+    "url": "https://github.com/thaw-app/Thaw/releases/download/punkto-0.1.2/Punkto.dmg",
+    "open_url": "https://github.com/thaw-app/Thaw/releases",
+    "tag": "punkto-0.1.2",
+    "cmd": "curl -L \"https://github.com/thaw-app/Thaw/releases/download/punkto-0.1.2/Punkto.dmg\" -o /tmp/Thaw.dmg && open /tmp/Thaw.dmg"
    },
    "days": 3,
    "share": 0.2,
@@ -557,6 +694,12 @@
    "category": "虚拟机",
    "url": "https://www.vmware.com/products/fusion.html",
    "note": "",
+   "desc": "在 Mac 上跑 Windows / Linux 虚拟机",
+   "features": [
+    "创建 Win11 ARM / Linux 虚拟机",
+    "与 macOS 共享文件、剪贴板",
+    "快照回滚、多系统并存"
+   ],
    "size": "937 MB",
    "repo": null,
    "source_kind": "官方网站",
@@ -580,6 +723,12 @@
    "category": "开发与 AI",
    "url": "https://code.visualstudio.com/download",
    "note": "",
+   "desc": "轻量代码编辑器",
+   "features": [
+    "多语言高亮与智能补全",
+    "内置终端与 Git 集成",
+    "插件市场按需扩展"
+   ],
    "size": "932 MB",
    "repo": null,
    "source_kind": "官方网站",
@@ -603,6 +752,12 @@
    "category": "社交与娱乐",
    "url": "https://mac.weixin.qq.com/",
    "note": "",
+   "desc": "即时通讯与文件互传",
+   "features": [
+    "聊天、群聊、语音视频",
+    "文件传输助手跨设备互传",
+    "小程序与公众号"
+   ],
    "size": "1.4 GB",
    "repo": null,
    "source_kind": "官方网站",
@@ -626,6 +781,12 @@
    "category": "开发与 AI",
    "url": "https://apps.apple.com/cn/app/id497799835",
    "note": "",
+   "desc": "苹果平台开发工具链",
+   "features": [
+    "Swift / Objective-C 编译调试",
+    "模拟器与 Instruments 性能分析",
+    "签名打包、上架 App Store"
+   ],
    "size": "3.7 GB",
    "repo": null,
    "source_kind": "App Store",
@@ -649,6 +810,12 @@
    "category": "浏览器与下载",
    "url": "https://sj.qq.com/",
    "note": "",
+   "desc": "安卓应用与游戏管理客户端",
+   "features": [
+    "应用 / 游戏搜索下载",
+    "连接手机管理与安装",
+    "应用更新与卸载"
+   ],
    "size": "180 MB",
    "repo": null,
    "source_kind": "官方网站",
@@ -672,6 +839,12 @@
    "category": "社交与娱乐",
    "url": "https://www.douyin.com/downloadpage/pc",
    "note": "",
+   "desc": "短视频与直播客户端",
+   "features": [
+    "竖屏短视频连播",
+    "直播与弹幕互动",
+    "本地上传、剪辑发布"
+   ],
    "size": "788 MB",
    "repo": null,
    "source_kind": "官方网站",
@@ -695,6 +868,12 @@
    "category": "社交与娱乐",
    "url": "https://github.com/jackotom/hongguo-drama/releases",
    "note": "",
+   "desc": "短剧搜索、播放与追剧",
+   "features": [
+    "三来源聚合搜索",
+    "在线播放与剧集下载",
+    "追剧进度记录（开源第三方）"
+   ],
    "size": "397 MB",
    "repo": "jackotom/hongguo-drama",
    "source_kind": "GitHub",
@@ -769,6 +948,12 @@
    "asset": "https://github.com/jackotom/hongguo-drama/releases/download/v9.2/Hongguo-9.2-mac-arm64.dmg",
    "tag": "v9.2",
    "name": "Hongguo-9.2-mac-arm64.dmg"
+  },
+  "thaw-app/Thaw": {
+   "checked": "2026-12-13",
+   "asset": "https://github.com/thaw-app/Thaw/releases/download/punkto-0.1.2/Punkto.dmg",
+   "tag": "punkto-0.1.2",
+   "name": "Punkto.dmg"
   }
  }
 }

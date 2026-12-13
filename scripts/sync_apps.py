@@ -44,7 +44,7 @@ META = {
     "com.microsoft.Outlook":     ("Microsoft Outlook", "办公与文档", "https://www.microsoft.com/zh-cn/microsoft-365", ""),
     "com.microsoft.OneDrive":    ("OneDrive", "办公与文档", "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/download", ""),
     "com.pdfeditor.pdfeditormac":("PDFgear", "办公与文档", "https://apps.apple.com/cn/app/id6469021132", ""),
-    "com.snowtale.desktop":      ("SnowTale", "办公与文档", "https://github.com/zeyu-snowtale/SnowTale/releases", "ad-hoc 签名，重装后若打不开执行 xattr -cr"),
+    "com.snowtale.desktop":      ("SnowTale", "系统工具", "https://github.com/zeyu-snowtale/SnowTale/releases", "ad-hoc 签名，重装后若打不开执行 xattr -cr"),
 
     "com.apple.dt.Xcode":        ("Xcode", "开发与 AI", "https://apps.apple.com/cn/app/id497799835", ""),
     "com.microsoft.VSCode":      ("VS Code", "开发与 AI", "https://code.visualstudio.com/download", ""),
@@ -65,7 +65,7 @@ META = {
     "org.p0deje.Maccy":          ("Maccy", "系统工具", "https://github.com/p0deje/Maccy/releases", ""),
     "com.Snipaste":              ("Snipaste", "系统工具", "https://www.snipaste.com/download.html", ""),
     "eu.exelban.Stats":          ("Stats", "系统工具", "https://github.com/exelban/stats/releases", ""),
-    "com.stonerl.Thaw":          ("Thaw", "系统工具", "https://github.com/stonerl/Thaw/releases", ""),
+    "com.stonerl.Thaw":          ("Thaw", "系统工具", "https://github.com/thaw-app/Thaw/releases", ""),
 
     "com.google.Chrome":         ("Google Chrome", "浏览器与下载", "https://www.google.com/chrome/", ""),
     "com.xychr.ghostdownloader": ("Ghost Downloader", "浏览器与下载", "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases", ""),
@@ -83,7 +83,7 @@ GITHUB_REPO = {
     "com.xychr.ghostdownloader": "XiaoYouChR/Ghost-Downloader-3",
     "io.github.jackotom.hongguo-drama-mac": "jackotom/hongguo-drama",
     "com.snowtale.desktop": "zeyu-snowtale/SnowTale",
-    "com.stonerl.Thaw": "stonerl/Thaw",
+    "com.stonerl.Thaw": "thaw-app/Thaw",
     "eu.exelban.Stats": "exelban/stats",
     "org.p0deje.Maccy": "p0deje/Maccy",
 }
@@ -98,6 +98,45 @@ DIRECT_DL = {
 MAS_IDS = {
     "com.pdfeditor.pdfeditormac": "6469021132",
     "com.apple.dt.Xcode": "497799835",
+}
+
+# bundle_id -> (一句话功能, [功能要点…])
+DESC = {
+    "com.microsoft.Word": ("写文档、排版与协作", ["富文本排版、样式与目录", "批注 / 修订 / 多人协作", "导出 PDF，兼容 docx"]),
+    "com.microsoft.Excel": ("表格计算与数据分析", ["公式函数与数据透视表", "图表、条件格式与切片器", "几十万行数据汇总分析"]),
+    "com.microsoft.Powerpoint": ("制作演示文稿与幻灯片", ["母版版式、动画与切换", "演示者视图与批注", "导出 PDF / 视频"]),
+    "com.microsoft.Outlook": ("邮件、日历与联系人一体", ["多邮箱统一收发", "日历与会议邀请", "规则过滤与全局搜索"]),
+    "com.microsoft.OneDrive": ("微软云盘，自动同步与备份", ["桌面 / 文档目录按需同步", "版本历史与回收站", "与 Office 深度联动"]),
+    "com.pdfeditor.pdfeditormac": ("免费 PDF 阅读、编辑与转换", ["阅读、批注、表单填写", "PDF 转 Word / Excel / 图片", "合并、拆分、压缩、加密"]),
+    "com.snowtale.desktop": ("桌面下雪特效与圣诞桌宠", ["全屏飘雪氛围动画", "桌面小宠物互动", "开源，占用极小"]),
+
+    "com.apple.dt.Xcode": ("苹果平台开发工具链", ["Swift / Objective-C 编译调试", "模拟器与 Instruments 性能分析", "签名打包、上架 App Store"]),
+    "com.microsoft.VSCode": ("轻量代码编辑器", ["多语言高亮与智能补全", "内置终端与 Git 集成", "插件市场按需扩展"]),
+    "com.todesktop.241012ess7yxs0e": ("节点式 AI 图像 / 视频生成", ["ComfyUI 图形化工作流", "文生图、图生图、图生视频", "本地模型管理，数据不出本机"]),
+    "com.openai.codex": ("OpenAI 官方 AI 对话客户端", ["多轮对话与联网搜索", "文件上传、图片理解", "语音输入与快捷唤起"]),
+    "com.bot.pc.doubao": ("字节 AI 助手桌面端", ["问答、写作与翻译", "文档 / 图片 / PDF 解析", "划词与截图问答"]),
+    "com.meta.endo": ("Meta 内测原型应用，功能未公开", ["Endo 项目实验性客户端", "无公开下载渠道"]),
+
+    "com.tencent.xinWeChat": ("即时通讯与文件互传", ["聊天、群聊、语音视频", "文件传输助手跨设备互传", "小程序与公众号"]),
+    "com.tencent.qq": ("即时通讯与群组协作", ["好友 / 群聊、文件互传", "语音视频与屏幕共享", "QQ 空间、邮箱入口"]),
+    "com.bytedance.douyin.desktop": ("短视频与直播客户端", ["竖屏短视频连播", "直播与弹幕互动", "本地上传、剪辑发布"]),
+    "io.github.jackotom.hongguo-drama-mac": ("短剧搜索、播放与追剧", ["三来源聚合搜索", "在线播放与剧集下载", "追剧进度记录（开源第三方）"]),
+
+    "com.mak5er.aircard": ("自定义 iPhone 钱包卡片外观", ["替换钱包卡片的图案样式", "支持 iOS 18+，免越狱", "开源小工具"]),
+    "com.onkesh.CloseAll": ("菜单栏一键退出所有应用", ["一键强制退出 Dock 里的应用", "保留访达等常驻进程", "菜单栏常驻、零打扰"]),
+    "com.finetuneapp.FineTune": ("按应用独立控制音量", ["每个应用单独调音量", "多设备音频输出与路由", "10 段均衡器，SoundSource 替代"]),
+    "com.hegenberg.KeyboardCleanTool": ("锁住键盘，方便清洁", ["一键屏蔽键盘输入", "屏幕提示防误触", "解锁即恢复，无需拔线"]),
+    "org.p0deje.Maccy": ("剪贴板历史管理", ["记录文本 / 图片 / 文件复制历史", "快捷搜索、回车即粘贴", "可置顶常用片段"]),
+    "com.Snipaste": ("截图、贴图与标注", ["区域截图与滚动截图", "把截图贴回屏幕当参照", "箭头、文字、马赛克标注"]),
+    "eu.exelban.Stats": ("菜单栏系统监控", ["CPU / 内存 / 磁盘 / 网络曲线", "温度、风扇转速、电池健康", "模块可自定义显示"]),
+    "com.stonerl.Thaw": ("菜单栏图标管理（Ice 类）", ["隐藏拥挤的菜单栏图标", "分组、悬停展开", "开源，Bartender 替代"]),
+
+    "com.google.Chrome": ("Google 浏览器", ["多标签与标签组", "账号同步书签 / 密码 / 扩展", "内置 PDF 阅读与开发者工具"]),
+    "com.xychr.ghostdownloader": ("多线程下载器", ["HTTP / BT 多任务并行", "断点续传与限速", "浏览器扩展接管下载"]),
+    "com.tencent.yybmac": ("安卓应用与游戏管理客户端", ["应用 / 游戏搜索下载", "连接手机管理与安装", "应用更新与卸载"]),
+    "vip.datatool.datatool": ("视频下载工具", ["多站点视频解析下载", "按清晰度、字幕选择", "批量任务队列"]),
+
+    "com.vmware.fusion": ("在 Mac 上跑 Windows / Linux 虚拟机", ["创建 Win11 ARM / Linux 虚拟机", "与 macOS 共享文件、剪贴板", "快照回滚、多系统并存"]),
 }
 
 CACHE_TTL_DAYS = 7
@@ -191,8 +230,10 @@ def enrich(items, cache, fast):
     apps = []
     for it in items:
         display, cat, url, note = META.get(it["bundle_id"], (it["raw"][:-4], "系统工具", "", "待确认下载地址"))
+        dsc, feats = DESC.get(it["bundle_id"], ("", []))
         a = dict(it)
         a.update({"name": display, "category": cat, "url": url, "note": note,
+                  "desc": dsc, "features": feats,
                   "size": size_text(it["size_kb"])})
         repo = GITHUB_REPO.get(it["bundle_id"])
         a["repo"] = repo
@@ -329,11 +370,11 @@ def write_md(d):
         items.sort(key=lambda x: -x["size_kb"])
         cap = sum(a["size_kb"] for a in items)
         L.append(f"## {c}（约 {size_text(cap)}）\n")
-        L.append("| 应用 | 版本 | 体积 | 安装日期 | 来源 | 下载 / 安装链接 |")
-        L.append("| --- | --- | --- | --- | --- | --- |")
+        L.append("| 应用 | 功能 | 版本 | 体积 | 安装日期 | 来源 | 下载 / 安装链接 |")
+        L.append("| --- | --- | --- | --- | --- | --- | --- |")
         for a in items:
             link = a["install"]["url"] or (a["note"] or "待确认")
-            L.append(f"| {a['name']} | {a['version']} | {a['size']} | {a['installed']} | {a['source_kind']} | {link} |")
+            L.append(f"| {a['name']} | {a.get('desc') or '—'} | {a['version']} | {a['size']} | {a['installed']} | {a['source_kind']} | {link} |")
         L.append("")
     L.append("---\n")
     L.append("## 安装变更记录\n")
@@ -355,6 +396,7 @@ def write_md(d):
     L.append("- 体积按 `du -sk` 统计，含应用内资源；安装日期取应用包体更新时间。")
     L.append("- 来源判定：带 `_MASReceipt` 收据记 App Store；下载页为 github.com 记 GitHub；其余记官方网站。")
     L.append("- 云电脑页面上每张卡片都有「一键安装」，给出官方直链 / App Store 入口，并可复制命令到终端执行。")
+    L.append("- 「功能」一列按官方介绍整理：一句话定位 + 页面点开可看 3 条功能要点。")
     L.append("- 同步方式：`python3 ~/Github/web/scripts/sync_apps.py --push`，一条命令刷新 md、云电脑页面、OneDrive 备份并推送 GitHub。")
     os.makedirs(os.path.dirname(MD), exist_ok=True)
     with open(MD, "w", encoding="utf-8") as f:

@@ -73,6 +73,10 @@
       .tag.gh { background: color-mix(in srgb, var(--gh) 16%, transparent); color: var(--gh); font-weight: 600; }
       .tag.web { background: color-mix(in srgb, var(--web) 16%, transparent); color: var(--web); font-weight: 600; }
       .detail { font-size: 11.5px; color: var(--sub); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+      .desc { font-size: 12.5px; color: var(--text); opacity: .88; margin-top: -2px; }
+      .feat { margin: 4px 0 6px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--line) 32%, transparent); }
+      .feat .ft { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+      .feat ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--sub); line-height: 1.8; }
       .note { font-size: 12px; color: var(--sub); }
       .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
       .btn-primary {
@@ -259,6 +263,7 @@
             <span class="tag ${cls}">${esc(a.source_kind)}</span>
             ${a.install && a.install.tag && verCmp(a.install.tag, a.version) > 0 ? `<span class="tag ${cls}">可升级 ${esc(a.install.tag)}</span>` : ""}
           </div>
+          <div class="desc">${esc(a.desc || "—")}</div>
           <div class="detail">${esc(d)}</div>
           ${a.note ? `<div class="note">${esc(a.note)}</div>` : ""}
           <div class="actions">
@@ -274,7 +279,7 @@
         const mode = document.getElementById("sort").value;
         const pool = DATA.apps.filter((a) => {
           const okCat = cat === "全部" || a.category === cat;
-          const okQ = !q || [a.name, a.version, a.source_kind, a.bundle_id].join(" ").toLowerCase().includes(q);
+          const okQ = !q || [a.name, a.version, a.source_kind, a.bundle_id, a.desc, (a.features || []).join(" ")].join(" ").toLowerCase().includes(q);
           return okCat && okQ;
         });
         let html = "";
@@ -307,6 +312,7 @@
             <div class="k">Bundle ID</div><div class="v">${esc(a.bundle_id || "—")}</div>
             <div class="k">分类</div><div class="v">${esc(a.category)}</div>
           </div>
+          <div class="feat"><div class="ft">${esc(a.desc || "功能说明待补充")}</div><ul>${(a.features || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>
           ${ins.cmd ? `<div class="cmdbox" id="cmdText">${esc(ins.cmd)}</div>
           <button class="btn-line" id="copyBtn">复制命令</button><span class="copied" id="copiedTip"></span>` : ""}
           ${ins.url ? `<a class="btn-primary" href="${esc(ins.url)}" target="_blank" rel="noopener">${primaryLabel} →</a>` : ""}
