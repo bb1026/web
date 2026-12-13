@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f9f9f9" />
     <title>软件备份 · 已安装应用清单</title>
-    <meta name="description" content="Mac 已安装软件清单备份，含版本、体积、来源与官方下载 / App Store 链接。" />
+    <meta name="description" content="Mac 已安装软件清单备份，含版本、体积、来源（App Store / GitHub / 官方网站）与一键安装入口。" />
     <style>
       :root {
         --bg: #f9f9f9;
@@ -14,175 +14,104 @@
         --sub: #6b7280;
         --line: #e5e7eb;
         --accent: #007acc;
+        --mas: #0a84ff;
+        --gh: #8250df;
+        --web: #0f9d58;
         --radius: 12px;
         --shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #16181c;
-          --card: #1f2227;
-          --text: #e7e9ec;
-          --sub: #9aa1ab;
-          --line: #2c3037;
-          --accent: #4aa8e0;
+          --bg: #16181c; --card: #1f2227; --text: #e7e9ec; --sub: #9aa1ab;
+          --line: #2c3037; --accent: #4aa8e0; --mas: #64a8ff; --gh: #b18cff; --web: #48c98a;
           --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
         }
       }
       * { box-sizing: border-box; }
       body {
-        margin: 0;
-        padding: 16px 15px 48px;
-        max-width: 900px;
-        margin-inline: auto;
-        background: var(--bg);
-        color: var(--text);
+        margin: 0 auto; padding: 16px 15px 56px; max-width: 940px;
+        background: var(--bg); color: var(--text); line-height: 1.6;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-        line-height: 1.6;
         -webkit-font-smoothing: antialiased;
       }
-      .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 0;
-        background: color-mix(in srgb, var(--bg) 92%, transparent);
-        backdrop-filter: blur(10px);
+      .topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 10px; padding: 10px 0; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); }
+      .home-btn, .ghost-btn {
+        display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px;
+        background: var(--card); border: 1px solid var(--line); color: var(--text); font-size: 14px;
+        font-weight: 500; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.04); cursor: pointer;
       }
-      .home-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 8px 14px;
-        border-radius: 10px;
-        background: var(--card);
-        border: 1px solid var(--line);
-        color: var(--text);
-        font-size: 14px;
-        font-weight: 500;
-        text-decoration: none;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      }
-      .home-btn:hover { background: color-mix(in srgb, var(--card) 85%, var(--line)); }
-      h1 {
-        font-size: 24px;
-        text-align: center;
-        margin: 12px 0 6px;
-      }
-      .sub {
-        text-align: center;
-        color: var(--sub);
-        font-size: 13px;
-        margin: 0 0 18px;
-      }
-      .summary {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        margin-bottom: 18px;
-      }
+      h1 { font-size: 24px; text-align: center; margin: 12px 0 6px; }
+      .sub { text-align: center; color: var(--sub); font-size: 13px; margin: 0 0 18px; }
+      .summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
       @media (min-width: 560px) { .summary { grid-template-columns: repeat(4, 1fr); } }
-      .stat {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 10px 12px;
-        box-shadow: var(--shadow);
-      }
+      .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; box-shadow: var(--shadow); }
       .stat .k { font-size: 12px; color: var(--sub); }
       .stat .v { font-size: 17px; font-weight: 600; margin-top: 2px; }
+      .stat .v small { font-size: 12px; font-weight: 400; color: var(--sub); }
       .tools { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-      .search {
-        width: 100%;
-        padding: 10px 14px;
-        border-radius: 10px;
-        border: 1px solid var(--line);
-        background: var(--card);
-        color: var(--text);
-        font-size: 15px;
-        outline: none;
+      .row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .search, select {
+        flex: 1 1 220px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--card); color: var(--text); font-size: 15px; outline: none;
       }
+      select { flex: 0 0 auto; font-size: 14px; }
       .search:focus { border-color: var(--accent); }
       .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-      .chip {
-        padding: 6px 12px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background: var(--card);
-        color: var(--sub);
-        font-size: 13px;
-        cursor: pointer;
-        user-select: none;
-        transition: 0.15s;
-      }
+      .chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--sub); font-size: 13px; cursor: pointer; user-select: none; transition: .15s; }
       .chip.active { color: #fff; background: var(--accent); border-color: var(--accent); }
-      h2 {
-        font-size: 17px;
-        color: var(--accent);
-        border-left: 3px solid var(--accent);
-        padding-left: 9px;
-        margin: 22px 0 10px;
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-      }
-      h2 span { font-size: 12px; color: var(--sub); font-weight: 400; }
+      h2 { font-size: 17px; color: var(--accent); border-left: 3px solid var(--accent); padding-left: 9px; margin: 22px 0 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+      h2 span { font-size: 12px; color: var(--sub); font-weight: 400; white-space: nowrap; }
       .list { display: grid; grid-template-columns: 1fr; gap: 10px; }
       @media (min-width: 700px) { .list { grid-template-columns: 1fr 1fr; } }
-      .app {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 12px 14px;
-        box-shadow: var(--shadow);
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
+      .app { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
       .app-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
       .app-name { font-weight: 600; font-size: 15px; word-break: break-word; }
       .ver { font-size: 12px; color: var(--sub); white-space: nowrap; }
       .meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--sub); }
-      .tag {
-        padding: 2px 7px;
-        border-radius: 6px;
-        background: color-mix(in srgb, var(--line) 55%, transparent);
-      }
-      .tag.mas { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
-      .dl {
-        align-self: flex-start;
-        font-size: 13px;
-        color: var(--accent);
-        text-decoration: none;
-        border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-        padding: 5px 11px;
-        border-radius: 8px;
-      }
-      .dl:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-      .dl.disabled { color: var(--sub); border-color: var(--line); cursor: default; }
+      .tag { padding: 2px 7px; border-radius: 6px; background: color-mix(in srgb, var(--line) 55%, transparent); }
+      .tag.mas { background: color-mix(in srgb, var(--mas) 16%, transparent); color: var(--mas); font-weight: 600; }
+      .tag.gh { background: color-mix(in srgb, var(--gh) 16%, transparent); color: var(--gh); font-weight: 600; }
+      .tag.web { background: color-mix(in srgb, var(--web) 16%, transparent); color: var(--web); font-weight: 600; }
+      .detail { font-size: 11.5px; color: var(--sub); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
       .note { font-size: 12px; color: var(--sub); }
+      .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+      .btn-primary {
+        font-size: 13px; color: #fff; background: var(--accent); border: 1px solid var(--accent);
+        padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 500;
+      }
+      .btn-primary:hover { filter: brightness(1.06); }
+      .btn-line { font-size: 13px; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); padding: 6px 12px; border-radius: 8px; text-decoration: none; background: transparent; cursor: pointer; }
+      .btn-line:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+      .btn-line.disabled { color: var(--sub); border-color: var(--line); cursor: default; }
       .empty { text-align: center; color: var(--sub); padding: 30px 0; }
-      footer {
-        margin-top: 30px;
-        padding-top: 16px;
-        border-top: 1px dashed var(--line);
-        font-size: 12px;
-        color: var(--sub);
-        line-height: 1.8;
+
+      /* 一键安装弹层 */
+      .mask { position: fixed; inset: 0; background: rgba(0,0,0,.42); backdrop-filter: blur(3px); display: none; z-index: 200; }
+      .mask.show { display: block; }
+      .sheet {
+        position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        width: min(92vw, 520px); max-height: 86vh; overflow: auto; background: var(--card);
+        border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.28);
+        padding: 18px 18px 20px; z-index: 201; display: none;
       }
-      footer code {
-        background: color-mix(in srgb, var(--line) 45%, transparent);
-        padding: 1px 5px;
-        border-radius: 4px;
-      }
+      .sheet.show { display: block; }
+      .sheet h3 { margin: 0 0 4px; font-size: 18px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .sheet .close { position: absolute; right: 14px; top: 12px; border: 0; background: transparent; font-size: 20px; color: var(--sub); cursor: pointer; }
+      .kv { display: grid; grid-template-columns: 64px 1fr; gap: 6px 10px; font-size: 13px; margin: 12px 0; }
+      .kv .k { color: var(--sub); }
+      .kv .v { word-break: break-all; }
+      .cmdbox { background: color-mix(in srgb, var(--line) 40%, transparent); border-radius: 10px; padding: 10px 12px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; word-break: break-all; white-space: pre-wrap; margin: 8px 0; }
+      .sheet .btn-primary { width: 100%; text-align: center; padding: 10px; font-size: 14px; margin-top: 10px; display: block; text-decoration: none; }
+      .hint { font-size: 12px; color: var(--sub); margin-top: 10px; }
+      .copied { color: var(--web); font-size: 12px; margin-left: 6px; }
+
+      footer { margin-top: 30px; padding-top: 16px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--sub); line-height: 1.8; }
+      footer code { background: color-mix(in srgb, var(--line) 45%, transparent); padding: 1px 5px; border-radius: 4px; }
     </style>
   </head>
   <body>
     <div class="topbar"><a href="../" class="home-btn" id="backLink">← 返回首页</a></div>
     <script>
-      // 在云电脑上部署时（根目录访问），返回入口指向云电脑状态页
       if (location.pathname.indexOf("/pages/") < 0) {
         const b = document.getElementById("backLink");
         b.href = "https://8000-agrgtoy6ce2hxecbbxubsknsay.instabox.tech";
@@ -191,86 +120,157 @@
     </script>
 
     <h1>软件备份</h1>
-    <p class="sub">本机 /Applications 已安装应用清单，数据与本地 Markdown 清单同源</p>
+    <p class="sub">本机 /Applications 已安装应用清单，与本地 Markdown 清单、云电脑数据同源</p>
 
     <div class="summary">
       <div class="stat"><div class="k">最后更新</div><div class="v" id="s-updated">—</div></div>
       <div class="stat"><div class="k">应用数量</div><div class="v" id="s-count">—</div></div>
       <div class="stat"><div class="k">占用空间</div><div class="v" id="s-size">—</div></div>
-      <div class="stat"><div class="k">App Store</div><div class="v" id="s-mas">—</div></div>
+      <div class="stat"><div class="k">来源分布</div><div class="v" id="s-src">—</div></div>
     </div>
 
     <div class="tools">
-      <input class="search" id="q" type="search" placeholder="搜索应用名称、版本或来源…" autocomplete="off" />
+      <div class="row">
+        <input class="search" id="q" type="search" placeholder="搜索应用名称、Bundle ID、来源…" autocomplete="off" />
+        <select id="sort">
+          <option value="size">按体积排序</option>
+          <option value="name">按名称排序</option>
+          <option value="date">按安装日期排序</option>
+        </select>
+      </div>
       <div class="chips" id="chips"></div>
     </div>
 
     <div id="sections"></div>
 
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"><button class="close" id="closeBtn">×</button><div id="sheetBody"></div></div>
+
     <footer>
       <div>· 扫描口径：<code>/Applications</code> 顶层 <code>*.app</code>，跳过符号链接与别名文件；Safari 等系统应用不计入。</div>
-      <div>· 数据源：网站 <code>json/apps.json</code> 与本地 <code>已安装软件清单.md</code> 由同一个同步脚本生成，两边内容一致。</div>
-      <div>· <div id="login" style="display:none"></div></div>
+      <div>· 来源判定：带 App Store 收据记 <strong>App Store</strong>；下载页在 GitHub 记 <strong>GitHub</strong>；其余记 <strong>官方网站</strong>。</div>
+      <div>· 「一键安装」提供官方安装包直链或 App Store 入口，命令可复制到终端执行；网页本身无权在你电脑上直接安装。</div>
+      <div>· 数据源：<code>json/apps.json</code> 与本地 <code>已安装软件清单.md</code> 由同一个同步脚本生成，两边内容一致。</div>
+      <div id="login" style="display:none"></div>
     </footer>
 
     <script>
       const CATS = ["办公与文档", "开发与 AI", "社交与娱乐", "系统工具", "浏览器与下载", "虚拟机"];
-      let DATA = null, cat = "全部";
+      const SRC_CLASS = { "App Store": "mas", "GitHub": "gh", "官方网站": "web" };
+      let DATA = null, cat = "全部", current = null;
 
       const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const gb = (kb) => kb >= 1048576 ? (kb / 1048576).toFixed(1) + " GB" : Math.round(kb / 1024) + " MB";
 
       function renderChips() {
-        const all = ["全部", ...CATS];
-        document.getElementById("chips").innerHTML = all
-          .map((c) => `<span class="chip${c === cat ? " active" : ""}" data-c="${esc(c)}">${esc(c)}</span>`)
-          .join("");
+        document.getElementById("chips").innerHTML = ["全部", ...CATS]
+          .map((c) => `<span class="chip${c === cat ? " active" : ""}" data-c="${esc(c)}">${esc(c)}</span>`).join("");
         document.querySelectorAll(".chip").forEach((el) => {
           el.onclick = () => { cat = el.dataset.c; renderChips(); render(); };
         });
       }
 
+      function sortFn(mode) {
+        if (mode === "name") return (x, y) => x.name.localeCompare(y.name, "zh");
+        if (mode === "date") return (x, y) => (y.installed || "").localeCompare(x.installed || "");
+        return (x, y) => y.size_kb - x.size_kb;
+      }
+
+      function card(a) {
+        const cls = SRC_CLASS[a.source_kind] || "web";
+        const sec = a.install && a.install.mode !== "appstore" && a.install.open_url ? a.install.open_url : (a.url || "");
+        const d = [a.bundle_id, a.days != null ? "已装 " + a.days + " 天" : "", "占总量 " + a.share + "%"].filter(Boolean).join(" · ");
+        return `<div class="app">
+          <div class="app-top"><div class="app-name">${esc(a.name)}</div><div class="ver">v${esc(a.version)}</div></div>
+          <div class="meta">
+            <span class="tag">${esc(a.size)}</span>
+            <span class="tag">${esc(a.installed)}</span>
+            <span class="tag ${cls}">${esc(a.source_kind)}</span>
+          </div>
+          <div class="detail">${esc(d)}</div>
+          ${a.note ? `<div class="note">${esc(a.note)}</div>` : ""}
+          <div class="actions">
+            <button class="btn-primary" data-id="${esc(a.id)}">一键安装</button>
+            ${sec ? `<a class="btn-line" href="${esc(sec)}" target="_blank" rel="noopener">${a.source_kind === "App Store" ? "App Store" : a.source_kind === "GitHub" ? "仓库页" : "官网"} →</a>` : `<span class="btn-line disabled">暂无下载页</span>`}
+          </div>
+        </div>`;
+      }
+
       function render() {
         if (!DATA) return;
         const q = (document.getElementById("q").value || "").trim().toLowerCase();
+        const mode = document.getElementById("sort").value;
         const pool = DATA.apps.filter((a) => {
           const okCat = cat === "全部" || a.category === cat;
-          const okQ = !q || [a.name, a.version, a.source, a.bundle_id].join(" ").toLowerCase().includes(q);
+          const okQ = !q || [a.name, a.version, a.source_kind, a.bundle_id].join(" ").toLowerCase().includes(q);
           return okCat && okQ;
         });
-        const groups = cat === "全部" ? CATS : [cat];
         let html = "";
-        for (const c of groups) {
-          const items = pool.filter((a) => a.category === c).sort((x, y) => y.size_kb - x.size_kb);
+        for (const c of (cat === "全部" ? CATS : [cat])) {
+          const items = pool.filter((a) => a.category === c).sort(sortFn(mode));
           if (!items.length) continue;
-          const cap = DATA.apps.filter((a) => a.category === c);
-          html += `<h2>${esc(c)}<span>${cap.length} 个 · 约 ${esc(items.reduce((s, a) => s + a.size_kb, 0) >= 1048576 ? (items.reduce((s, a) => s + a.size_kb, 0) / 1048576).toFixed(1) + " GB" : Math.round(items.reduce((s, a) => s + a.size_kb, 0) / 1024) + " MB")}</span></h2><div class="list">`;
-          for (const a of items) {
-            const isMas = a.source === "App Store";
-            const link = a.url
-              ? `<a class="dl" href="${esc(a.url)}" target="_blank" rel="noopener">${isMas ? "App Store →" : "官方下载 →"}</a>`
-              : `<span class="dl disabled">暂无公开下载</span>`;
-            html += `<div class="app">
-              <div class="app-top"><div class="app-name">${esc(a.name)}</div><div class="ver">v${esc(a.version)}</div></div>
-              <div class="meta">
-                <span class="tag">${esc(a.size)}</span>
-                <span class="tag">${esc(a.installed)}</span>
-                <span class="tag${isMas ? " mas" : ""}">${isMas ? "App Store" : "官网/第三方"}</span>
-              </div>
-              ${a.note ? `<div class="note">${esc(a.note)}</div>` : ""}
-              ${link}
-            </div>`;
-          }
-          html += `</div>`;
+          const all = DATA.apps.filter((a) => a.category === c);
+          html += `<h2>${esc(c)}<span>${all.length} 个 · 约 ${gb(all.reduce((s, a) => s + a.size_kb, 0))}</span></h2><div class="list">${items.map(card).join("")}</div>`;
         }
         document.getElementById("sections").innerHTML = html || `<p class="empty">没有匹配的应用</p>`;
+        document.querySelectorAll(".btn-primary[data-id]").forEach((b) => {
+          b.onclick = () => openSheet(DATA.apps.find((a) => a.id === b.dataset.id));
+        });
+      }
+
+      function openSheet(a) {
+        if (!a) return;
+        current = a;
+        const cls = SRC_CLASS[a.source_kind] || "web";
+        const ins = a.install || {};
+        const primaryLabel = ins.mode === "appstore" ? "打开 App Store 安装" : ins.mode === "dmg" ? "下载安装包" : "前往下载页";
+        const tagTxt = ins.tag ? `<span class="tag ${cls}">最新 ${esc(ins.tag)}</span>` : "";
+        document.getElementById("sheetBody").innerHTML = `
+          <h3>${esc(a.name)} <span class="ver">v${esc(a.version)}</span> <span class="tag ${cls}">${esc(a.source_kind)}</span> ${tagTxt}</h3>
+          <div class="kv">
+            <div class="k">体积</div><div class="v">${esc(a.size)}（占总量 ${a.share}%）</div>
+            <div class="k">安装日期</div><div class="v">${esc(a.installed)}${a.days != null ? "（已装 " + a.days + " 天）" : ""}</div>
+            <div class="k">Bundle ID</div><div class="v">${esc(a.bundle_id || "—")}</div>
+            <div class="k">分类</div><div class="v">${esc(a.category)}</div>
+          </div>
+          ${ins.cmd ? `<div class="cmdbox" id="cmdText">${esc(ins.cmd)}</div>
+          <button class="btn-line" id="copyBtn">复制命令</button><span class="copied" id="copiedTip"></span>` : ""}
+          ${ins.url ? `<a class="btn-primary" href="${esc(ins.url)}" target="_blank" rel="noopener">${primaryLabel} →</a>` : ""}
+          <div class="hint">${
+            ins.mode === "appstore"
+              ? "点按钮会在 App Store 打开发行页；装好后直接从商店安装，无需 sudo。也可在终端用 mas 命令。"
+              : ins.mode === "dmg"
+              ? "下载得到 .dmg 或 .zip，双击后把应用拖进「应用程序」文件夹即可覆盖升级；数据与授权一般会保留。"
+              : "该应用没有可直接下载的安装包，请到官方页面按提示下载。"
+          }</div>`;
+        document.getElementById("mask").classList.add("show");
+        document.getElementById("sheet").classList.add("show");
+        const cb = document.getElementById("copyBtn");
+        if (cb) cb.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(ins.cmd);
+            document.getElementById("copiedTip").textContent = "已复制 ✓";
+          } catch (e) {
+            const r = document.createRange(); r.selectNode(document.getElementById("cmdText"));
+            const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+            document.execCommand("copy");
+            document.getElementById("copiedTip").textContent = "已复制 ✓";
+          }
+        };
+      }
+
+      function closeSheet() {
+        document.getElementById("mask").classList.remove("show");
+        document.getElementById("sheet").classList.remove("show");
       }
 
       function fillSummary() {
+        const t = DATA.totals;
         document.getElementById("s-updated").textContent = DATA.updated;
-        document.getElementById("s-count").textContent = DATA.totals.count + " 个";
-        document.getElementById("s-size").textContent = DATA.totals.size;
-        document.getElementById("s-mas").textContent = DATA.totals.mas + " 个";
-        document.title = `软件备份（${DATA.totals.count} 个应用）· 0515364.xyz`;
+        document.getElementById("s-count").textContent = t.count + " 个";
+        document.getElementById("s-size").textContent = t.size;
+        document.getElementById("s-src").innerHTML = `<small>App Store ${t.mas} · GitHub ${t.github} · 官网 ${t.official}</small>`;
+        document.title = `软件备份（${t.count} 个应用）`;
         if (DATA.login_items) {
           const el = document.getElementById("login");
           el.style.display = "block";
@@ -282,11 +282,13 @@
       fetch(DATA_URL + "?v=" + Date.now())
         .then((r) => r.json())
         .then((d) => { DATA = d; fillSummary(); renderChips(); render(); })
-        .catch(() => {
-          document.getElementById("sections").innerHTML = '<p class="empty">数据加载失败，请稍后重试</p>';
-        });
+        .catch(() => { document.getElementById("sections").innerHTML = '<p class="empty">数据加载失败，请稍后重试</p>'; });
 
       document.getElementById("q").addEventListener("input", render);
+      document.getElementById("sort").addEventListener("change", render);
+      document.getElementById("mask").addEventListener("click", closeSheet);
+      document.getElementById("closeBtn").addEventListener("click", closeSheet);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
     </script>
   </body>
 </html>
