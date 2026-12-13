@@ -165,7 +165,7 @@
 
     <div class="tools">
       <div class="row">
-        <input class="search" id="q" type="search" placeholder="搜索应用名称、Bundle ID、来源…" autocomplete="off" />
+        <input class="search" id="q" type="search" placeholder="搜索应用名称、功能或来源…" autocomplete="off" />
         <select id="sort">
           <option value="size">按体积排序</option>
           <option value="name">按名称排序</option>
@@ -254,7 +254,6 @@
       function card(a) {
         const cls = SRC_CLASS[a.source_kind] || "web";
         const sec = a.install && a.install.mode !== "appstore" && a.install.open_url ? a.install.open_url : (a.url || "");
-        const d = [a.bundle_id, a.days != null ? "已装 " + a.days + " 天" : "", "占总量 " + a.share + "%"].filter(Boolean).join(" · ");
         return `<div class="app">
           <div class="app-top"><div class="app-name">${esc(a.name)}</div><div class="ver">v${esc(a.version)}</div></div>
           <div class="meta">
@@ -264,7 +263,6 @@
             ${a.install && a.install.tag && verCmp(a.install.tag, a.version) > 0 ? `<span class="tag ${cls}">可升级 ${esc(a.install.tag)}</span>` : ""}
           </div>
           <div class="desc">${esc(a.desc || "—")}</div>
-          <div class="detail">${esc(d)}</div>
           ${a.note ? `<div class="note">${esc(a.note)}</div>` : ""}
           <div class="actions">
             <button class="btn-primary" data-id="${esc(a.id)}">一键安装</button>
@@ -307,9 +305,8 @@
         document.getElementById("sheetBody").innerHTML = `
           <h3>${esc(a.name)} <span class="ver">v${esc(a.version)}</span> <span class="tag ${cls}">${esc(a.source_kind)}</span> ${tagTxt}</h3>
           <div class="kv">
-            <div class="k">体积</div><div class="v">${esc(a.size)}（占总量 ${a.share}%）</div>
-            <div class="k">安装日期</div><div class="v">${esc(a.installed)}${a.days != null ? "（已装 " + a.days + " 天）" : ""}</div>
-            <div class="k">Bundle ID</div><div class="v">${esc(a.bundle_id || "—")}</div>
+            <div class="k">体积</div><div class="v">${esc(a.size)}</div>
+            <div class="k">安装日期</div><div class="v">${esc(a.installed)}</div>
             <div class="k">分类</div><div class="v">${esc(a.category)}</div>
           </div>
           <div class="feat"><div class="ft">${esc(a.desc || "功能说明待补充")}</div><ul>${(a.features || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>
