@@ -2,14 +2,14 @@
  "updated": "2026-12-13",
  "device": "MacBook Pro（Apple Silicon，macOS）",
  "login_items": "Stats、Snipaste、Thaw、豆包、FineTune",
- "overrides_updated": null,
+ "overrides_updated": "2026-12-13T10:41:53",
  "site": {},
  "totals": {
-  "count": 34,
-  "size": "27.8 GB",
+  "count": 35,
+  "size": "27.9 GB",
   "mas": 2,
   "github": 9,
-  "official": 23
+  "official": 24
  },
  "apps": [
   {
@@ -386,7 +386,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 9.6,
+   "share": 9.5,
    "first_seen": "2026-12-11"
   },
   {
@@ -681,6 +681,35 @@
    "first_seen": "2026-12-11"
   },
   {
+   "id": "io.tailscale.ipn.macsys",
+   "bundle_id": "io.tailscale.ipn.macsys",
+   "version": "1.106.5",
+   "size_kb": 78876,
+   "installed": "2026-12-13",
+   "name": "Tailscale",
+   "category": "系统工具",
+   "url": "https://tailscale.com/download/mac",
+   "note": "组虚拟局域网；需在系统设置里允许网络扩展",
+   "desc": "跨设备组网与远程直连",
+   "features": [
+    "登录账号后自动组虚拟局域网",
+    "直连 NAS / 云主机，无需公网 IP",
+    "支持 Exit Node 与内网穿透"
+   ],
+   "size": "77 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "dmg",
+    "url": "https://pkgs.tailscale.com/stable/Tailscale-latest-macos.pkg",
+    "open_url": "https://tailscale.com/download/mac",
+    "cmd": "curl -L \"https://pkgs.tailscale.com/stable/Tailscale-latest-macos.pkg\" -o /tmp/Tailscale.dmg && open /tmp/Tailscale.dmg"
+   },
+   "days": 0,
+   "share": 0.3,
+   "first_seen": "2026-12-13"
+  },
+  {
    "id": "com.stonerl.Thaw",
    "bundle_id": "com.stonerl.Thaw",
    "version": "3.0.0",
@@ -829,8 +858,8 @@
   {
    "id": "org.wireshark.Wireshark",
    "bundle_id": "org.wireshark.Wireshark",
-   "version": "4.6.10",
-   "size_kb": 441732,
+   "version": "5.0.0",
+   "size_kb": 462092,
    "installed": "2026-12-13",
    "name": "Wireshark",
    "category": "系统工具",
@@ -842,7 +871,7 @@
     "着色规则与协议解析",
     "导出 pcap 供深入分析"
    ],
-   "size": "431 MB",
+   "size": "451 MB",
    "repo": null,
    "source_kind": "官方网站",
    "install": {
@@ -852,7 +881,7 @@
     "cmd": "curl -L \"https://2.na.dl.wireshark.org/osx/Wireshark%204.6.10.dmg\" -o /tmp/Wireshark.dmg && open /tmp/Wireshark.dmg"
    },
    "days": 0,
-   "share": 1.5,
+   "share": 1.6,
    "first_seen": "2026-12-13"
   },
   {
@@ -978,7 +1007,7 @@
    "version": "9.1.0",
    "size_kb": 406632,
    "installed": "2026-12-10",
-   "name": "红果短剧",
+   "name": "红果短剧-桌面版",
    "category": "社交与娱乐",
    "url": "https://github.com/jackotom/hongguo-drama/releases",
    "note": "",
@@ -1051,6 +1080,14 @@
    "size": "431 MB",
    "source": "官方网站",
    "url": "https://www.wireshark.org/download.html"
+  },
+  {
+   "date": "2026-12-13",
+   "name": "Tailscale",
+   "version": "1.106.5",
+   "size": "77 MB",
+   "source": "官方网站",
+   "url": "https://tailscale.com/download/mac"
   }
  ],
  "removed": [
