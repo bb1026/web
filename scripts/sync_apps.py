@@ -370,7 +370,7 @@ def write_md(d):
         items.sort(key=lambda x: -x["size_kb"])
         cap = sum(a["size_kb"] for a in items)
         L.append(f"## {c}（约 {size_text(cap)}）\n")
-        L.append("| 应用 | 功能 | 版本 | 体积 | 安装日期 | 来源 | 下载 / 安装链接 |")
+        L.append("| 应用 | 功能 | 版本 | 体积 | 文件日期 | 来源 | 下载 / 安装链接 |")
         L.append("| --- | --- | --- | --- | --- | --- | --- |")
         for a in items:
             link = a["install"]["url"] or (a["note"] or "待确认")
@@ -393,7 +393,7 @@ def write_md(d):
         L.append("_暂无卸载记录_")
     L.append("\n## 备注\n")
     L.append("- `Safari.app` 只是指向系统 Cryptex 目录的别名，未计入；`豆包浏览器.app` 是指向「豆包」的 Mac 别名文件，不算独立应用。")
-    L.append("- 体积按 `du -sk` 统计，含应用内资源；安装日期取应用包体更新时间。")
+    L.append("- 体积按 `du -sk` 统计，含应用内资源；「文件日期」是应用包体的修改时间，不等于真实安装日期，仅供参考。")
     L.append("- 来源判定：带 `_MASReceipt` 收据记 App Store；下载页为 github.com 记 GitHub；其余记官方网站。")
     L.append("- 云电脑页面上每张卡片都有「一键安装」，给出官方直链 / App Store 入口，并可复制命令到终端执行。")
     L.append("- 「功能」一列按官方介绍整理：一句话定位 + 页面点开可看 3 条功能要点。")
