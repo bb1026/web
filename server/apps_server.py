@@ -95,6 +95,13 @@ def write_atomic(path, text):
     os.replace(tmp, path)
 
 
+def size_text(kb):
+    mb = kb / 1024.0
+    if mb >= 1024:
+        return "%.1f GB" % (mb / 1024.0)
+    return "%d MB" % round(mb)
+
+
 def merged_apps():
     base = read_json(os.path.join(APPS_DIR, "apps.json"), {"apps": [], "totals": {}})
     ov = read_json(OVERRIDES, {"items": {}}).get("items") or {}
@@ -113,6 +120,14 @@ def merged_apps():
             ins["url"] = patch["install_url"]
             ins["mode"] = "dmg" if re.search(r"\.(dmg|zip|tgz)(\?|$)", patch["install_url"]) else "page"
             ins["cmd"] = 'curl -L "%s" -o /tmp/pkg.dmg && open /tmp/pkg.dmg' % patch["install_url"] if ins["mode"] == "dmg" else ""
+    vis = [a for a in base.get("apps", []) if not a.get("hidden")]
+    base["totals"] = {
+        "count": len(vis),
+        "size": size_text(sum(a.get("size_kb") or 0 for a in vis)),
+        "mas": sum(1 for a in vis if a.get("source_kind") == "App Store"),
+        "github": sum(1 for a in vis if a.get("source_kind") == "GitHub"),
+        "official": sum(1 for a in vis if a.get("source_kind") == "官方网站"),
+    }
     base["overrides_updated"] = read_json(OVERRIDES, {}).get("updated")
     return base
 
