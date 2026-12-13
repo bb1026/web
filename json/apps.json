@@ -5,9 +5,9 @@
  "overrides_updated": "2026-12-13T10:41:53",
  "site": {},
  "totals": {
-  "count": 35,
+  "count": 36,
   "size": "27.9 GB",
-  "mas": 2,
+  "mas": 3,
   "github": 9,
   "official": 24
  },
@@ -357,7 +357,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 9.3,
+   "share": 9.2,
    "first_seen": "2026-12-11"
   },
   {
@@ -592,6 +592,31 @@
    "first_seen": "2026-12-11"
   },
   {
+   "id": "com.liguangming.Shadowrocket",
+   "bundle_id": "com.liguangming.Shadowrocket",
+   "version": "2.2.93",
+   "size_kb": 38600,
+   "installed": "2026-12-13",
+   "name": "Shadowrocket",
+   "category": "系统工具",
+   "url": "",
+   "note": "待确认下载地址",
+   "desc": "",
+   "features": [],
+   "size": "38 MB",
+   "repo": null,
+   "source_kind": "App Store",
+   "install": {
+    "mode": "appstore",
+    "url": "",
+    "open_url": "",
+    "cmd": ""
+   },
+   "days": 0,
+   "share": 0.1,
+   "first_seen": "2026-12-13"
+  },
+  {
    "id": "com.Snipaste",
    "bundle_id": "com.Snipaste",
    "version": "2.11.3",
@@ -823,7 +848,7 @@
     "cmd": ""
    },
    "days": 3,
-   "share": 5.1,
+   "share": 5.0,
    "first_seen": "2026-12-11"
   },
   {
@@ -1088,6 +1113,14 @@
    "size": "77 MB",
    "source": "官方网站",
    "url": "https://tailscale.com/download/mac"
+  },
+  {
+   "date": "2026-12-13",
+   "name": "Shadowrocket",
+   "version": "2.2.93",
+   "size": "38 MB",
+   "source": "App Store",
+   "url": ""
   }
  ],
  "removed": [
