@@ -161,6 +161,15 @@
 
       const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const gb = (kb) => kb >= 1048576 ? (kb / 1048576).toFixed(1) + " GB" : Math.round(kb / 1024) + " MB";
+      const verNum = (s) => (String(s || "").match(/\d+(\.\d+)*/) || [""])[0];
+      function verCmp(a, b) {
+        const x = verNum(a).split(".").map(Number), y = verNum(b).split(".").map(Number);
+        for (let i = 0; i < Math.max(x.length, y.length); i++) {
+          const d = (x[i] || 0) - (y[i] || 0);
+          if (d) return d > 0 ? 1 : -1;
+        }
+        return 0;
+      }
 
       function renderChips() {
         document.getElementById("chips").innerHTML = ["全部", ...CATS]
@@ -186,6 +195,7 @@
             <span class="tag">${esc(a.size)}</span>
             <span class="tag">${esc(a.installed)}</span>
             <span class="tag ${cls}">${esc(a.source_kind)}</span>
+            ${a.install && a.install.tag && verCmp(a.install.tag, a.version) > 0 ? `<span class="tag ${cls}">可升级 ${esc(a.install.tag)}</span>` : ""}
           </div>
           <div class="detail">${esc(d)}</div>
           ${a.note ? `<div class="note">${esc(a.note)}</div>` : ""}
@@ -224,7 +234,9 @@
         const cls = SRC_CLASS[a.source_kind] || "web";
         const ins = a.install || {};
         const primaryLabel = ins.mode === "appstore" ? "打开 App Store 安装" : ins.mode === "dmg" ? "下载安装包" : "前往下载页";
-        const tagTxt = ins.tag ? `<span class="tag ${cls}">最新 ${esc(ins.tag)}</span>` : "";
+        const newer = ins.tag && verCmp(ins.tag, a.version) > 0;
+        const older = ins.tag && verCmp(ins.tag, a.version) <= 0;
+        const tagTxt = newer ? `<span class="tag ${cls}">可升级 ${esc(ins.tag)}</span>` : "";
         document.getElementById("sheetBody").innerHTML = `
           <h3>${esc(a.name)} <span class="ver">v${esc(a.version)}</span> <span class="tag ${cls}">${esc(a.source_kind)}</span> ${tagTxt}</h3>
           <div class="kv">
@@ -236,7 +248,7 @@
           ${ins.cmd ? `<div class="cmdbox" id="cmdText">${esc(ins.cmd)}</div>
           <button class="btn-line" id="copyBtn">复制命令</button><span class="copied" id="copiedTip"></span>` : ""}
           ${ins.url ? `<a class="btn-primary" href="${esc(ins.url)}" target="_blank" rel="noopener">${primaryLabel} →</a>` : ""}
-          <div class="hint">${
+          <div class="hint">${older ? `官方发布页当前为 ${esc(ins.tag)}，低于本机已装 v${esc(a.version)}，链接仅作备用。` : ""}${
             ins.mode === "appstore"
               ? "点按钮会在 App Store 打开发行页；装好后直接从商店安装，无需 sudo。也可在终端用 mas 命令。"
               : ins.mode === "dmg"
