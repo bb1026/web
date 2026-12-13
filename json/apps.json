@@ -73,9 +73,9 @@
    "size": "255 MB",
    "installed": "2026-12-07",
    "source": "官网/第三方",
-   "category": "系统工具",
-   "url": "",
-   "note": "待确认下载地址",
+   "category": "浏览器与下载",
+   "url": "https://www.datatool.vip/",
+   "note": "视频下载工具（DataTool.vip）",
    "first_seen": "2026-12-13"
   },
   {
@@ -436,7 +436,7 @@
    "version": "3.0.3",
    "size": "255 MB",
    "source": "官网/第三方",
-   "url": ""
+   "url": "https://www.datatool.vip/"
   }
  ],
  "removed": []

@@ -63,6 +63,7 @@ META = {
     "com.tencent.yybmac":        ("腾讯应用宝", "浏览器与下载", "https://sj.qq.com/", ""),
 
     "com.vmware.fusion":         ("VMware Fusion", "虚拟机", "https://www.vmware.com/products/fusion.html", ""),
+    "vip.datatool.datatool":     ("DataTool", "浏览器与下载", "https://www.datatool.vip/", "视频下载工具（DataTool.vip）"),
 }
 
 LOGIN_ITEMS = "Stats、Snipaste、Thaw、豆包、FineTune"
@@ -165,6 +166,15 @@ def main():
         if prev is None and a["name"] not in removed_names:
             changes.append({"date": date, "name": a["name"], "version": a["version"],
                             "size": a["size"], "source": a["source"], "url": a["url"]})
+
+    # 补全历史变更记录里缺失的下载链接（例如新装当天还没查到官网）
+    by_name = {a["name"]: a for a in apps}
+    for x in changes:
+        a = by_name.get(x.get("name"))
+        if a and not x.get("url") and a.get("url"):
+            x["url"] = a["url"]
+            x["size"] = a.get("size") or x.get("size")
+            x["version"] = a.get("version") or x.get("version")
 
     current_ids = {a["id"] for a in apps}
     for k, x in old_map.items():
