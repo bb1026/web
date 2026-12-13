@@ -57,6 +57,7 @@ META = {
     "com.tencent.qq":            ("QQ", "社交与娱乐", "https://im.qq.com/macqq/index.shtml", ""),
     "com.bytedance.douyin.desktop": ("抖音", "社交与娱乐", "https://www.douyin.com/downloadpage/pc", ""),
     "io.github.jackotom.hongguo-drama-mac": ("红果短剧", "社交与娱乐", "https://github.com/jackotom/hongguo-drama/releases", ""),
+    "net.whatsapp.WhatsApp":     ("WhatsApp", "社交与娱乐", "https://www.whatsapp.com/download", "App Store 亦有同一版本"),
 
     "com.mak5er.aircard":        ("AirCard", "系统工具", "https://github.com/Mak5er/AirCard/releases", ""),
     "com.onkesh.CloseAll":       ("CloseAll", "系统工具", "https://github.com/Alhamou/closeAll/releases", ""),
@@ -95,6 +96,7 @@ DIRECT_DL = {
     "com.google.Chrome": "https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg",
     "com.microsoft.VSCode": "https://update.code.visualstudio.com/latest/darwin-arm64/stable",
     "com.openai.codex": "https://persistent.oaistatic.com/sidekick/public/ChatGPT.dmg",
+    "net.whatsapp.WhatsApp": "https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release",
 }
 
 MAS_IDS = {
@@ -122,6 +124,7 @@ DESC = {
     "com.tencent.xinWeChat": ("即时通讯与文件互传", ["聊天、群聊、语音视频", "文件传输助手跨设备互传", "小程序与公众号"]),
     "com.tencent.qq": ("即时通讯与群组协作", ["好友 / 群聊、文件互传", "语音视频与屏幕共享", "QQ 空间、邮箱入口"]),
     "com.bytedance.douyin.desktop": ("短视频与直播客户端", ["竖屏短视频连播", "直播与弹幕互动", "本地上传、剪辑发布"]),
+    "net.whatsapp.WhatsApp": ("跨平台聊天与通话", ["文字 / 语音 / 视频通话", "端到端加密，手机扫码登录", "群组、文件传输与状态"]),
     "io.github.jackotom.hongguo-drama-mac": ("短剧搜索、播放与追剧", ["三来源聚合搜索", "在线播放与剧集下载", "追剧进度记录（开源第三方）"]),
 
     "com.mak5er.aircard": ("自定义 iPhone 钱包卡片外观", ["替换钱包卡片的图案样式", "支持 iOS 18+，免越狱", "开源小工具"]),
