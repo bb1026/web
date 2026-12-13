@@ -110,6 +110,16 @@ if upgrade:
 else:
     print("\n● 没有检测到需要升级的应用（依据清单记录的版本号）。")
 
+try:
+    import shutil
+    if shutil.which("mas"):
+        o = subprocess.run(["mas", "outdated"], capture_output=True, text=True, timeout=20)
+        if o.returncode == 0 and o.stdout.strip():
+            print("\n● App Store 侧有更新（mas outdated）：")
+            print(o.stdout.strip())
+except Exception:
+    pass
+
 if extra:
     print(f"\n● 本机装了但清单没收录 {len(extra)} 个（可让同步脚本补录）：")
     for e in extra:
