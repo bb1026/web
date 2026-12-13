@@ -60,6 +60,7 @@ META = {
 
     "com.mak5er.aircard":        ("AirCard", "系统工具", "https://github.com/Mak5er/AirCard/releases", ""),
     "com.onkesh.CloseAll":       ("CloseAll", "系统工具", "https://github.com/Alhamou/closeAll/releases", ""),
+    "app.closeall.closeAll":     ("CloseAll", "系统工具", "https://github.com/Alhamou/closeAll/releases", ""),
     "com.finetuneapp.FineTune":  ("FineTune", "系统工具", "https://github.com/ronitsingh10/FineTune/releases", ""),
     "com.hegenberg.KeyboardCleanTool": ("KeyboardCleanTool", "系统工具", "https://folivora.ai/keyboardcleantool", ""),
     "org.p0deje.Maccy":          ("Maccy", "系统工具", "https://github.com/p0deje/Maccy/releases", ""),
@@ -79,6 +80,7 @@ META = {
 GITHUB_REPO = {
     "com.mak5er.aircard": "Mak5er/AirCard",
     "com.onkesh.CloseAll": "Alhamou/closeAll",
+    "app.closeall.closeAll": "Alhamou/closeAll",
     "com.finetuneapp.FineTune": "ronitsingh10/FineTune",
     "com.xychr.ghostdownloader": "XiaoYouChR/Ghost-Downloader-3",
     "io.github.jackotom.hongguo-drama-mac": "jackotom/hongguo-drama",
@@ -124,6 +126,7 @@ DESC = {
 
     "com.mak5er.aircard": ("自定义 iPhone 钱包卡片外观", ["替换钱包卡片的图案样式", "支持 iOS 18+，免越狱", "开源小工具"]),
     "com.onkesh.CloseAll": ("菜单栏一键退出所有应用", ["一键强制退出 Dock 里的应用", "保留访达等常驻进程", "菜单栏常驻、零打扰"]),
+    "app.closeall.closeAll": ("菜单栏一键退出所有应用", ["一键强制退出 Dock 里的应用", "保留访达等常驻进程", "菜单栏常驻、零打扰"]),
     "com.finetuneapp.FineTune": ("按应用独立控制音量", ["每个应用单独调音量", "多设备音频输出与路由", "10 段均衡器，SoundSource 替代"]),
     "com.hegenberg.KeyboardCleanTool": ("锁住键盘，方便清洁", ["一键屏蔽键盘输入", "屏幕提示防误触", "解锁即恢复，无需拔线"]),
     "org.p0deje.Maccy": ("剪贴板历史管理", ["记录文本 / 图片 / 文件复制历史", "快捷搜索、回车即粘贴", "可置顶常用片段"]),

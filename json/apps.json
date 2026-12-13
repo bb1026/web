@@ -7,8 +7,8 @@
   "count": 30,
   "size": "25.7 GB",
   "mas": 2,
-  "github": 8,
-  "official": 20
+  "github": 9,
+  "official": 19
  },
  "apps": [
   {
@@ -806,20 +806,25 @@
    "version": "1.1.0",
    "size_kb": 664,
    "installed": "2026-11-07",
-   "name": "closeAll",
+   "name": "CloseAll",
    "category": "系统工具",
-   "url": "",
-   "note": "待确认下载地址",
-   "desc": "",
-   "features": [],
+   "url": "https://github.com/Alhamou/closeAll/releases",
+   "note": "",
+   "desc": "菜单栏一键退出所有应用",
+   "features": [
+    "一键强制退出 Dock 里的应用",
+    "保留访达等常驻进程",
+    "菜单栏常驻、零打扰"
+   ],
    "size": "1 MB",
-   "repo": null,
-   "source_kind": "官方网站",
+   "repo": "Alhamou/closeAll",
+   "source_kind": "GitHub",
    "install": {
-    "mode": "page",
-    "url": "",
-    "open_url": "",
-    "cmd": ""
+    "mode": "dmg",
+    "url": "https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip",
+    "open_url": "https://github.com/Alhamou/closeAll/releases",
+    "tag": "v1.1.0",
+    "cmd": "curl -L \"https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip\" -o /tmp/CloseAll.dmg && open /tmp/CloseAll.dmg"
    },
    "days": 36,
    "share": 0.0,
