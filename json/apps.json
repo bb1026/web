@@ -3,8 +3,8 @@
  "device": "MacBook Pro（Apple Silicon，macOS）",
  "login_items": "Stats、Snipaste、Thaw、豆包、FineTune",
  "totals": {
-  "count": 29,
-  "size": "25.5 GB",
+  "count": 30,
+  "size": "25.7 GB",
   "mas": 2
  },
  "apps": [
@@ -63,6 +63,20 @@
    "url": "https://www.comfy.org/download",
    "note": "",
    "first_seen": "2026-12-11"
+  },
+  {
+   "id": "vip.datatool.datatool",
+   "name": "DataTool",
+   "bundle_id": "vip.datatool.datatool",
+   "version": "3.0.3",
+   "size_kb": 261252,
+   "size": "255 MB",
+   "installed": "2026-12-07",
+   "source": "官网/第三方",
+   "category": "系统工具",
+   "url": "",
+   "note": "待确认下载地址",
+   "first_seen": "2026-12-13"
   },
   {
    "id": "com.bot.pc.doubao",
@@ -415,6 +429,15 @@
    "first_seen": "2026-12-11"
   }
  ],
- "changes": [],
+ "changes": [
+  {
+   "date": "2026-12-13",
+   "name": "DataTool",
+   "version": "3.0.3",
+   "size": "255 MB",
+   "source": "官网/第三方",
+   "url": ""
+  }
+ ],
  "removed": []
 }

@@ -180,7 +180,15 @@
     </style>
   </head>
   <body>
-    <div class="topbar"><a href="../" class="home-btn">← 返回首页</a></div>
+    <div class="topbar"><a href="../" class="home-btn" id="backLink">← 返回首页</a></div>
+    <script>
+      // 在云电脑上部署时（根目录访问），返回入口指向云电脑状态页
+      if (location.pathname.indexOf("/pages/") < 0) {
+        const b = document.getElementById("backLink");
+        b.href = "https://8000-agrgtoy6ce2hxecbbxubsknsay.instabox.tech";
+        b.textContent = "← 云电脑状态页";
+      }
+    </script>
 
     <h1>软件备份</h1>
     <p class="sub">本机 /Applications 已安装应用清单，数据与本地 Markdown 清单同源</p>
