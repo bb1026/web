@@ -51,6 +51,8 @@ META = {
     "com.todesktop.241012ess7yxs0e": ("Comfy Desktop", "开发与 AI", "https://www.comfy.org/download", ""),
     "com.openai.codex":          ("ChatGPT", "开发与 AI", "https://chatgpt.com/download", ""),
     "com.bot.pc.doubao":         ("豆包", "开发与 AI", "https://www.doubao.com/download", ""),
+    "com.proxyman.NSProxy":      ("Proxyman", "开发与 AI", "https://proxyman.io/", "App Store 亦有；HTTPS 需装证书"),
+    "org.wireshark.Wireshark":   ("Wireshark", "系统工具", "https://www.wireshark.org/download.html", "抓包需授权 BPF 权限"),
     "com.meta.endo":             ("Muse", "开发与 AI", "https://www.meta.com/", "Meta 内测原型应用，无公开下载页"),
 
     "com.tencent.xinWeChat":     ("微信 WeChat", "社交与娱乐", "https://mac.weixin.qq.com/", ""),
@@ -97,6 +99,8 @@ DIRECT_DL = {
     "com.microsoft.VSCode": "https://update.code.visualstudio.com/latest/darwin-arm64/stable",
     "com.openai.codex": "https://persistent.oaistatic.com/sidekick/public/ChatGPT.dmg",
     "net.whatsapp.WhatsApp": "https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release",
+    "com.proxyman.NSProxy": "https://proxyman.com/release/osx/Proxyman_latest.dmg",
+    "org.wireshark.Wireshark": "https://2.na.dl.wireshark.org/osx/Wireshark%204.6.10.dmg",
 }
 
 MAS_IDS = {
@@ -119,11 +123,15 @@ DESC = {
     "com.todesktop.241012ess7yxs0e": ("节点式 AI 图像 / 视频生成", ["ComfyUI 图形化工作流", "文生图、图生图、图生视频", "本地模型管理，数据不出本机"]),
     "com.openai.codex": ("OpenAI 官方 AI 对话客户端", ["多轮对话与联网搜索", "文件上传、图片理解", "语音输入与快捷唤起"]),
     "com.bot.pc.doubao": ("字节 AI 助手桌面端", ["问答、写作与翻译", "文档 / 图片 / PDF 解析", "划词与截图问答"]),
+    "com.proxyman.NSProxy":      ("Proxyman", "开发与 AI", "https://proxyman.io/", "App Store 亦有；HTTPS 需装证书"),
+    "org.wireshark.Wireshark":   ("Wireshark", "系统工具", "https://www.wireshark.org/download.html", "抓包需授权 BPF 权限"),
     "com.meta.endo": ("Meta 内测原型应用，功能未公开", ["Endo 项目实验性客户端", "无公开下载渠道"]),
 
     "com.tencent.xinWeChat": ("即时通讯与文件互传", ["聊天、群聊、语音视频", "文件传输助手跨设备互传", "小程序与公众号"]),
     "com.tencent.qq": ("即时通讯与群组协作", ["好友 / 群聊、文件互传", "语音视频与屏幕共享", "QQ 空间、邮箱入口"]),
     "com.bytedance.douyin.desktop": ("短视频与直播客户端", ["竖屏短视频连播", "直播与弹幕互动", "本地上传、剪辑发布"]),
+    "com.proxyman.NSProxy": ("图形化 HTTP(S) 抓包调试", ["实时抓 App / 网页请求，分栏查看", "JSON 高亮、断点改包、限速模拟弱网", "手机连同一 Wi-Fi 也能抓包"]),
+    "org.wireshark.Wireshark": ("底层网络协议抓包分析", ["抓 TCP / UDP / DNS / TLS 全量数据包", "着色规则与协议解析", "导出 pcap 供深入分析"]),
     "net.whatsapp.WhatsApp": ("跨平台聊天与通话", ["文字 / 语音 / 视频通话", "端到端加密，手机扫码登录", "群组、文件传输与状态"]),
     "io.github.jackotom.hongguo-drama-mac": ("短剧搜索、播放与追剧", ["三来源聚合搜索", "在线播放与剧集下载", "追剧进度记录（开源第三方）"]),
 

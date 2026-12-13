@@ -2,14 +2,14 @@
  "updated": "2026-12-13",
  "device": "MacBook Pro（Apple Silicon，macOS）",
  "login_items": "Stats、Snipaste、Thaw、豆包、FineTune",
- "overrides_updated": "2026-12-13T10:41:53",
+ "overrides_updated": null,
  "site": {},
  "totals": {
-  "count": 31,
-  "size": "26.6 GB",
+  "count": 34,
+  "size": "27.8 GB",
   "mas": 2,
   "github": 9,
-  "official": 20
+  "official": 23
  },
  "apps": [
   {
@@ -68,7 +68,7 @@
     "cmd": "curl -L \"https://persistent.oaistatic.com/sidekick/public/ChatGPT.dmg\" -o /tmp/ChatGPT.dmg && open /tmp/ChatGPT.dmg"
    },
    "days": 2,
-   "share": 5.4,
+   "share": 5.2,
    "first_seen": "2026-12-11"
   },
   {
@@ -97,7 +97,7 @@
     "cmd": ""
    },
    "days": 3,
-   "share": 1.7,
+   "share": 1.6,
    "first_seen": "2026-12-11"
   },
   {
@@ -155,7 +155,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 5.0,
+   "share": 4.8,
    "first_seen": "2026-12-11"
   },
   {
@@ -244,7 +244,7 @@
     "cmd": "curl -L \"https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg\" -o /tmp/GoogleChrome.dmg && open /tmp/GoogleChrome.dmg"
    },
    "days": 12,
-   "share": 2.8,
+   "share": 2.6,
    "first_seen": "2026-12-11"
   },
   {
@@ -307,6 +307,31 @@
    "first_seen": "2026-12-11"
   },
   {
+   "id": "MiHome",
+   "bundle_id": "",
+   "version": "",
+   "size_kb": 611544,
+   "installed": "2026-12-13",
+   "name": "MiHome",
+   "category": "系统工具",
+   "url": "",
+   "note": "待确认下载地址",
+   "desc": "",
+   "features": [],
+   "size": "597 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "",
+    "open_url": "",
+    "cmd": ""
+   },
+   "days": 0,
+   "share": 2.1,
+   "first_seen": "2026-12-13"
+  },
+  {
    "id": "com.microsoft.Excel",
    "bundle_id": "com.microsoft.Excel",
    "version": "16.115.3",
@@ -332,7 +357,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 9.7,
+   "share": 9.3,
    "first_seen": "2026-12-11"
   },
   {
@@ -361,7 +386,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 10.0,
+   "share": 9.6,
    "first_seen": "2026-12-11"
   },
   {
@@ -390,7 +415,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 8.7,
+   "share": 8.3,
    "first_seen": "2026-12-11"
   },
   {
@@ -419,7 +444,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 10.4,
+   "share": 10.0,
    "first_seen": "2026-12-11"
   },
   {
@@ -476,7 +501,7 @@
     "cmd": ""
    },
    "days": 3,
-   "share": 3.7,
+   "share": 3.6,
    "first_seen": "2026-12-11"
   },
   {
@@ -509,6 +534,35 @@
    "first_seen": "2026-12-11"
   },
   {
+   "id": "com.proxyman.NSProxy",
+   "bundle_id": "com.proxyman.NSProxy",
+   "version": "26.7.0",
+   "size_kb": 147756,
+   "installed": "2026-12-13",
+   "name": "Proxyman",
+   "category": "开发与 AI",
+   "url": "https://proxyman.io/",
+   "note": "App Store 亦有；HTTPS 需装证书",
+   "desc": "图形化 HTTP(S) 抓包调试",
+   "features": [
+    "实时抓 App / 网页请求，分栏查看",
+    "JSON 高亮、断点改包、限速模拟弱网",
+    "手机连同一 Wi-Fi 也能抓包"
+   ],
+   "size": "144 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "dmg",
+    "url": "https://proxyman.com/release/osx/Proxyman_latest.dmg",
+    "open_url": "https://proxyman.io/",
+    "cmd": "curl -L \"https://proxyman.com/release/osx/Proxyman_latest.dmg\" -o /tmp/Proxyman.dmg && open /tmp/Proxyman.dmg"
+   },
+   "days": 0,
+   "share": 0.5,
+   "first_seen": "2026-12-13"
+  },
+  {
    "id": "com.tencent.qq",
    "bundle_id": "com.tencent.qq",
    "version": "7.0.0",
@@ -534,7 +588,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 4.2,
+   "share": 4.0,
    "first_seen": "2026-12-11"
   },
   {
@@ -682,7 +736,7 @@
     "cmd": ""
    },
    "days": 117,
-   "share": 3.4,
+   "share": 3.3,
    "first_seen": "2026-12-11"
   },
   {
@@ -711,7 +765,7 @@
     "cmd": "curl -L \"https://update.code.visualstudio.com/latest/darwin-arm64/stable\" -o /tmp/VSCode.dmg && open /tmp/VSCode.dmg"
    },
    "days": 17,
-   "share": 3.4,
+   "share": 3.3,
    "first_seen": "2026-12-11"
   },
   {
@@ -740,7 +794,7 @@
     "cmd": ""
    },
    "days": 3,
-   "share": 5.3,
+   "share": 5.1,
    "first_seen": "2026-12-11"
   },
   {
@@ -769,7 +823,36 @@
     "cmd": "curl -L \"https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release\" -o /tmp/WhatsApp.dmg && open /tmp/WhatsApp.dmg"
    },
    "days": 0,
-   "share": 3.3,
+   "share": 3.2,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "id": "org.wireshark.Wireshark",
+   "bundle_id": "org.wireshark.Wireshark",
+   "version": "4.6.10",
+   "size_kb": 441732,
+   "installed": "2026-12-13",
+   "name": "Wireshark",
+   "category": "系统工具",
+   "url": "https://www.wireshark.org/download.html",
+   "note": "抓包需授权 BPF 权限",
+   "desc": "底层网络协议抓包分析",
+   "features": [
+    "抓 TCP / UDP / DNS / TLS 全量数据包",
+    "着色规则与协议解析",
+    "导出 pcap 供深入分析"
+   ],
+   "size": "431 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "dmg",
+    "url": "https://2.na.dl.wireshark.org/osx/Wireshark%204.6.10.dmg",
+    "open_url": "https://www.wireshark.org/download.html",
+    "cmd": "curl -L \"https://2.na.dl.wireshark.org/osx/Wireshark%204.6.10.dmg\" -o /tmp/Wireshark.dmg && open /tmp/Wireshark.dmg"
+   },
+   "days": 0,
+   "share": 1.5,
    "first_seen": "2026-12-13"
   },
   {
@@ -798,7 +881,7 @@
     "cmd": "mas install 497799835"
    },
    "days": 5,
-   "share": 14.0,
+   "share": 13.4,
    "first_seen": "2026-12-11"
   },
   {
@@ -827,7 +910,7 @@
     "cmd": ""
    },
    "days": 5,
-   "share": 0.7,
+   "share": 0.6,
    "first_seen": "2026-12-11"
   },
   {
@@ -886,7 +969,7 @@
     "cmd": ""
    },
    "days": 9,
-   "share": 2.9,
+   "share": 2.8,
    "first_seen": "2026-12-11"
   },
   {
@@ -895,7 +978,7 @@
    "version": "9.1.0",
    "size_kb": 406632,
    "installed": "2026-12-10",
-   "name": "红果短剧-桌面版",
+   "name": "红果短剧",
    "category": "社交与娱乐",
    "url": "https://github.com/jackotom/hongguo-drama/releases",
    "note": "",
@@ -916,7 +999,7 @@
     "cmd": "curl -L \"https://github.com/jackotom/hongguo-drama/releases/download/v9.2/Hongguo-9.2-mac-arm64.dmg\" -o /tmp/红果短剧.dmg && open /tmp/红果短剧.dmg"
    },
    "days": 3,
-   "share": 1.5,
+   "share": 1.4,
    "first_seen": "2026-12-11"
   }
  ],
@@ -944,6 +1027,30 @@
    "size": "912 MB",
    "source": "官方网站",
    "url": "https://www.whatsapp.com/download"
+  },
+  {
+   "date": "2026-12-13",
+   "name": "MiHome",
+   "version": "",
+   "size": "597 MB",
+   "source": "官方网站",
+   "url": ""
+  },
+  {
+   "date": "2026-12-13",
+   "name": "Proxyman",
+   "version": "26.7.0",
+   "size": "144 MB",
+   "source": "官方网站",
+   "url": "https://proxyman.io/"
+  },
+  {
+   "date": "2026-12-13",
+   "name": "Wireshark",
+   "version": "4.6.10",
+   "size": "431 MB",
+   "source": "官方网站",
+   "url": "https://www.wireshark.org/download.html"
   }
  ],
  "removed": [
