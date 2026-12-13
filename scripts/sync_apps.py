@@ -403,6 +403,10 @@ def push_server(d):
         run(f"cat > {SERVER_DIR}/index.html.tmp && mv {SERVER_DIR}/index.html.tmp {SERVER_DIR}/index.html", page)
         run(f"cat > {SERVER_DIR}/apps.json.tmp && mv {SERVER_DIR}/apps.json.tmp {SERVER_DIR}/apps.json",
             json.dumps(d, ensure_ascii=False, indent=1))
+        chk = os.path.join(WEB, "check.sh")
+        if os.path.exists(chk):
+            run(f"cat > {SERVER_DIR}/check.sh.tmp && mv {SERVER_DIR}/check.sh.tmp {SERVER_DIR}/check.sh && chmod 644 {SERVER_DIR}/check.sh",
+                open(chk, encoding="utf-8").read())
         run("systemctl is-active --quiet muse-apps || (systemctl daemon-reload; systemctl enable --now muse-apps)")
         print(f"云电脑已同步：{SERVER_PAGE}（{d['updated']}，{len(d['apps'])} 个应用）")
     except Exception as e:
@@ -412,7 +416,7 @@ def push_server(d):
 def git_push(date):
     def run(*a):
         return subprocess.run(a, cwd=WEB, capture_output=True, text=True)
-    run("git", "add", "json/apps.json", "pages/apps.html", "scripts/sync_apps.py", "index.html", "sitemap.xml")
+    run("git", "add", "json/apps.json", "pages/apps.html", "scripts/sync_apps.py", "index.html", "sitemap.xml", "check.sh")
     st = run("git", "status", "--porcelain")
     if not st.stdout.strip():
         print("无改动，跳过提交")

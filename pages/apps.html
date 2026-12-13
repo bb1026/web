@@ -84,6 +84,24 @@
       .btn-line:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
       .btn-line.disabled { color: var(--sub); border-color: var(--line); cursor: default; }
       .empty { text-align: center; color: var(--sub); padding: 30px 0; }
+      .notice {
+        font-size: 13px; line-height: 1.7; padding: 10px 13px; border-radius: 10px;
+        border: 1px dashed color-mix(in srgb, var(--accent) 40%, transparent);
+        background: color-mix(in srgb, var(--accent) 7%, transparent);
+        color: var(--text); margin: 0 0 14px;
+      }
+      .checker {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 12px 14px; box-shadow: var(--shadow); margin-bottom: 16px;
+      }
+      .checker .ci { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+      .checker .ct { font-size: 12.5px; color: var(--sub); margin: 4px 0 8px; }
+      .cmdline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .cmdline code {
+        flex: 1 1 240px; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px;
+        background: color-mix(in srgb, var(--line) 40%, transparent); padding: 8px 10px;
+        border-radius: 8px; word-break: break-all;
+      }
 
       /* 一键安装弹层 */
       .mask { position: fixed; inset: 0; background: rgba(0,0,0,.42); backdrop-filter: blur(3px); display: none; z-index: 200; }
@@ -122,11 +140,23 @@
     <h1>软件备份</h1>
     <p class="sub">本机 /Applications 已安装应用清单，与本地 Markdown 清单、云电脑数据同源</p>
 
+    <div class="notice" id="devbar" hidden></div>
+
     <div class="summary">
       <div class="stat"><div class="k">最后更新</div><div class="v" id="s-updated">—</div></div>
       <div class="stat"><div class="k">应用数量</div><div class="v" id="s-count">—</div></div>
       <div class="stat"><div class="k">占用空间</div><div class="v" id="s-size">—</div></div>
       <div class="stat"><div class="k">来源分布</div><div class="v" id="s-src">—</div></div>
+    </div>
+
+    <div class="checker" id="checker" hidden>
+      <div class="ci">🧪 检查我这台电脑</div>
+      <div class="ct">在这台 Mac 的「终端」里粘一行命令，直接读出本机 <code>/Applications</code> 与清单的差异：哪些没装、哪些能升级、哪些清单没收。只读 Info.plist，不下载、不安装。</div>
+      <div class="cmdline">
+        <code id="checkCmd">curl -fsSL https://0515364.xyz/check.sh | bash</code>
+        <button class="btn-line" id="copyCheck">复制命令</button>
+        <span class="copied" id="checkTip"></span>
+      </div>
     </div>
 
     <div class="tools">
@@ -158,6 +188,37 @@
       const CATS = ["办公与文档", "开发与 AI", "社交与娱乐", "系统工具", "浏览器与下载", "虚拟机"];
       const SRC_CLASS = { "App Store": "mas", "GitHub": "gh", "官方网站": "web" };
       let DATA = null, cat = "全部", current = null;
+      const isMac = /Macintosh|Mac OS X/.test(navigator.userAgent);
+
+      (function () {
+        const bar = document.getElementById("devbar");
+        if (isMac) {
+          bar.textContent = "💻 你正在 Mac 上查看。这里的「安装日期 / 可升级」是 MacBook Pro 那台机器的扫描快照，不代表当前这台电脑；想确认本机情况，用下面「检查我这台电脑」跑一次。";
+        } else {
+          bar.innerHTML = "📱 你当前不在 macOS 上，网页读取不到这台设备的已安装软件，所以这里显示的仍是 MacBook Pro 的安装快照，「可升级」也只对那台 Mac 有效。命令检测仅支持在 Mac 终端运行。";
+          document.getElementById("checker").hidden = true;
+        }
+        bar.hidden = false;
+      })();
+
+      async function copyText(text, tipEl) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (e) {
+          const r = document.createRange();
+          r.selectNodeContents(tipEl.dataset.src ? document.getElementById(tipEl.dataset.src) : tipEl);
+          const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+          document.execCommand("copy");
+        }
+        tipEl.textContent = "已复制 ✓";
+        setTimeout(() => { tipEl.textContent = ""; }, 2000);
+      }
+
+      document.getElementById("copyCheck").addEventListener("click", (e) => {
+        const tip = document.getElementById("checkTip");
+        tip.dataset.src = "checkCmd";
+        copyText(document.getElementById("checkCmd").textContent.trim(), tip);
+      });
 
       const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const gb = (kb) => kb >= 1048576 ? (kb / 1048576).toFixed(1) + " GB" : Math.round(kb / 1024) + " MB";
@@ -248,7 +309,7 @@
           ${ins.cmd ? `<div class="cmdbox" id="cmdText">${esc(ins.cmd)}</div>
           <button class="btn-line" id="copyBtn">复制命令</button><span class="copied" id="copiedTip"></span>` : ""}
           ${ins.url ? `<a class="btn-primary" href="${esc(ins.url)}" target="_blank" rel="noopener">${primaryLabel} →</a>` : ""}
-          <div class="hint">${older ? `官方发布页当前为 ${esc(ins.tag)}，低于本机已装 v${esc(a.version)}，链接仅作备用。` : ""}${
+          <div class="hint">${!isMac ? "⚠️ 当前设备不是 Mac，以下链接均为 macOS 版本。 " : ""}${older ? `官方发布页当前为 ${esc(ins.tag)}，低于本机已装 v${esc(a.version)}，链接仅作备用。` : ""}${
             ins.mode === "appstore"
               ? "点按钮会在 App Store 打开发行页；装好后直接从商店安装，无需 sudo。也可在终端用 mas 命令。"
               : ins.mode === "dmg"
