@@ -100,7 +100,7 @@
 
       function siteCard() {
         const v = (f) => SITE[f] ?? DEF_SITE[f];
-        document.getElementById("siteCard").innerHTML = `<div class="card open" id="sc">
+        document.getElementById("siteCard").innerHTML = `<div class="card${openK.has("sc") ? " open" : ""}" id="sc">
           <div class="c-head" data-toggle="sc"><b>页面文案 · 检查我这台电脑</b><span class="pill">站点设置</span><span class="caret">▸</span></div>
           <div class="c-body">
             <div class="grid">
@@ -152,7 +152,7 @@
       }
 
       // 展开 / 收起（记忆哪个卡片打开）
-      const openK = new Set();
+      const openK = new Set(["sc"]);
       document.addEventListener("click", (e) => {
         const t = e.target.closest("[data-toggle]");
         if (!t) return;
