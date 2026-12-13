@@ -194,6 +194,7 @@
         const bar = document.getElementById("devbar");
         if (isMac) {
           bar.textContent = "💻 你正在 Mac 上查看。这里的「安装日期 / 可升级」是 MacBook Pro 那台机器的扫描快照，不代表当前这台电脑；想确认本机情况，用下面「检查我这台电脑」跑一次。";
+          document.getElementById("checker").hidden = false;
         } else {
           bar.innerHTML = "📱 你当前不在 macOS 上，网页读取不到这台设备的已安装软件，所以这里显示的仍是 MacBook Pro 的安装快照，「可升级」也只对那台 Mac 有效。命令检测仅支持在 Mac 终端运行。";
           document.getElementById("checker").hidden = true;
