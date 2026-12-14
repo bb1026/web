@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "device": "MacBook Pro（Apple Silicon，macOS）",
  "login_items": "Stats、Snipaste、Thaw、豆包、FineTune",
  "overrides_updated": "2026-12-13T10:41:53",
@@ -38,7 +38,7 @@
     "tag": "v1.2.6",
     "cmd": "curl -L \"https://github.com/Mak5er/AirCard/releases/download/v1.2.6/AirCard.dmg\" -o /tmp/AirCard.dmg && open /tmp/AirCard.dmg"
    },
-   "days": 3,
+   "days": 4,
    "share": 0.0,
    "first_seen": "2026-12-11"
   },
@@ -67,7 +67,7 @@
     "open_url": "https://chatgpt.com/download",
     "cmd": "curl -L \"https://persistent.oaistatic.com/sidekick/public/ChatGPT.dmg\" -o /tmp/ChatGPT.dmg && open /tmp/ChatGPT.dmg"
    },
-   "days": 2,
+   "days": 3,
    "share": 5.1,
    "first_seen": "2026-12-11"
   },
@@ -96,7 +96,7 @@
     "open_url": "https://1.1.1.1/download",
     "cmd": "curl -L \"https://downloads.cloudflareclient.com/v1/download/macos/ga\" -o /tmp/CloudflareWARP.dmg && open /tmp/CloudflareWARP.dmg"
    },
-   "days": 0,
+   "days": 1,
    "share": 1.7,
    "first_seen": "2026-12-13"
   },
@@ -125,7 +125,7 @@
     "open_url": "https://www.comfy.org/download",
     "cmd": ""
    },
-   "days": 3,
+   "days": 4,
    "share": 1.6,
    "first_seen": "2026-12-11"
   },
@@ -154,7 +154,7 @@
     "open_url": "https://www.datatool.vip/",
     "cmd": ""
    },
-   "days": 6,
+   "days": 7,
    "share": 0.9,
    "first_seen": "2026-12-13"
   },
@@ -183,7 +183,7 @@
     "open_url": "https://www.doubao.com/download",
     "cmd": ""
    },
-   "days": 0,
+   "days": 1,
    "share": 4.7,
    "first_seen": "2026-12-11"
   },
@@ -213,7 +213,7 @@
     "tag": "v1.9.0",
     "cmd": "curl -L \"https://github.com/ronitsingh10/FineTune/releases/download/v1.9.0/FineTune.dmg\" -o /tmp/FineTune.dmg && open /tmp/FineTune.dmg"
    },
-   "days": 2,
+   "days": 3,
    "share": 0.0,
    "first_seen": "2026-12-11"
   },
@@ -243,7 +243,7 @@
     "tag": "v4.6.6",
     "cmd": "curl -L \"https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.6/Ghost-Downloader-v4.6.6-macOS-arm64.dmg\" -o /tmp/GhostDownloader.dmg && open /tmp/GhostDownloader.dmg"
    },
-   "days": 5,
+   "days": 6,
    "share": 0.5,
    "first_seen": "2026-12-11"
   },
@@ -272,7 +272,7 @@
     "open_url": "https://www.google.com/chrome/",
     "cmd": "curl -L \"https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg\" -o /tmp/GoogleChrome.dmg && open /tmp/GoogleChrome.dmg"
    },
-   "days": 12,
+   "days": 13,
    "share": 2.6,
    "first_seen": "2026-12-11"
   },
@@ -301,7 +301,7 @@
     "open_url": "https://folivora.ai/keyboardcleantool",
     "cmd": ""
    },
-   "days": 5,
+   "days": 6,
    "share": 0.0,
    "first_seen": "2026-12-11"
   },
@@ -331,7 +331,7 @@
     "tag": "2.8.0",
     "cmd": "curl -L \"https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip\" -o /tmp/Maccy.dmg && open /tmp/Maccy.dmg"
    },
-   "days": 5,
+   "days": 6,
    "share": 0.0,
    "first_seen": "2026-12-11"
   },
@@ -356,7 +356,7 @@
     "open_url": "",
     "cmd": ""
    },
-   "days": 0,
+   "days": 1,
    "share": 2.1,
    "first_seen": "2026-12-13"
   },
@@ -385,7 +385,7 @@
     "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
     "cmd": ""
    },
-   "days": 5,
+   "days": 6,
    "share": 9.1,
    "first_seen": "2026-12-11"
   },
@@ -414,7 +414,7 @@
     "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
     "cmd": ""
    },
-   "days": 5,
+   "days": 6,
    "share": 9.3,
    "first_seen": "2026-12-11"
   },
@@ -443,7 +443,7 @@
     "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
     "cmd": ""
    },
-   "days": 5,
+   "days": 6,
    "share": 8.1,
    "first_seen": "2026-12-11"
   },
@@ -472,7 +472,7 @@
     "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
     "cmd": ""
    },
-   "days": 5,
+   "days": 6,
    "share": 9.8,
    "first_seen": "2026-12-11"
   },
@@ -500,7 +500,7 @@
     "open_url": "https://www.meta.com/",
     "cmd": ""
    },
-   "days": 1,
+   "days": 2,
    "share": 1.0,
    "first_seen": "2026-12-11"
   },
@@ -529,7 +529,7 @@
     "open_url": "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/download",
     "cmd": ""
    },
-   "days": 3,
+   "days": 4,
    "share": 3.5,
    "first_seen": "2026-12-11"
   },
@@ -558,7 +558,7 @@
     "open_url": "macappstore://apps.apple.com/cn/app/id6469021132",
     "cmd": "mas install 6469021132"
    },
-   "days": 2,
+   "days": 3,
    "share": 0.7,
    "first_seen": "2026-12-11"
   },
@@ -587,7 +587,7 @@
     "open_url": "https://proxyman.io/",
     "cmd": "curl -L \"https://proxyman.com/release/osx/Proxyman_latest.dmg\" -o /tmp/Proxyman.dmg && open /tmp/Proxyman.dmg"
    },
-   "days": 0,
+   "days": 1,
    "share": 0.5,
    "first_seen": "2026-12-13"
   },
@@ -616,7 +616,7 @@
     "open_url": "https://im.qq.com/macqq/index.shtml",
     "cmd": ""
    },
-   "days": 5,
+   "days": 6,
    "share": 3.9,
    "first_seen": "2026-12-11"
   },
@@ -645,7 +645,7 @@
     "open_url": "https://apps.apple.com/sg/app/id932747118",
     "cmd": ""
    },
-   "days": 0,
+   "days": 1,
    "share": 0.1,
    "first_seen": "2026-12-13"
   },
@@ -674,7 +674,7 @@
     "open_url": "https://www.snipaste.com/download.html",
     "cmd": ""
    },
-   "days": 4,
+   "days": 5,
    "share": 0.3,
    "first_seen": "2026-12-11"
   },
@@ -704,7 +704,7 @@
     "tag": "v1.0.3",
     "cmd": "curl -L \"https://github.com/zeyu-snowtale/SnowTale/releases/download/v1.0.3/SnowTale.dmg\" -o /tmp/SnowTale.dmg && open /tmp/SnowTale.dmg"
    },
-   "days": 14,
+   "days": 15,
    "share": 0.1,
    "first_seen": "2026-12-11"
   },
@@ -734,7 +734,7 @@
     "tag": "v3.1.4",
     "cmd": "curl -L \"https://github.com/exelban/stats/releases/download/v3.1.4/Stats.dmg\" -o /tmp/Stats.dmg && open /tmp/Stats.dmg"
    },
-   "days": 7,
+   "days": 8,
    "share": 0.1,
    "first_seen": "2026-12-11"
   },
@@ -763,7 +763,7 @@
     "open_url": "https://tailscale.com/download/mac",
     "cmd": "curl -L \"https://pkgs.tailscale.com/stable/Tailscale-latest-macos.pkg\" -o /tmp/Tailscale.dmg && open /tmp/Tailscale.dmg"
    },
-   "days": 0,
+   "days": 1,
    "share": 0.3,
    "first_seen": "2026-12-13"
   },
@@ -793,7 +793,7 @@
     "tag": "punkto-0.1.2",
     "cmd": "curl -L \"https://github.com/thaw-app/Thaw/releases/download/punkto-0.1.2/Punkto.dmg\" -o /tmp/Thaw.dmg && open /tmp/Thaw.dmg"
    },
-   "days": 1,
+   "days": 2,
    "share": 0.1,
    "first_seen": "2026-12-11"
   },
@@ -822,7 +822,7 @@
     "open_url": "https://www.vmware.com/products/fusion.html",
     "cmd": ""
    },
-   "days": 117,
+   "days": 118,
    "share": 3.2,
    "first_seen": "2026-12-11"
   },
@@ -851,7 +851,7 @@
     "open_url": "https://code.visualstudio.com/download",
     "cmd": "curl -L \"https://update.code.visualstudio.com/latest/darwin-arm64/stable\" -o /tmp/VSCode.dmg && open /tmp/VSCode.dmg"
    },
-   "days": 17,
+   "days": 18,
    "share": 3.2,
    "first_seen": "2026-12-11"
   },
@@ -880,7 +880,7 @@
     "open_url": "https://mac.weixin.qq.com/",
     "cmd": ""
    },
-   "days": 3,
+   "days": 4,
    "share": 5.0,
    "first_seen": "2026-12-11"
   },
@@ -909,7 +909,7 @@
     "open_url": "https://www.whatsapp.com/download",
     "cmd": "curl -L \"https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release\" -o /tmp/WhatsApp.dmg && open /tmp/WhatsApp.dmg"
    },
-   "days": 0,
+   "days": 1,
    "share": 3.1,
    "first_seen": "2026-12-13"
   },
@@ -938,7 +938,7 @@
     "open_url": "https://www.wireshark.org/download.html",
     "cmd": "curl -L \"https://2.na.dl.wireshark.org/osx/Wireshark%204.6.10.dmg\" -o /tmp/Wireshark.dmg && open /tmp/Wireshark.dmg"
    },
-   "days": 0,
+   "days": 1,
    "share": 1.6,
    "first_seen": "2026-12-13"
   },
@@ -967,7 +967,7 @@
     "open_url": "macappstore://apps.apple.com/cn/app/id497799835",
     "cmd": "mas install 497799835"
    },
-   "days": 5,
+   "days": 6,
    "share": 13.1,
    "first_seen": "2026-12-11"
   },
@@ -996,7 +996,7 @@
     "open_url": "https://sj.qq.com/",
     "cmd": ""
    },
-   "days": 5,
+   "days": 6,
    "share": 0.6,
    "first_seen": "2026-12-11"
   },
@@ -1026,7 +1026,7 @@
     "tag": "v1.1.0",
     "cmd": "curl -L \"https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip\" -o /tmp/CloseAll.dmg && open /tmp/CloseAll.dmg"
    },
-   "days": 36,
+   "days": 37,
    "share": 0.0,
    "first_seen": "2026-12-13"
   },
@@ -1055,7 +1055,7 @@
     "open_url": "https://www.douyin.com/downloadpage/pc",
     "cmd": ""
    },
-   "days": 9,
+   "days": 10,
    "share": 2.7,
    "first_seen": "2026-12-11"
   },
@@ -1080,12 +1080,12 @@
    "source_kind": "GitHub",
    "install": {
     "mode": "dmg",
-    "url": "https://github.com/jackotom/hongguo-drama/releases/download/v9.2/Hongguo-9.2-mac-arm64.dmg",
+    "url": "https://github.com/jackotom/hongguo-drama/releases/download/v9.4/Hongguo-9.4-mac-arm64.dmg",
     "open_url": "https://github.com/jackotom/hongguo-drama/releases",
-    "tag": "v9.2",
-    "cmd": "curl -L \"https://github.com/jackotom/hongguo-drama/releases/download/v9.2/Hongguo-9.2-mac-arm64.dmg\" -o /tmp/红果短剧.dmg && open /tmp/红果短剧.dmg"
+    "tag": "v9.4",
+    "cmd": "curl -L \"https://github.com/jackotom/hongguo-drama/releases/download/v9.4/Hongguo-9.4-mac-arm64.dmg\" -o /tmp/红果短剧.dmg && open /tmp/红果短剧.dmg"
    },
-   "days": 3,
+   "days": 4,
    "share": 1.4,
    "first_seen": "2026-12-11"
   }
@@ -1173,55 +1173,55 @@
  ],
  "install_cache": {
   "Mak5er/AirCard": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "asset": "https://github.com/Mak5er/AirCard/releases/download/v1.2.6/AirCard.dmg",
    "tag": "v1.2.6",
    "name": "AirCard.dmg"
   },
   "Alhamou/closeAll": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "asset": "https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip",
    "tag": "v1.1.0",
    "name": "closeAll-1.1.0-macos.zip"
   },
   "ronitsingh10/FineTune": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "asset": "https://github.com/ronitsingh10/FineTune/releases/download/v1.9.0/FineTune.dmg",
    "tag": "v1.9.0",
    "name": "FineTune.dmg"
   },
   "XiaoYouChR/Ghost-Downloader-3": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "asset": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.6/Ghost-Downloader-v4.6.6-macOS-arm64.dmg",
    "tag": "v4.6.6",
    "name": "Ghost-Downloader-v4.6.6-macOS-arm64.dmg"
   },
   "p0deje/Maccy": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "asset": "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip",
    "tag": "2.8.0",
    "name": "Maccy.app.zip"
   },
   "zeyu-snowtale/SnowTale": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "asset": "https://github.com/zeyu-snowtale/SnowTale/releases/download/v1.0.3/SnowTale.dmg",
    "tag": "v1.0.3",
    "name": "SnowTale.dmg"
   },
   "exelban/stats": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "asset": "https://github.com/exelban/stats/releases/download/v3.1.4/Stats.dmg",
    "tag": "v3.1.4",
    "name": "Stats.dmg"
   },
   "jackotom/hongguo-drama": {
-   "checked": "2026-12-13",
-   "asset": "https://github.com/jackotom/hongguo-drama/releases/download/v9.2/Hongguo-9.2-mac-arm64.dmg",
-   "tag": "v9.2",
-   "name": "Hongguo-9.2-mac-arm64.dmg"
+   "checked": "2026-12-14",
+   "asset": "https://github.com/jackotom/hongguo-drama/releases/download/v9.4/Hongguo-9.4-mac-arm64.dmg",
+   "tag": "v9.4",
+   "name": "Hongguo-9.4-mac-arm64.dmg"
   },
   "thaw-app/Thaw": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "asset": "https://github.com/thaw-app/Thaw/releases/download/punkto-0.1.2/Punkto.dmg",
    "tag": "punkto-0.1.2",
    "name": "Punkto.dmg"
