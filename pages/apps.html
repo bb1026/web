@@ -349,7 +349,9 @@
 
       function fillSummary() {
         const t = DATA.totals;
-        document.getElementById("s-updated").textContent = DATA.updated;
+        document.getElementById("s-updated").innerHTML = DATA.updated +
+          (DATA.updated_at && DATA.updated_at.split(" ")[1]
+            ? `<small style="display:block;font-size:12px;font-weight:400;color:var(--sub)">${DATA.updated_at.split(" ")[1]} 同步</small>` : "");
         document.getElementById("s-count").textContent = t.count + " 个";
         document.getElementById("s-size").textContent = t.size;
         document.getElementById("s-src").innerHTML = `<small>App Store ${t.mas} · GitHub ${t.github} · 官网 ${t.official}</small>`;

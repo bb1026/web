@@ -177,6 +177,10 @@ def today_str() -> str:
     return datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
 
 
+def now_str() -> str:
+    return datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+
+
 def size_text(size_kb: int) -> str:
     mb = size_kb / 1024.0
     if mb >= 1024:
@@ -399,6 +403,7 @@ def main():
     kinds = {k: sum(1 for a in visible if a["source_kind"] == k) for k in ("App Store", "GitHub", "官方网站")}
     data = {
         "updated": date,
+        "updated_at": now_str(),
         "device": "MacBook Pro（Apple Silicon，macOS）",
         "login_items": LOGIN_ITEMS,
         "overrides_updated": (ov or {}).get("updated"),
@@ -514,23 +519,59 @@ def push_server(d):
             raise RuntimeError((res.get("stderr") or "")[:300])
         return res
 
+    force_code = "--force-code" in sys.argv
+    state_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".deploy_state.json")
+    try:
+        state = json.load(open(state_file, encoding="utf-8"))
+    except Exception:
+        state = {}
+
+    def md5s(text):
+        import hashlib
+        return hashlib.md5(text.encode("utf-8")).hexdigest()
+
+    def remote_md5(name):
+        try:
+            res = run(f"md5sum {SERVER_DIR}/{name} 2>/dev/null || md5 -q {SERVER_DIR}/{name} 2>/dev/null")
+            return (res.get("stdout") or "").strip().split(" ")[0] or None
+        except Exception:
+            return None
+
+    def put_code(src, dst, note):
+        """上传代码文件；若线上版本已被别人改过（相对上次部署的指纹），默认保留线上版本。"""
+        try:
+            text = open(src, encoding="utf-8").read()
+        except Exception:
+            return
+        local = md5s(text)
+        remote = remote_md5(dst)
+        prev = state.get(dst)
+        if remote and prev and remote != prev and remote != local and not force_code:
+            run(f"cp -f {SERVER_DIR}/{dst} {SERVER_DIR}/{dst}.remote.bak 2>/dev/null || true")
+            print(f"！线上 {dst} 与上次部署不同（{note}），已保留线上版本（备份 {dst}.remote.bak）；要用本地版本加 --force-code")
+            return
+        run(f"cat > {SERVER_DIR}/{dst}.tmp && mv {SERVER_DIR}/{dst}.tmp {SERVER_DIR}/{dst} && chmod 644 {SERVER_DIR}/{dst}",
+            text)
+        state[dst] = local
+
     try:
         run(f"mkdir -p {SERVER_DIR}")
-        page = open(os.path.join(WEB, "pages", "apps.html"), encoding="utf-8").read()
-        run(f"cat > {SERVER_DIR}/index.html.tmp && mv {SERVER_DIR}/index.html.tmp {SERVER_DIR}/index.html", page)
+        put_code(os.path.join(WEB, "pages", "apps.html"), "index.html", "公开页")
         run(f"cat > {SERVER_DIR}/apps.json.tmp && mv {SERVER_DIR}/apps.json.tmp {SERVER_DIR}/apps.json",
             json.dumps(d, ensure_ascii=False, indent=1))
         chk = os.path.join(WEB, "check.sh")
         if os.path.exists(chk):
-            run(f"cat > {SERVER_DIR}/check.sh.tmp && mv {SERVER_DIR}/check.sh.tmp {SERVER_DIR}/check.sh && chmod 644 {SERVER_DIR}/check.sh",
-                open(chk, encoding="utf-8").read())
-        extras = [(os.path.join(WEB, "server", "apps_server.py"), "server.py"),
-                  (os.path.join(WEB, "admin.html"), "admin.html"),
-                  (os.path.join(WEB, "admin-login.html"), "admin-login.html")]
-        for src, dst in extras:
+            put_code(chk, "check.sh", "检测脚本")
+        extras = [(os.path.join(WEB, "server", "apps_server.py"), "server.py", "服务端"),
+                  (os.path.join(WEB, "admin.html"), "admin.html", "后台"),
+                  (os.path.join(WEB, "admin-login.html"), "admin-login.html", "登录页")]
+        for src, dst, note in extras:
             if os.path.exists(src):
-                run(f"cat > {SERVER_DIR}/{dst}.tmp && mv {SERVER_DIR}/{dst}.tmp {SERVER_DIR}/{dst} && chmod 644 {SERVER_DIR}/{dst}",
-                    open(src, encoding="utf-8").read())
+                put_code(src, dst, note)
+        try:
+            json.dump(state, open(state_file, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception:
+            pass
         run("python3 -m py_compile %s/server.py && (sudo -n systemctl restart muse-apps 2>/dev/null || systemctl restart muse-apps)" % SERVER_DIR)
         run("systemctl is-active --quiet muse-apps || (systemctl daemon-reload; systemctl enable --now muse-apps)")
         print(f"云电脑已同步：{SERVER_PAGE}（{d['updated']}，{len(d['apps'])} 个应用）")
