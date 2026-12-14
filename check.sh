@@ -1,6 +1,6 @@
 #!/bin/bash
 # 检查本机 /Applications 与云端软件清单的差异，并可在终端按编号直接安装
-# 用法：curl -fsSL https://8004-agrgtoy6ce2hxecbbxubsknsay.instabox.tech/check.sh | bash
+# 用法：curl -fsSL https://apps.0515364.xyz/check.sh | bash
 # 也可预选编号跳过交互： curl -fsSL .../check.sh | bash -s -- 2 5
 # 只看不装：DO_CHECK_ONLY=1 bash check.sh
 set -u
