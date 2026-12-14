@@ -316,6 +316,63 @@ def load_old():
     return {"apps": [], "changes": [], "removed": []}
 
 
+def align_code_from_live():
+    """以线上代码为最新标准：线上与本地不一致时，用线上版本覆盖本地（本地留 .local.bak）。"""
+    import urllib.request
+    pairs = [(SERVER_PAGE.rstrip("/") + "/", os.path.join(WEB, "pages", "apps.html")),
+             (SERVER_PAGE.rstrip("/") + "/check.sh", os.path.join(WEB, "check.sh"))]
+    for url, local in pairs:
+        try:
+            with urllib.request.urlopen(url + ("?t=%d" % int(datetime.now().timestamp()) if not url.endswith("check.sh") else ""), timeout=25) as r:
+                live = r.read().decode("utf-8", "ignore")
+        except Exception as e:
+            print(f"！读取线上 {os.path.basename(local)} 失败：{e}")
+            continue
+        if not live.strip():
+            continue
+        try:
+            cur = open(local, encoding="utf-8").read()
+        except Exception:
+            cur = None
+        if cur == live:
+            continue
+        if cur is not None:
+            shutil.copyfile(local, local + ".local.bak")
+        open(local, "w", encoding="utf-8").write(live)
+        print(f"· 线上 {os.path.basename(local)} 与本地不同，已按线上版本对齐（本地旧版存为 .local.bak）")
+
+
+def fetch_live_apps():
+    """读取线上 apps.json：作为「已有记录」的权威底稿，本机删掉的条目也保留。"""
+    import urllib.request
+    try:
+        url = SERVER_PAGE.rstrip("/") + "/apps.json?t=" + str(int(datetime.now().timestamp()))
+        with urllib.request.urlopen(url, timeout=25) as r:
+            return json.loads(r.read().decode())
+    except Exception as e:
+        print(f"！读取线上 apps.json 失败：{e}（将只依赖本地旧数据）")
+        return None
+
+
+def keep_uninstalled(apps, live, date):
+    """线上已有、本机已不存在的应用：不删除，标记为已卸载继续保留。"""
+    if not live:
+        return 0
+    have = {a.get("id") for a in apps}
+    kept = 0
+    for a in live.get("apps", []):
+        if a.get("id") in have:
+            continue
+        item = dict(a)
+        item["uninstalled"] = True
+        item["uninstalled_date"] = item.get("uninstalled_date") or date
+        base_note = (item.get("note") or "").replace("已在 %s 从本机卸载" % item["uninstalled_date"], "").strip("；; ")
+        item["note"] = (base_note + "；" if base_note else "") + "已在 %s 从本机卸载" % item["uninstalled_date"]
+        apps.append(item)
+        kept += 1
+    return kept
+
+
 def fetch_overrides():
     """读取云电脑后台保存的覆盖项（公开只读接口）。"""
     import urllib.request
@@ -358,6 +415,8 @@ def apply_overrides(apps, ov):
 def main():
     date = today_str()
     push = "--push" in sys.argv
+    if "--no-align" not in sys.argv:
+        align_code_from_live()
     fast = "--fast" in sys.argv
     if "--date" in sys.argv:
         date = sys.argv[sys.argv.index("--date") + 1]
@@ -371,6 +430,10 @@ def main():
     apps = enrich(scan(), cache, fast)
     ov = fetch_overrides()
     ov_hits = apply_overrides(apps, ov)
+    live = fetch_live_apps()
+    kept = keep_uninstalled(apps, live, date)
+    if kept:
+        print(f"· 保留 {kept} 个已从本机卸载的应用（线上记录不删除）")
 
     changes = old.get("changes", [])[:]
     removed = old.get("removed", [])
@@ -399,7 +462,7 @@ def main():
                 removed.append({"date": date, "name": name, "version": x.get("version", "—")})
 
     visible = [a for a in apps if not a.get("hidden")]
-    total_kb = sum(a["size_kb"] for a in visible)
+    total_kb = sum(a["size_kb"] for a in visible if not a.get("uninstalled"))
     kinds = {k: sum(1 for a in visible if a["source_kind"] == k) for k in ("App Store", "GitHub", "官方网站")}
     data = {
         "updated": date,
@@ -409,6 +472,7 @@ def main():
         "overrides_updated": (ov or {}).get("updated"),
         "site": (ov or {}).get("site") or {},
         "totals": {"count": len(visible), "size": size_text(total_kb),
+                   "uninstalled": sum(1 for a in visible if a.get("uninstalled")),
                    "mas": kinds["App Store"], "github": kinds["GitHub"], "official": kinds["官方网站"]},
         "apps": apps,
         "changes": changes,
@@ -439,7 +503,9 @@ def write_md(d):
     L.append("| 指标 | 数值 |")
     L.append("| --- | --- |")
     L.append(f"| 自行安装的应用 | {d['totals']['count']} 个 |")
-    L.append(f"| 占用空间 | 约 {size_text(sum(a['size_kb'] for a in d['apps']))} |")
+    L.append(f"| 占用空间 | 约 {d['totals']['size']}（仅本机仍在的应用） |")
+    if d["totals"].get("uninstalled"):
+        L.append(f"| 已卸载（仍保留记录） | {d['totals']['uninstalled']} 个 |")
     L.append(f"| App Store 来源 | {d['totals']['mas']} 个（" + "、".join(a['name'] for a in d['apps'] if a['source_kind'] == 'App Store') + "） |")
     L.append(f"| GitHub 来源 | {d['totals']['github']} 个（" + "、".join(a['name'] for a in d['apps'] if a['source_kind'] == 'GitHub') + "） |")
     L.append(f"| 官方网站来源 | {d['totals']['official']} 个 |")
@@ -448,13 +514,14 @@ def write_md(d):
     for c in CATS:
         items = [a for a in d["apps"] if a["category"] == c and not a.get("hidden")]
         items.sort(key=lambda x: -x["size_kb"])
-        cap = sum(a["size_kb"] for a in items)
+        cap = sum(a["size_kb"] for a in items if not a.get("uninstalled"))
         L.append(f"## {c}（约 {size_text(cap)}）\n")
         L.append("| 应用 | 功能 | 版本 | 体积 | 文件日期 | 来源 | 下载 / 安装链接 |")
         L.append("| --- | --- | --- | --- | --- | --- | --- |")
         for a in items:
             link = a["install"]["url"] or (a["note"] or "待确认")
-            L.append(f"| {a['name']} | {a.get('desc') or '—'} | {a['version']} | {a['size']} | {a['installed']} | {a['source_kind']} | {link} |")
+            nm = a['name'] + ("（已卸载 %s）" % a['uninstalled_date'] if a.get("uninstalled") else "")
+            L.append(f"| {nm} | {a.get('desc') or '—'} | {a['version']} | {a['size']} | {a['installed']} | {a['source_kind']} | {link} |")
         L.append("")
     L.append("---\n")
     L.append("## 安装变更记录\n")
@@ -556,24 +623,26 @@ def push_server(d):
 
     try:
         run(f"mkdir -p {SERVER_DIR}")
-        put_code(os.path.join(WEB, "pages", "apps.html"), "index.html", "公开页")
+        # 常规同步只写数据，绝不覆盖线上代码；要用本地代码显式加 --push-code
         run(f"cat > {SERVER_DIR}/apps.json.tmp && mv {SERVER_DIR}/apps.json.tmp {SERVER_DIR}/apps.json",
             json.dumps(d, ensure_ascii=False, indent=1))
-        chk = os.path.join(WEB, "check.sh")
-        if os.path.exists(chk):
-            put_code(chk, "check.sh", "检测脚本")
-        extras = [(os.path.join(WEB, "server", "apps_server.py"), "server.py", "服务端"),
-                  (os.path.join(WEB, "admin.html"), "admin.html", "后台"),
-                  (os.path.join(WEB, "admin-login.html"), "admin-login.html", "登录页")]
-        for src, dst, note in extras:
-            if os.path.exists(src):
-                put_code(src, dst, note)
+        if "--push-code" in sys.argv:
+            put_code(os.path.join(WEB, "pages", "apps.html"), "index.html", "公开页")
+            chk = os.path.join(WEB, "check.sh")
+            if os.path.exists(chk):
+                put_code(chk, "check.sh", "检测脚本")
+            extras = [(os.path.join(WEB, "server", "apps_server.py"), "server.py", "服务端"),
+                      (os.path.join(WEB, "admin.html"), "admin.html", "后台"),
+                      (os.path.join(WEB, "admin-login.html"), "admin-login.html", "登录页")]
+            for src, dst, note in extras:
+                if os.path.exists(src):
+                    put_code(src, dst, note)
+            run("python3 -m py_compile %s/server.py && (sudo -n systemctl restart muse-apps 2>/dev/null || systemctl restart muse-apps)" % SERVER_DIR)
+            run("systemctl is-active --quiet muse-apps || (sudo -n systemctl daemon-reload; sudo -n systemctl enable --now muse-apps)")
         try:
             json.dump(state, open(state_file, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         except Exception:
             pass
-        run("python3 -m py_compile %s/server.py && (sudo -n systemctl restart muse-apps 2>/dev/null || systemctl restart muse-apps)" % SERVER_DIR)
-        run("systemctl is-active --quiet muse-apps || (systemctl daemon-reload; systemctl enable --now muse-apps)")
         print(f"云电脑已同步：{SERVER_PAGE}（{d['updated']}，{len(d['apps'])} 个应用）")
     except Exception as e:
         print(f"！云电脑同步失败：{e}")
