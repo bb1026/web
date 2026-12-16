@@ -679,15 +679,23 @@
             let iconClass = 'fa-circle-info';
             if (type === 'success') iconClass = 'fa-circle-check';
             if (type === 'error') iconClass = 'fa-circle-exclamation';
-            notification.innerHTML = `
-                 <div class="notification-icon">
-                     <i class="fa-solid ${iconClass}"></i>
-                 </div>
-                 <div class="notification-content">
-                     <div class="notification-title">${title}</div>
-                     <div class="notification-message">${message}</div>
-                 </div>
-             `;
+            const icon = document.createElement('div');
+            icon.className = 'notification-icon';
+            const iconEl = document.createElement('i');
+            iconEl.className = `fa-solid ${iconClass}`;
+            icon.appendChild(iconEl);
+            const content = document.createElement('div');
+            content.className = 'notification-content';
+            const titleEl = document.createElement('div');
+            titleEl.className = 'notification-title';
+            titleEl.textContent = title;
+            const messageEl = document.createElement('div');
+            messageEl.className = 'notification-message';
+            messageEl.textContent = message;
+            content.appendChild(titleEl);
+            content.appendChild(messageEl);
+            notification.appendChild(icon);
+            notification.appendChild(content);
             document.body.appendChild(notification);
             setTimeout(() => notification.classList.add('show'), 10);
             setTimeout(() => {
@@ -702,6 +710,20 @@
         }
         window.addEventListener('DOMContentLoaded', setDefaultTimezone);
         document.getElementById('refreshTz').onclick = setDefaultTimezone;
+        function parseDateParts(value) {
+            if (!value) return null;
+            const m = String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!m) return null;
+            const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+            const dt = new Date(y, mo - 1, d);
+            return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d ? { y, mo, d, date: dt } : null;
+        }
+        function formatDateParts(parts) {
+            return `${parts.y}${String(parts.mo).padStart(2, '0')}${String(parts.d).padStart(2, '0')}`;
+        }
+        function formatTimeParts(hh, mi) {
+            return `${hh}${mi}00`;
+        }
         function makeDTStampLocal(date = new Date()) {
             const yyyy = date.getFullYear();
             const mm = String(date.getMonth() + 1).padStart(2, '0');
@@ -771,7 +793,80 @@
             return result;
         }
         function escapeText(s) {
-            return (s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+            return (s || '')
+                .replace(/\\/g, '\\\\')
+                .replace(/;/g, '\\;')
+                .replace(/,/g, '\\,')
+                .replace(/\r\n/g, '\\n')
+                .replace(/\r/g, '\\n')
+                .replace(/\n/g, '\\n');
+        }
+        function escapeHtml(value) {
+            return String(value || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+        const STORAGE_KEY = 'bb1026-calendar-events-v1';
+        const CARD_STORAGE_KEY = 'bb1026-calendar-cards-v1';
+        function saveEventData() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(eventData)); } catch (_) {}
+        }
+        function loadEventData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) { return []; }
+        }
+        function readCardSnapshot(card) {
+            const r = readEventFromCard(card);
+            const preset = card.querySelector('.rrulePreset')?.value || '';
+            return { ...r, hasTime: card.querySelector('.hasTime').checked, rrulePreset: preset };
+        }
+        function saveCardData() {
+            try {
+                const cards = Array.from(eventsContainer.querySelectorAll('.card')).map(readCardSnapshot);
+                localStorage.setItem(CARD_STORAGE_KEY, JSON.stringify(cards));
+            } catch (_) {}
+        }
+        function loadCardData() {
+            try {
+                const raw = localStorage.getItem(CARD_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) { return []; }
+        }
+        async function copyTextFallback(text) {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+            const area = document.createElement("textarea");
+            area.value = text;
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            document.body.removeChild(area);
+        }
+        function foldIcsLine(property, value) {
+            const raw = `${property}:${value}`;
+            const lines = [];
+            let current = '';
+            for (const ch of raw) {
+                if ((current + ch).length > 75) {
+                    lines.push(current);
+                    current = ' ' + ch;
+                } else {
+                    current += ch;
+                }
+            }
+            lines.push(current);
+            return lines.join('\r\n');
         }
         const eventsContainer = document.getElementById('events');
         let _savedScrollY = null;
@@ -803,7 +898,11 @@
                 if (!card.dataset.icon) {
                     card.dataset.icon = icons[Math.floor(Math.random() * icons.length)];
                 }
-                strong.innerHTML = `<i class="fa-solid ${card.dataset.icon}"></i> 事件 #${i + 1}`;
+                strong.textContent = '';
+                const icon = document.createElement('i');
+                icon.className = `fa-solid ${card.dataset.icon}`;
+                strong.appendChild(icon);
+                strong.appendChild(document.createTextNode(` 事件 #${i + 1}`));
             });
         }
         function createDialog(title, content, withCopy = false) {
@@ -811,9 +910,19 @@
             backdrop.className = 'dialog-backdrop';
             const box = document.createElement('div');
             box.className = 'dialog-box';
-            box.innerHTML = `<h3 style="margin-top:0; font-size: 1rem;">${title}</h3>`;
+            const heading = document.createElement('h3');
+            heading.style.marginTop = '0';
+            heading.style.fontSize = '1rem';
+            heading.textContent = title;
+            box.appendChild(heading);
             if (typeof content === 'string') {
-                box.innerHTML += `<pre style="white-space: pre-wrap; word-break: break-all; font-size: 0.85rem; margin: 8px 0;">${content}</pre>`;
+                const pre = document.createElement('pre');
+                pre.style.whiteSpace = 'pre-wrap';
+                pre.style.wordBreak = 'break-all';
+                pre.style.fontSize = '0.85rem';
+                pre.style.margin = '8px 0';
+                pre.textContent = content;
+                box.appendChild(pre);
             } else {
                 box.appendChild(content);
             }
@@ -826,7 +935,7 @@
                 copyBtn.onclick = async () => {
                     try {
                         const toCopy = typeof content === 'string' ? content : (content.innerText || '');
-                        await navigator.clipboard.writeText(toCopy);
+                        await copyTextFallback(toCopy);
                         showNotificationTab1('success', '已复制', '内容已成功复制到剪贴板');
                     } catch (e) {
                         showNotificationTab1('error', '复制失败', '无法复制到剪贴板，请手动复制');
@@ -855,119 +964,253 @@
             div.className = 'card';
             const today = new Date();
             const todayDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-            div.innerHTML = `
-                 <div class="event-header">
-                     <strong>事件</strong>
-                     <div class="event-header-actions">
-                         <button class="removeBtn secondary small"><i class="fa-solid fa-trash"></i> 删除</button>
-                         <button class="clearBtn secondary small"><i class="fa-solid fa-eraser"></i> 清空</button>
-                     </div>
-                 </div>
-                 <label><i class="fa-solid fa-fingerprint"></i> UID（可留空随机生成）</label>
-                 <input class="uid" type="text" value="${data?.uid || ''}" placeholder="例如：newyear@0515364.xyz">
-                 <div class="uid-status ${data?.uid ? 'manual' : 'auto'}">
-                     <i class="fa-solid ${data?.uid ? 'fa-pen' : 'fa-bolt'}"></i> 
-                     <span>${data?.uid ? '手动输入UID' : '自动生成UID'}</span>
-                 </div>
-                 <label><i class="fa-solid fa-heading"></i> 标题（SUMMARY）</label>
-                 <input class="summary" type="text" value="${data?.summary || ''}" placeholder="元旦">
-                 <label><i class="fa-solid fa-align-left"></i> 说明（DESCRIPTION，可选）</label>
-                       <textarea class="description" rows="3" data-manualEdited="${data?.description ? 'true' : 'false'}" placeholder="元旦（1月1日），公历新年，标志新一年的开始。🎉">${data?.description || ''}</textarea>
-<div class="desc-status ${data?.description ? 'manual' : 'auto'}">
-    <i class="fa-solid ${data?.description ? 'fa-pen' : 'fa-bolt'}"></i> 
-    <span>${data?.description ? '手动生成说明...' : '自动生成说明...'}</span>
-</div>
-                 <div class="date-row">
-    <div>
-        <label><i class="fa-solid fa-calendar-day"></i> 开始 (DTSTART)</label>
-        <input class="dtstart" type="date" value="${data?.dtstart ? data.dtstart : todayDate}">
-    </div>
-    <div>
-        <label><i class="fa-solid fa-calendar-check"></i> 结束 (DTEND)</label>
-        <input class="dtend" type="date" value="${data?.dtend
-                    ? data.dtend
-                    : (() => {
-                        const d = new Date(data?.dtstart || todayDate);
-                        d.setDate(d.getDate() + 1);
-                        const y = d.getFullYear();
-                        const m = String(d.getMonth() + 1).padStart(2, '0');
-                        const da = String(d.getDate()).padStart(2, '0');
-                        return `${y}-${m}-${da}`;
-                    })()
-                }">
-    </div>
-</div>
-                 <div style="margin-bottom: 8px;">
-                     <label style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
-                         <input type="checkbox" class="hasTime">
-                         <i class="fa-solid fa-clock"></i> 添加时间
-                     </label>
-                     <div class="time-row">
-                         <div>
-                             <label>开始时间</label>
-                             <input class="tstart" type="time" value="00:00">
-                         </div>
-                         <div>
-                             <label>结束时间</label>
-                             <input class="tend" type="time" value="23:59">
-                         </div>
-                     </div>
-                 </div>
-                 <label><i class="fa-solid fa-redo"></i> 重复规则 (RRULE)</label>
-                 <select class="rrulePreset" style="margin-bottom: 6px;">
-                     <option value="">无</option>
-                     <option value="YEARLY">每年同一天</option>
-                     <option value="YEARLY_MONTHDAY">每年同月同日</option>
-                     <option value="MONTHLY">每月同一天</option>
-                     <option value="WEEKLY">每周某天</option>
-                     <option value="FATHER_DAY">父亲节（6月第3个周日）</option>
-                     <option value="YEARLY_SPECIAL">母亲节（5月第2个周日）</option>
-                 </select>
-                 <input class="rruleCustom" placeholder="自定义规则，例如：FREQ=YEARLY" value="${data?.rrule || ''}">
-                 <div class="btn-group">
-                     <button class="fillSample small secondary"><i class="fa-solid fa-magic"></i> 填示例</button>
-                     <button class="ruleInfoBtn small secondary"><i class="fa-solid fa-circle-info"></i> 规则介绍</button>
-                     <button class="previewEventBtn small primary"><i class="fa-solid fa-eye"></i> 预览事件</button>
-                 </div>
-             `;
-            const hasTime = div.querySelector('.hasTime');
-            const timeRow = div.querySelector('.time-row');
-            timeRow.style.display = 'none';
+            // 快照里日期可能是紧凑 YYYYMMDD（ICS 用），date 输入框需要 YYYY-MM-DD
+            const toDateInput = (v) => {
+                if (!v) return '';
+                const s = String(v).trim();
+                const m = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+                if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+                return s;
+            };
+            const fallbackEnd = (() => {
+                const d = new Date(toDateInput(data?.dtstart) || todayDate);
+                if (isNaN(d.getTime())) return todayDate;
+                d.setDate(d.getDate() + 1);
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const da = String(d.getDate()).padStart(2, '0');
+                return `${y}-${m}-${da}`;
+            })();
+
+            const header = document.createElement('div');
+            header.className = 'event-header';
+            const strong = document.createElement('strong');
+            strong.textContent = '事件';
+            const headerActions = document.createElement('div');
+            headerActions.className = 'event-header-actions';
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'removeBtn secondary small';
+            const removeIcon = document.createElement('i');
+            removeIcon.className = 'fa-solid fa-trash';
+            removeBtn.appendChild(removeIcon);
+            removeBtn.appendChild(document.createTextNode(' 删除'));
+            const clearBtn = document.createElement('button');
+            clearBtn.className = 'clearBtn secondary small';
+            const clearIcon = document.createElement('i');
+            clearIcon.className = 'fa-solid fa-eraser';
+            clearBtn.appendChild(clearIcon);
+            clearBtn.appendChild(document.createTextNode(' 清空'));
+            headerActions.appendChild(removeBtn);
+            headerActions.appendChild(clearBtn);
+            header.appendChild(strong);
+            header.appendChild(headerActions);
+            div.appendChild(header);
+
+            const uidLabel = document.createElement('label');
+            const uidIcon = document.createElement('i');
+            uidIcon.className = 'fa-solid fa-fingerprint';
+            uidLabel.appendChild(uidIcon);
+            uidLabel.appendChild(document.createTextNode(' UID（可留空随机生成）'));
+            const uidInput = document.createElement('input');
+            uidInput.className = 'uid';
+            uidInput.type = 'text';
+            uidInput.value = data?.uid || '';
+            uidInput.placeholder = '例如：newyear@0515364.xyz';
+            const uidStatus = document.createElement('div');
+            uidStatus.className = `uid-status ${data?.uid ? 'manual' : 'auto'}`;
+            const uidStatusIcon = document.createElement('i');
+            uidStatusIcon.className = `fa-solid ${data?.uid ? 'fa-pen' : 'fa-bolt'}`;
+            const uidStatusText = document.createElement('span');
+            uidStatusText.textContent = data?.uid ? '手动输入UID' : '自动生成UID';
+            uidStatus.appendChild(uidStatusIcon);
+            uidStatus.appendChild(uidStatusText);
+            div.appendChild(uidLabel);
+            div.appendChild(uidInput);
+            div.appendChild(uidStatus);
+
+            const summaryLabel = document.createElement('label');
+            const summaryIcon = document.createElement('i');
+            summaryIcon.className = 'fa-solid fa-heading';
+            summaryLabel.appendChild(summaryIcon);
+            summaryLabel.appendChild(document.createTextNode(' 标题（SUMMARY）'));
+            const summaryInput = document.createElement('input');
+            summaryInput.className = 'summary';
+            summaryInput.type = 'text';
+            summaryInput.value = data?.summary || '';
+            summaryInput.placeholder = '元旦';
+            div.appendChild(summaryLabel);
+            div.appendChild(summaryInput);
+
+            const descLabel = document.createElement('label');
+            const descIcon = document.createElement('i');
+            descIcon.className = 'fa-solid fa-align-left';
+            descLabel.appendChild(descIcon);
+            descLabel.appendChild(document.createTextNode(' 说明（DESCRIPTION，可选）'));
+            const descTextarea = document.createElement('textarea');
+            descTextarea.className = 'description';
+            descTextarea.rows = 3;
+            descTextarea.dataset.manualEdited = data?.description ? 'true' : 'false';
+            descTextarea.placeholder = '元旦（1月1日），公历新年，标志新一年的开始。🎉';
+            descTextarea.value = data?.description || '';
+            const descStatus = document.createElement('div');
+            descStatus.className = `desc-status ${data?.description ? 'manual' : 'auto'}`;
+            const descStatusIcon = document.createElement('i');
+            descStatusIcon.className = `fa-solid ${data?.description ? 'fa-pen' : 'fa-bolt'}`;
+            const descStatusText = document.createElement('span');
+            descStatusText.textContent = data?.description ? '手动生成说明...' : '自动生成说明...';
+            descStatus.appendChild(descStatusIcon);
+            descStatus.appendChild(descStatusText);
+            div.appendChild(descLabel);
+            div.appendChild(descTextarea);
+            div.appendChild(descStatus);
+
+            const dateRow = document.createElement('div');
+            dateRow.className = 'date-row';
+            const startWrap = document.createElement('div');
+            const startLabel = document.createElement('label');
+            const startIcon = document.createElement('i');
+            startIcon.className = 'fa-solid fa-calendar-day';
+            startLabel.appendChild(startIcon);
+            startLabel.appendChild(document.createTextNode(' 开始 (DTSTART)'));
+            const dtstartInput = document.createElement('input');
+            dtstartInput.className = 'dtstart';
+            dtstartInput.type = 'date';
+            dtstartInput.value = toDateInput(data?.dtstart) || todayDate;
+            startWrap.appendChild(startLabel);
+            startWrap.appendChild(dtstartInput);
+            const endWrap = document.createElement('div');
+            const endLabel = document.createElement('label');
+            const endIcon = document.createElement('i');
+            endIcon.className = 'fa-solid fa-calendar-check';
+            endLabel.appendChild(endIcon);
+            endLabel.appendChild(document.createTextNode(' 结束 (DTEND)'));
+            const dtendInput = document.createElement('input');
+            dtendInput.className = 'dtend';
+            dtendInput.type = 'date';
+            dtendInput.value = toDateInput(data?.dtend) || fallbackEnd;
+            endWrap.appendChild(endLabel);
+            endWrap.appendChild(dtendInput);
+            dateRow.appendChild(startWrap);
+            dateRow.appendChild(endWrap);
+            div.appendChild(dateRow);
+
+            const timeWrap = document.createElement('div');
+            timeWrap.style.marginBottom = '8px';
+            const timeLabel = document.createElement('label');
+            timeLabel.style.display = 'flex';
+            timeLabel.style.alignItems = 'center';
+            timeLabel.style.gap = '6px';
+            timeLabel.style.marginBottom = '6px';
+            const hasTime = document.createElement('input');
+            hasTime.type = 'checkbox';
+            hasTime.className = 'hasTime';
+            hasTime.checked = !!data?.hasTime;
+            const clockIcon = document.createElement('i');
+            clockIcon.className = 'fa-solid fa-clock';
+            timeLabel.appendChild(hasTime);
+            timeLabel.appendChild(clockIcon);
+            timeLabel.appendChild(document.createTextNode(' 添加时间'));
+            const timeRow = document.createElement('div');
+            timeRow.className = 'time-row';
+            const tstartWrap = document.createElement('div');
+            const tstartLabel = document.createElement('label');
+            tstartLabel.textContent = '开始时间';
+            const tstart = document.createElement('input');
+            tstart.className = 'tstart';
+            tstart.type = 'time';
+            tstart.value = data?.timeStart || '00:00';
+            tstartWrap.appendChild(tstartLabel);
+            tstartWrap.appendChild(tstart);
+            const tendWrap = document.createElement('div');
+            const tendLabel = document.createElement('label');
+            tendLabel.textContent = '结束时间';
+            const tend = document.createElement('input');
+            tend.className = 'tend';
+            tend.type = 'time';
+            tend.value = data?.timeEnd || '23:59';
+            tendWrap.appendChild(tendLabel);
+            tendWrap.appendChild(tend);
+            timeRow.appendChild(tstartWrap);
+            timeRow.appendChild(tendWrap);
+            timeWrap.appendChild(timeLabel);
+            timeWrap.appendChild(timeRow);
+            div.appendChild(timeWrap);
+
+            const rruleLabel = document.createElement('label');
+            const rruleIcon = document.createElement('i');
+            rruleIcon.className = 'fa-solid fa-redo';
+            rruleLabel.appendChild(rruleIcon);
+            rruleLabel.appendChild(document.createTextNode(' 重复规则 (RRULE)'));
+            const rruleSel = document.createElement('select');
+            rruleSel.className = 'rrulePreset';
+            rruleSel.style.marginBottom = '6px';
+            [['', '无'], ['YEARLY', '每年同一天'], ['YEARLY_MONTHDAY', '每年同月同日'], ['MONTHLY', '每月同一天'], ['WEEKLY', '每周某天'], ['FATHER_DAY', '父亲节（6月第3个周日）'], ['YEARLY_SPECIAL', '母亲节（5月第2个周日）']].forEach(([value, text]) => {
+                const option = document.createElement('option');
+                option.value = value;
+                option.textContent = text;
+                rruleSel.appendChild(option);
+            });
+            rruleSel.value = data?.rrulePreset || '';
+            const rruleCustom = document.createElement('input');
+            rruleCustom.className = 'rruleCustom';
+            rruleCustom.placeholder = '自定义规则，例如：FREQ=YEARLY';
+            rruleCustom.value = data?.rrule || '';
+            div.appendChild(rruleLabel);
+            div.appendChild(rruleSel);
+            div.appendChild(rruleCustom);
+
+            const btnGroup = document.createElement('div');
+            btnGroup.className = 'btn-group';
+            const fillSample = document.createElement('button');
+            fillSample.className = 'fillSample small secondary';
+            const magicIcon = document.createElement('i');
+            magicIcon.className = 'fa-solid fa-magic';
+            fillSample.appendChild(magicIcon);
+            fillSample.appendChild(document.createTextNode(' 填示例'));
+            const ruleInfoBtn = document.createElement('button');
+            ruleInfoBtn.className = 'ruleInfoBtn small secondary';
+            const infoIcon = document.createElement('i');
+            infoIcon.className = 'fa-solid fa-circle-info';
+            ruleInfoBtn.appendChild(infoIcon);
+            ruleInfoBtn.appendChild(document.createTextNode(' 规则介绍'));
+            const previewEventBtn = document.createElement('button');
+            previewEventBtn.className = 'previewEventBtn small primary';
+            const eyeIcon = document.createElement('i');
+            eyeIcon.className = 'fa-solid fa-eye';
+            previewEventBtn.appendChild(eyeIcon);
+            previewEventBtn.appendChild(document.createTextNode(' 预览事件'));
+            btnGroup.appendChild(fillSample);
+            btnGroup.appendChild(ruleInfoBtn);
+            btnGroup.appendChild(previewEventBtn);
+            div.appendChild(btnGroup);
+
+            timeRow.style.display = hasTime.checked ? 'flex' : 'none';
             hasTime.addEventListener('change', () => {
                 timeRow.style.display = hasTime.checked ? 'flex' : 'none';
+                saveCardData();
             });
-            const dtstartInput = div.querySelector('.dtstart');
-            const dtendInput = div.querySelector('.dtend');
-            const summaryInput = div.querySelector('.summary');
-            const uidInput = div.querySelector('.uid');
-            const rruleSel = div.querySelector('.rrulePreset');
-            const rruleCustom = div.querySelector('.rruleCustom');
-            const uidStatus = div.querySelector('.uid-status');
-            const descTextarea = div.querySelector('.description');
-            const descStatus = div.querySelector('.desc-status');
 
-            // 说明输入状态切换
             descTextarea.addEventListener('input', function () {
                 if (this.value.trim()) {
                     descStatus.className = 'desc-status manual';
-                    descStatus.innerHTML = `<i class="fa-solid fa-pen"></i> <span>手动生成说明...</span>`;
+                    descStatusText.textContent = '手动生成说明...';
                     this.dataset.manualEdited = 'true';
                 } else {
                     descStatus.className = 'desc-status auto';
-                    descStatus.innerHTML = `<i class="fa-solid fa-bolt"></i> <span>自动生成说明...</span>`;
+                    descStatusText.textContent = '自动生成说明...';
                     this.dataset.manualEdited = 'false';
                 }
+                saveCardData();
             });
-
-            // UID输入状态切换
             uidInput.addEventListener('input', function () {
                 if (this.value.trim()) {
                     uidStatus.className = 'uid-status manual';
-                    uidStatus.innerHTML = `<i class="fa-solid fa-pen"></i> <span>手动生成UID...</span>`;
+                    uidStatusText.textContent = '手动生成UID...';
                 } else {
                     uidStatus.className = 'uid-status auto';
-                    uidStatus.innerHTML = `<i class="fa-solid fa-bolt"></i> <span>自动生成UID...</span>`;
+                    uidStatusText.textContent = '自动生成UID...';
                 }
+                saveCardData();
             });
             summaryInput.addEventListener('input', function () {
                 const summaryText = this.value.trim();
@@ -984,118 +1227,93 @@
                         const autoDesc = window.getDescriptionBySummary(summaryText, monthDay) || '';
                         descTextarea.value = autoDesc;
                         descStatus.className = 'desc-status auto';
-                        descStatus.innerHTML = `<i class="fa-solid fa-bolt"></i> <span>自动生成说明...</span>`;
+                        descStatusText.textContent = '自动生成说明...';
                         descTextarea.dataset.manualEdited = 'false';
                     }
-
                     if (uidStatus.classList.contains('auto')) {
                         const pinyinUid = convertToPinyin(summaryText);
                         uidInput.value = pinyinUid ? formatUID(pinyinUid) : '';
                     }
                 } else {
-                    if (uidStatus.classList.contains('auto')) {
-                        uidInput.value = '';
-                    }
-                    if (descStatus.classList.contains('auto')) {
-                        descTextarea.value = '';
-                    }
+                    if (uidStatus.classList.contains('auto')) uidInput.value = '';
+                    if (descStatus.classList.contains('auto')) descTextarea.value = '';
                 }
+                saveCardData();
             });
-            // 开始日期 <= 结束日期
             dtstartInput.onchange = dtendInput.onchange = () => {
                 const start = new Date(dtstartInput.value);
                 const end = new Date(dtendInput.value);
                 if (end < start) dtendInput.value = dtstartInput.value;
+                saveCardData();
             };
             function updateRRULE() {
                 const v = dtstartInput.value;
-                if (!v) {
-                    rruleCustom.value = '';
-                    return;
-                }
+                if (!v) { rruleCustom.value = ''; return; }
                 const d = new Date(v);
                 switch (rruleSel.value) {
-                    case 'YEARLY':
-                        rruleCustom.value = 'FREQ=YEARLY';
-                        break;
-                    case 'YEARLY_MONTHDAY':
-                        rruleCustom.value = `FREQ=YEARLY;BYMONTH=${d.getMonth() + 1};BYMONTHDAY=${d.getDate()}`;
-                        break;
-                    case 'MONTHLY':
-                        rruleCustom.value = `FREQ=MONTHLY;BYMONTHDAY=${d.getDate()}`;
-                        break;
-                    case 'WEEKLY':
-                        rruleCustom.value = `FREQ=WEEKLY;BYDAY=MO`;
-                        break;
-                    case 'YEARLY_SPECIAL':
-                        rruleCustom.value = 'FREQ=YEARLY;BYMONTH=5;BYDAY=2SU';
-                        break;
-                    case 'FATHER_DAY':
-                        rruleCustom.value = 'FREQ=YEARLY;BYMONTH=6;BYDAY=3SU';
-                        break;
-                    default:
-                        rruleCustom.value = '';
-                        break;
+                    case 'YEARLY': rruleCustom.value = 'FREQ=YEARLY'; break;
+                    case 'YEARLY_MONTHDAY': rruleCustom.value = `FREQ=YEARLY;BYMONTH=${d.getMonth() + 1};BYMONTHDAY=${d.getDate()}`; break;
+                    case 'MONTHLY': rruleCustom.value = `FREQ=MONTHLY;BYMONTHDAY=${d.getDate()}`; break;
+                    case 'WEEKLY': rruleCustom.value = 'FREQ=WEEKLY;BYDAY=MO'; break;
+                    case 'YEARLY_SPECIAL': rruleCustom.value = 'FREQ=YEARLY;BYMONTH=5;BYDAY=2SU'; break;
+                    case 'FATHER_DAY': rruleCustom.value = 'FREQ=YEARLY;BYMONTH=6;BYDAY=3SU'; break;
+                    default: rruleCustom.value = ''; break;
                 }
+                saveCardData();
             }
-            dtstartInput.onchange = () => {
-                updateRRULE();
-                dtendInput.onchange();
-            };
+            dtstartInput.onchange = () => { updateRRULE(); dtendInput.onchange(); };
             rruleSel.onchange = updateRRULE;
-            // 删除事件
-            div.querySelector('.removeBtn').onclick = () => {
+            [tstart, tend, rruleCustom].forEach(input => input.addEventListener('input', saveCardData));
+
+            removeBtn.onclick = () => {
                 div.remove();
                 refreshEventNumbers();
+                saveCardData();
             };
-            // 清空事件内容
-            div.querySelector('.clearBtn').onclick = () => {
+            clearBtn.onclick = () => {
                 uidInput.value = '';
                 uidStatus.className = 'uid-status auto';
-                uidStatus.innerHTML = `<i class="fa-solid fa-bolt"></i> <span>自动生成UID</span>`;
-
+                uidStatusText.textContent = '自动生成UID';
                 summaryInput.value = '';
                 descTextarea.value = '';
                 descTextarea.dataset.manualEdited = 'false';
                 descStatus.className = 'desc-status auto';
-                descStatus.innerHTML = `<i class="fa-solid fa-bolt"></i> <span>自动生成说明</span>`;
-
+                descStatusText.textContent = '自动生成说明';
                 dtstartInput.value = todayDate;
                 dtendInput.value = todayDate;
                 rruleSel.value = '';
                 rruleCustom.value = '';
                 hasTime.checked = false;
                 timeRow.style.display = 'none';
+                saveCardData();
             };
-            div.querySelector('.fillSample').onclick = () => {
+            fillSample.onclick = () => {
                 summaryInput.value = '元旦';
-                const desc = window.getDescriptionBySummary('元旦');
-                div.querySelector('.description').value = desc;
+                descTextarea.value = window.getDescriptionBySummary('元旦') || '';
                 const thisYear = new Date().getFullYear();
                 dtstartInput.value = `${thisYear}-01-01`;
                 dtendInput.value = `${thisYear}-01-01`;
                 rruleSel.value = 'YEARLY';
                 rruleCustom.value = 'FREQ=YEARLY';
-                // 自动生成UID
                 const pinyinUid = convertToPinyin('元旦');
                 if (pinyinUid) uidInput.value = formatUID(pinyinUid);
-                // 显示时间选择
                 hasTime.checked = true;
                 timeRow.style.display = 'flex';
-                div.querySelector('.tstart').value = '00:00';
-                div.querySelector('.tend').value = '23:59';
+                tstart.value = '00:00';
+                tend.value = '23:59';
+                saveCardData();
             };
-            div.querySelector('.ruleInfoBtn').onclick = () => {
+            ruleInfoBtn.onclick = () => {
                 const text = `• 每年同一天：\nFREQ=YEARLY
          • 每年同月同日：\nFREQ=YEARLY;BYMONTH=9;BYMONTHDAY=10（9月10日）
          • 每月同一天：\nFREQ=MONTHLY;BYMONTHDAY=15（每月15日）
-         • 每周某天：\nFREQ=WEEKLY;BYDAY=MO\n（每周一，可选：MO/TU/WE/TH/FR/SA/SU）
+         • 每周某天：\nFREQ=WEEKLY;BYDAY=MO
+（每周一，可选：MO/TU/WE/TH/FR/SA/SU）
          • 母亲节：\nFREQ=YEARLY;BYMONTH=5;BYDAY=2SU（5月第2个周日）
          • 父亲节：\nFREQ=YEARLY;BYMONTH=6;BYDAY=3SU（6月第3个周日）`;
                 createDialog('RRULE 规则说明', text);
             };
-            // 预览事件
-            div.querySelector('.previewEventBtn').onclick = () => {
+            previewEventBtn.onclick = () => {
                 refreshEventNumbers();
                 const ev = readEventFromCard(div);
                 const idx = Array.from(eventsContainer.querySelectorAll('.card')).indexOf(div) + 1;
@@ -1122,12 +1340,13 @@
             const rrule = card.querySelector('.rruleCustom').value.trim();
             let dtstart = "",
                 dtend = "";
-            if (dtstartRaw) {
-                dtstart = hasTime ? dtstartRaw.replace(/-/g, '') + 'T' + tstart.replace(':', '') + '00' : dtstartRaw.replace(/-/g, '');
-            }
-            if (dtendRaw) {
-                dtend = hasTime ? dtendRaw.replace(/-/g, '') + 'T' + tend.replace(':', '') + '00' : dtendRaw.replace(/-/g, '');
-            }
+            const startParts = parseDateParts(dtstartRaw);
+            const endParts = parseDateParts(dtendRaw);
+            if (startParts) dtstart = formatDateParts(startParts);
+            if (endParts) dtend = formatDateParts(endParts);
+            const startDate = startParts ? startParts.date : null;
+            const endDate = endParts ? endParts.date : null;
+            const invalidDate = !startParts || !endParts || endDate < startDate;
             return {
                 uid,
                 summary,
@@ -1135,28 +1354,35 @@
                 allDay: !hasTime,
                 dtstart,
                 dtend,
+                invalidDate,
+                timeStart: tstart,
+                timeEnd: tend,
                 rrule
             };
         }
         function buildSingleEventICS(ev) {
+            if (!ev.summary || ev.invalidDate) return '';
             const lines = ['BEGIN:VEVENT'];
-            lines.push(`UID:${ev.uid || genUID()}`);
-            lines.push(`DTSTAMP:${makeDTStampLocal(new Date())}Z`);
-            lines.push(`SUMMARY:${escapeText(ev.summary)}`);
+            const eventUid = ev.uid || genUID(ev.summary);
+            lines.push(foldIcsLine('UID', escapeText(eventUid)));
+            lines.push(foldIcsLine('DTSTAMP', `${makeDTStampLocal(new Date())}Z`));
+            lines.push(foldIcsLine('SUMMARY', escapeText(ev.summary)));
             if (ev.allDay) {
-                lines.push(`DTSTART;VALUE=DATE:${ev.dtstart}`);
-                lines.push(`DTEND;VALUE=DATE:${ev.dtend}`);
+                lines.push(foldIcsLine('DTSTART;VALUE=DATE', ev.dtstart));
+                lines.push(foldIcsLine('DTEND;VALUE=DATE', ev.dtend));
             } else {
-                lines.push(`DTSTART;VALUE=DATE:${ev.dtstart}`);
-                lines.push(`DTEND;VALUE=DATE:${ev.dtend}`);
+                const tz = document.getElementById('tz')?.value || Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai';
+                const startStamp = `${ev.dtstart}T${formatTimeParts(...ev.timeStart.split(':'))}`;
+                const endStamp = `${ev.dtend}T${formatTimeParts(...ev.timeEnd.split(':'))}`;
+                lines.push(foldIcsLine('DTSTART;TZID=' + tz, startStamp));
+                lines.push(foldIcsLine('DTEND;TZID=' + tz, endStamp));
             }
-            if (ev.description.trim()) {
-                lines.push(`DESCRIPTION:${escapeText(ev.description)}`);
+            if (ev.description && ev.description.trim()) {
+                lines.push(foldIcsLine('DESCRIPTION', escapeText(ev.description)));
             }
             if (ev.rrule) {
-                lines.push(`RRULE:${ev.rrule}`);
+                lines.push(foldIcsLine('RRULE', escapeText(ev.rrule)));
             }
-
             lines.push('END:VEVENT');
             return lines.join('\r\n');
         }
@@ -1188,7 +1414,12 @@
                     return '';
                 }
             }
-            const events = eventCards.map(c => buildSingleEventICS(readEventFromCard(c))).join('\r\n\r\n');
+            const builtEvents = eventCards.map(c => buildSingleEventICS(readEventFromCard(c))).filter(Boolean);
+            if (builtEvents.length !== eventCards.length) {
+                showNotificationTab1('error', '生成失败', '存在日期为空或结束早于开始的事件，请检查后再生成。');
+                return '';
+            }
+            const events = builtEvents.join('\r\n\r\n');
             return header.join('\r\n') + '\r\n\r\n' + events + '\r\n\r\nEND:VCALENDAR\r\n';
         }
         // 选项一按钮事件绑定
@@ -1197,6 +1428,7 @@
             if (confirm('确定清空所有事件吗？')) {
                 eventsContainer.innerHTML = '';
                 createEventCard();
+                saveCardData();
             }
         };
         document.getElementById('generateBtn').onclick = () => {
@@ -1212,7 +1444,7 @@
                 return;
             }
             try {
-                await navigator.clipboard.writeText(text);
+                await copyTextFallback(text);
                 showNotificationTab1('success', '复制成功', 'ICS 内容已复制到剪贴板');
             } catch (e) {
                 showNotificationTab1('error', '复制失败', '无法复制到剪贴板，请手动复制');
@@ -1235,13 +1467,15 @@
             URL.revokeObjectURL(url);
             showNotificationTab1('success', '下载成功', 'ICS 文件已开始下载');
         };
-        // 初始化选项一事件
-        createEventCard();
+        // 初始化选项一事件：恢复本地保存的卡片
+        const savedCards = loadCardData();
+        if (savedCards.length) savedCards.forEach(card => createEventCard(card));
+        else createEventCard();
         // ------------ 选项二 ------------
         function pad(n) {
             return n < 10 ? "0" + n : n;
         }
-        let eventData = [];
+        let eventData = loadEventData();
         let lastDayInfo = null;
         let currentTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         // 生成整年事件
@@ -1264,12 +1498,12 @@
             const dtstamp = now.toISOString().replace(/[-:]/g, "").split(".")[0];
             eventData = [];
             data.forEach(item => {
-                let festName = "";
-                if (incSolar && item.isSolarFestival) festName = item.solarFestival;
-                else if (incLunar && item.isLunarFestival) festName = item.lunarFestival;
-                else if (incOther && item.isOtherFestival) festName = item.otherFestival;
-                else if (incTerm && item.isSolarTerm) festName = item.solarTerm;
-                if (festName) {
+                const candidates = [];
+                if (incSolar && item.isSolarFestival) candidates.push(item.solarFestival);
+                if (incLunar && item.isLunarFestival) candidates.push(item.lunarFestival);
+                if (incOther && item.isOtherFestival) candidates.push(item.otherFestival);
+                if (incTerm && item.isSolarTerm) candidates.push(item.solarTerm);
+                candidates.filter(Boolean).forEach(festName => {
                     const d = new Date(item.date);
                     const y = d.getFullYear();
                     const m = pad(d.getMonth() + 1);
@@ -1280,7 +1514,8 @@
                     const ey = endDate.getFullYear();
                     const em = pad(endDate.getMonth() + 1);
                     const ed = pad(endDate.getDate());
-                    const uid = convertToPinyin(festName) + "@0515364.xyz";
+                    const pinyinUid = convertToPinyin(festName);
+            const uid = (pinyinUid || 'event') + '-' + monthDay + '@0515364.xyz';
                     const festDesc = window.getDescriptionBySummary(festName, monthDay) || festName;
                     eventData.push({
                         uid,
@@ -1290,10 +1525,11 @@
                         dtstamp,
                         description: festDesc
                     });
-                }
+                });
             });
             document.getElementById("output").value = "";
             updateICS2();
+            saveEventData();
             showNotificationTab1('success', '操作成功', "整年事件生成完成，共 " + eventData.length + " 个事件");
         }
         function updateICS2() {
@@ -1308,7 +1544,7 @@
 BEGIN:VEVENT
 UID:${e.uid}
 DTSTAMP:${e.dtstamp}Z
-SUMMARY:${e.name}
+SUMMARY:${escapeText(e.name)}
 DTSTART;VALUE=DATE:${e.start}
 DTEND;VALUE=DATE:${e.end}
 DESCRIPTION:${escapeText(e.description || e.name)}
@@ -1347,23 +1583,36 @@ END:VCALENDAR`;
         }
         function renderEventList2() {
             const list = document.getElementById("eventList");
-            list.innerHTML = "";
+            list.textContent = "";
             if (!eventData.length) {
-                list.innerHTML = "<p style='color:var(--text-muted);'><i class='fa-solid fa-circle-info'></i> 暂无事件</p>";
+                const empty = document.createElement("p");
+                empty.style.color = "var(--text-muted)";
+                empty.textContent = "暂无事件";
+                list.appendChild(empty);
                 return;
             }
             eventData.forEach((e, i) => {
                 const div = document.createElement("div");
                 div.className = "event-item";
-                div.innerHTML = `
-                     <span class="event-name">${i + 1}. ${e.name}（${e.start.slice(0, 4)}-${e.start.slice(4, 6)}-${e.start.slice(6, 8)}）</span>
-                     <button class="delete-btn small secondary" onclick="deleteEvent('${e.uid}')">
-                         <i class='fa-solid fa-trash'></i> 删除
-                     </button>
-                 `;
+                const label = document.createElement("span");
+                label.className = "event-name";
+                label.textContent = `${i + 1}. ${e.name}（${e.start.slice(0, 4)}-${e.start.slice(4, 6)}-${e.start.slice(6, 8)}）`;
+                const btn = document.createElement("button");
+                btn.className = "delete-btn small secondary";
+                btn.dataset.uid = e.uid;
+                const icon = document.createElement("i");
+                icon.className = "fa-solid fa-trash";
+                btn.appendChild(icon);
+                btn.appendChild(document.createTextNode(" 删除"));
+                div.appendChild(label);
+                div.appendChild(btn);
                 list.appendChild(div);
             });
         }
+        document.getElementById("eventList").addEventListener("click", event => {
+            const btn = event.target.closest(".delete-btn");
+            if (btn && btn.dataset.uid) deleteEvent(btn.dataset.uid);
+        });
         function deleteEvent(uid) {
             const eventToDelete = eventData.find(e => e.uid === uid);
             const festName = eventToDelete ? eventToDelete.name : "未知事件";
@@ -1376,20 +1625,20 @@ END:VCALENDAR`;
             } else {
                 updateICS2();
             }
+            saveEventData();
             showNotificationTab1('success', '操作成功', `事件「${festName}」已删除`);
+            saveEventData();
             renderEventList2();
         }
         function querySingleDay(dateStr) {
             const d = new Date(dateStr);
             const year = d.getFullYear();
-            const data = LunarCalendar.getDayInfo(year, d.getMonth() + 1, d.getDate());
-            lastDayInfo = {
-                date: d,
-                info: data
-            };
-            document.getElementById("dayJson").textContent = JSON.stringify(data, null, 2);
+            const list = LunarCalendar.getDayInfo(year, d.getMonth() + 1, d.getDate());
+            const data = LunarCalendar.getDayInfoFirst(year, d.getMonth() + 1, d.getDate());
+            lastDayInfo = { date: d, info: data, list };
+            document.getElementById("dayJson").textContent = JSON.stringify(list, null, 2);
             document.getElementById("dayJson").style.display = "block";
-            document.getElementById("dayJsonToggle").innerHTML = '<i class="fa-solid fa-chevron-down"></i> JSON 数据';
+            document.getElementById("dayJsonToggle").textContent = "JSON 数据";
             const hasFest = data && (data.solarFestival || data.lunarFestival || data.otherFestival || data.solarTerm);
             document.getElementById("addDayBtn").style.display = hasFest ? "inline-flex" : "none";
         }
@@ -1406,10 +1655,10 @@ END:VCALENDAR`;
         // 添加单日事件
         document.getElementById("addDayBtn").addEventListener("click", () => {
             if (!lastDayInfo) return;
-            const data = lastDayInfo.info;
+            const list = lastDayInfo.list || [];
             const d = lastDayInfo.date;
-            let festName = data.solarTerm || data.lunarFestival || data.solarFestival || data.otherFestival;
-            if (!festName) return;
+            const festNames = list.flatMap(item => [item.solarTerm, item.lunarFestival, item.solarFestival, item.otherFestival].filter(Boolean));
+            if (!festNames.length) return;
             const y = d.getFullYear();
             const m = pad(d.getMonth() + 1);
             const da = pad(d.getDate());
@@ -1421,26 +1670,20 @@ END:VCALENDAR`;
             const em = pad(endDate.getMonth() + 1);
             const ed = pad(endDate.getDate());
             const endStr = `${ey}${em}${ed}`;
-            const exist = eventData.find(e => e.name === festName && e.start.startsWith(dateStr));
-            if (exist) {
-                showNotificationTab1('error', '操作失败', "⚠️ 已有相同日期和节日/节气！");
-                return;
-            }
             const now = new Date();
             const dtstamp = now.toISOString().replace(/[-:]/g, "").split(".")[0];
-            const uid = convertToPinyin(festName) + "@0515364.xyz";
-            const festDesc = window.getDescriptionBySummary(festName, monthDay) || festName;
-            eventData.push({
-                uid,
-                name: festName,
-                start: dateStr,
-                end: endStr,
-                dtstamp,
-                description: festDesc
+            festNames.forEach(festName => {
+                const exist = eventData.find(e => e.name === festName && e.start.startsWith(dateStr));
+                if (exist) return;
+                const pinyinUid = convertToPinyin(festName);
+                const uid = (pinyinUid || 'event') + '-' + monthDay + '@0515364.xyz';
+                const festDesc = window.getDescriptionBySummary(festName, monthDay) || festName;
+                eventData.push({ uid, name: festName, start: dateStr, end: endStr, dtstamp, description: festDesc });
             });
             document.getElementById("output").value = "";
             updateICS2();
-            showNotificationTab1('success', '操作成功', `已添加「${festName}」单日事件`);
+            saveEventData();
+            showNotificationTab1('success', '操作成功', `已添加 ${festNames.length} 个单日事件`);
         });
         // 选项二按钮事件绑定
         document.getElementById("generate").addEventListener("click", generateICS2);
@@ -1451,7 +1694,7 @@ END:VCALENDAR`;
                 return;
             }
             try {
-                await navigator.clipboard.writeText(icsContent);
+                await copyTextFallback(icsContent);
                 showNotificationTab1('success', '复制成功', "ICS内容已复制到剪贴板");
             } catch (e) {
                 showNotificationTab1('error', '复制失败', "无法访问剪贴板，请手动复制");
@@ -1476,6 +1719,7 @@ END:VCALENDAR`;
         document.getElementById("clearAllEventsTab2").addEventListener("click", () => {
             if (confirm('确定清空所有事件吗？')) {
                 eventData = [];
+                saveEventData();
                 updateICS2();
                 document.getElementById("output").value = "// 点击\"生成整年事件\"或\"添加\"按钮生成ICS内容\n// 生成后可复制、编辑或下载ICS文件";
                 showNotificationTab1('success', '操作成功', "所有事件已清空");
@@ -1498,27 +1742,6 @@ END:VCALENDAR`;
         querySingleDay(document.getElementById("queryDate").value);
         document.getElementById("queryDate").addEventListener("change", e => {
             querySingleDay(e.target.value);
-        });
-        document.addEventListener("DOMContentLoaded", () => {
-            const dtstart = document.querySelector(".dtstart");
-            const dtend = document.querySelector(".dtend");
-            const hasTime = document.querySelector(".hasTime");
-            function pad(n) {
-                return String(n).padStart(2, '0');
-            }
-            function updateEndDate() {
-                if (!dtstart.value) return;
-                if (hasTime.checked) {
-                    dtend.value = dtstart.value;
-                } else {
-                    const d = new Date(dtstart.value);
-                    d.setDate(d.getDate() + 1);
-                    dtend.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-                }
-            }
-            updateEndDate();
-            dtstart.addEventListener("change", updateEndDate);
-            hasTime.addEventListener("change", updateEndDate);
         });
         document.addEventListener("DOMContentLoaded", () => {
             const tabButtons = document.querySelectorAll(".tab-btn");
