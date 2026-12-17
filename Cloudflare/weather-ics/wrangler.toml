@@ -1,0 +1,10 @@
+name = "weather-ics"
+main = "worker.js"
+account_id = "4796a78c1804791b739f97bb336bab79"
+zone_id = "df09b3a563bde936907cc7c4a710f942"
+compatibility_date = "2025-07-03"
+workers_dev = false
+routes = ["0515364.xyz/calendar/weather.ics*"]
+
+[observability.logs]
+enabled = true
