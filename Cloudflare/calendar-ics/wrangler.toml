@@ -4,7 +4,32 @@ account_id = "4796a78c1804791b739f97bb336bab79"
 zone_id = "df09b3a563bde936907cc7c4a710f942"
 compatibility_date = "2025-07-03"
 workers_dev = false
-routes = ["0515364.xyz/calendar/calendar.ics*", "0515364.xyz/calendar/calendar20*.ics*", "0515364.xyz/calendar/20*.ics*"]
+# Cloudflare route wildcards only at path end, so year files are listed explicitly (2025-2035).
+routes = [
+  "0515364.xyz/calendar/calendar.ics*",
+  "0515364.xyz/calendar/calendar2025.ics*",
+  "0515364.xyz/calendar/2025.ics*",
+  "0515364.xyz/calendar/calendar2026.ics*",
+  "0515364.xyz/calendar/2026.ics*",
+  "0515364.xyz/calendar/calendar2027.ics*",
+  "0515364.xyz/calendar/2027.ics*",
+  "0515364.xyz/calendar/calendar2028.ics*",
+  "0515364.xyz/calendar/2028.ics*",
+  "0515364.xyz/calendar/calendar2029.ics*",
+  "0515364.xyz/calendar/2029.ics*",
+  "0515364.xyz/calendar/calendar2030.ics*",
+  "0515364.xyz/calendar/2030.ics*",
+  "0515364.xyz/calendar/calendar2031.ics*",
+  "0515364.xyz/calendar/2031.ics*",
+  "0515364.xyz/calendar/calendar2032.ics*",
+  "0515364.xyz/calendar/2032.ics*",
+  "0515364.xyz/calendar/calendar2033.ics*",
+  "0515364.xyz/calendar/2033.ics*",
+  "0515364.xyz/calendar/calendar2034.ics*",
+  "0515364.xyz/calendar/2034.ics*",
+  "0515364.xyz/calendar/calendar2035.ics*",
+  "0515364.xyz/calendar/2035.ics*"
+]
 
 [observability.logs]
 enabled = true
