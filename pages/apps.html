@@ -127,6 +127,10 @@
       .hint { font-size: 12px; color: var(--sub); margin-top: 10px; }
       .copied { color: var(--web); font-size: 12px; margin-left: 6px; }
 
+      .dl-note{ font-size: 12.5px; line-height: 1.75; color: #c0392b; }
+      .dl-note.muted{ color: var(--sub); }
+      .dl-card .cmdline{ margin-top: 6px; }
+      .dl-size{ font-size: 12px; color: var(--sub); }
       footer { margin-top: 30px; padding-top: 16px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--sub); line-height: 1.8; }
       footer code { background: color-mix(in srgb, var(--line) 45%, transparent); padding: 1px 5px; border-radius: 4px; }
     </style>
@@ -141,7 +145,7 @@
       }
     </script>
 
-    <h1>软件备份</h1>
+    <h1 id="siteName">软件备份</h1>
     <p class="sub">本机 /Applications 已安装应用清单，与本地 Markdown 清单、云电脑数据同源</p>
 
     <div class="notice" id="devbar" hidden></div>
@@ -178,11 +182,14 @@
     <div id="sections"></div>
 
     <script>
-      if (location.pathname.indexOf("/pages/") < 0) document.getElementById("adminEntry").hidden = false;
+      if (location.pathname.indexOf("/pages/") < 0) { const ae = document.getElementById("adminEntry"); if (ae) ae.hidden = false; }
     </script>
 
     <div class="mask" id="mask"></div>
     <div class="sheet" id="sheet"><button class="close" id="closeBtn">×</button><div id="sheetBody"></div></div>
+
+
+    <div id="dlSection"></div>
 
     <footer>
       <div>· 扫描口径：<code>/Applications</code> 顶层 <code>*.app</code>，跳过符号链接与别名文件；Safari 等系统应用不计入。</div>
@@ -195,8 +202,9 @@
 
     <script>
       const CATS = ["办公与文档", "开发与 AI", "社交与娱乐", "系统工具", "浏览器与下载", "虚拟机"];
+      const DL_CATEGORY = "Office 激活与清理工具";
       const SRC_CLASS = { "App Store": "mas", "GitHub": "gh", "官方网站": "web" };
-      let DATA = null, cat = "全部", current = null;
+      let DATA = null, DL = [], cat = "全部", current = null;
       const isMac = /Macintosh|Mac OS X/.test(navigator.userAgent);
 
       (function () {
@@ -230,6 +238,14 @@
         copyText(document.getElementById("checkCmd").textContent.trim(), tip);
       });
 
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-copy]");
+        if (!b) return;
+        const el = document.getElementById(b.dataset.copy);
+        if (!el) return;
+        copyText(el.textContent.trim(), b);
+      });
+
       const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const gb = (kb) => kb >= 1048576 ? (kb / 1048576).toFixed(1) + " GB" : Math.round(kb / 1024) + " MB";
       const verNum = (s) => (String(s || "").match(/\d+(\.\d+)*/) || [""])[0];
@@ -243,7 +259,8 @@
       }
 
       function renderChips() {
-        document.getElementById("chips").innerHTML = ["全部", ...CATS]
+        const dlCats = DL.some((d) => !d.hidden) ? [DL_CATEGORY] : [];
+        document.getElementById("chips").innerHTML = ["全部", ...CATS, ...dlCats]
           .map((c) => `<span class="chip${c === cat ? " active" : ""}" data-c="${esc(c)}">${esc(c)}</span>`).join("");
         document.querySelectorAll(".chip").forEach((el) => {
           el.onclick = () => { cat = el.dataset.c; renderChips(); render(); };
@@ -276,6 +293,22 @@
         </div>`;
       }
 
+      function dlSize(n) {
+        if (!n) return "—";
+        return n >= 1048576 ? (n / 1048576).toFixed(2) + " MB" : Math.round(n / 1024) + " KB";
+      }
+
+      function dlCard(d, i) {
+        const codeId = "dlCmd" + i;
+        const muted = /Reset/i.test(d.file) ? " muted" : "";
+        return `<div class="app dl-card">
+          <div class="app-top"><div class="app-name">${esc(d.name)}</div><div class="ver">${esc(dlSize(d.size))}</div></div>
+          ${d.note ? `<div class="dl-note${muted}">${esc(d.note)}</div>` : ""}
+          <div class="actions"><a class="btn-primary" href="/dl/${esc(d.file)}" download>下载文件</a></div>
+          <div class="cmdline"><code id="${codeId}">${esc(d.cmd)}</code><button class="btn-line" data-copy="${codeId}">复制命令</button></div>
+        </div>`;
+      }
+
       function render() {
         if (!DATA) return;
         const q = (document.getElementById("q").value || "").trim().toLowerCase();
@@ -287,13 +320,25 @@
           return okCat && okQ;
         });
         let html = "";
-        for (const c of (cat === "全部" ? CATS : [cat])) {
-          const items = pool.filter((a) => a.category === c).sort(sortFn(mode));
-          if (!items.length) continue;
-          const all = DATA.apps.filter((a) => a.category === c && !a.hidden);
-          html += `<h2>${esc(c)}<span>${all.length} 个 · 约 ${gb(all.reduce((s, a) => s + a.size_kb, 0))}</span></h2><div class="list">${items.map(card).join("")}</div>`;
+        if (cat !== DL_CATEGORY) {
+          for (const c of (cat === "全部" ? CATS : [cat])) {
+            const items = pool.filter((a) => a.category === c).sort(sortFn(mode));
+            if (!items.length) continue;
+            const all = DATA.apps.filter((a) => a.category === c && !a.hidden);
+            html += `<h2>${esc(c)}<span>${all.length} 个 · 约 ${gb(all.reduce((s, a) => s + a.size_kb, 0))}</span></h2><div class="list">${items.map(card).join("")}</div>`;
+          }
         }
-        document.getElementById("sections").innerHTML = html || `<p class="empty">没有匹配的应用</p>`;
+        document.getElementById("sections").innerHTML = html || "";
+        const q2 = (document.getElementById("q").value || "").trim().toLowerCase();
+        const dlPool = DL.filter((d) => {
+          if (d.hidden) return false;
+          const okCat = cat === "全部" || d.category === cat;
+          const okQ = !q2 || [d.name, d.note, d.cmd].join(" ").toLowerCase().includes(q2);
+          return okCat && okQ;
+        });
+        document.getElementById("dlSection").innerHTML = dlPool.length
+          ? `<h2>${esc(DL_CATEGORY)}<span>${dlPool.length} 个</span></h2><div class="list">${dlPool.map(dlCard).join("")}</div>`
+          : "";
         document.querySelectorAll(".btn-primary[data-id]").forEach((b) => {
           b.onclick = () => openSheet(DATA.apps.find((a) => a.id === b.dataset.id));
         });
@@ -356,10 +401,12 @@
         document.getElementById("s-size").textContent = t.size;
         document.getElementById("s-src").innerHTML = `<small>App Store ${t.mas} · GitHub ${t.github} · 官网 ${t.official}</small>`;
         const site = DATA.site || {};
+        if (site.site_name) document.getElementById("siteName").textContent = site.site_name;
         if (site.check_title) document.getElementById("checkTitle").textContent = site.check_title;
         if (site.check_desc) document.getElementById("checkDesc").textContent = site.check_desc;
         if (site.check_cmd) document.getElementById("checkCmd").textContent = site.check_cmd;
-        document.title = `软件备份（${t.count} 个应用）`;
+        const appName = (site.site_name || "").trim() || "软件备份";
+        document.title = `${appName}（${t.count} 个应用）`;
         if (DATA.login_items) {
           const el = document.getElementById("login");
           el.style.display = "block";
@@ -370,8 +417,18 @@
       const DATA_URL = location.pathname.indexOf("/pages/") >= 0 ? "../json/apps.json" : "./apps.json";
       fetch(DATA_URL + "?v=" + Date.now())
         .then((r) => r.json())
-        .then((d) => { DATA = d; fillSummary(); renderChips(); render(); })
+        .then((d) => { DATA = d; fillSummary(); ready.data = true; applyStaticDownloads(); refresh(); })
         .catch(() => { document.getElementById("sections").innerHTML = '<p class="empty">数据加载失败，请稍后重试</p>'; });
+
+      const ready = { data: false, dl: false };
+      function refresh() { if (ready.data && ready.dl) { renderChips(); render(); } }
+      function applyStaticDownloads() {
+        if (!DL.length && DATA && Array.isArray(DATA.downloads)) { DL = DATA.downloads; refresh(); }
+      }
+      fetch("./api/downloads?v=" + Date.now())
+        .then((r) => { if (!r.ok) throw new Error("no-api"); return r.json(); })
+        .then((d) => { DL = d.items || []; ready.dl = true; refresh(); })
+        .catch(() => { ready.dl = true; applyStaticDownloads(); refresh(); });
 
       document.getElementById("q").addEventListener("input", render);
       document.getElementById("sort").addEventListener("change", render);

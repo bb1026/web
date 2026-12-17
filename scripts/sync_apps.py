@@ -461,6 +461,10 @@ def main():
             if name not in removed_names:
                 removed.append({"date": date, "name": name, "version": x.get("version", "—")})
 
+    # 线上读不到时，沿用上一次 json 里的站点文案与下载区清单，避免兜底页（pages/apps.html）丢内容
+    site = (ov or {}).get("site") or (old or {}).get("site") or {}
+    prev_dl = (old or {}).get("downloads")
+
     visible = [a for a in apps if not a.get("hidden")]
     total_kb = sum(a["size_kb"] for a in visible if not a.get("uninstalled"))
     kinds = {k: sum(1 for a in visible if a["source_kind"] == k) for k in ("App Store", "GitHub", "官方网站")}
@@ -470,7 +474,7 @@ def main():
         "device": "MacBook Pro（Apple Silicon，macOS）",
         "login_items": LOGIN_ITEMS,
         "overrides_updated": (ov or {}).get("updated"),
-        "site": (ov or {}).get("site") or {},
+        "site": site,
         "totals": {"count": len(visible), "size": size_text(total_kb),
                    "uninstalled": sum(1 for a in visible if a.get("uninstalled")),
                    "mas": kinds["App Store"], "github": kinds["GitHub"], "official": kinds["官方网站"]},
@@ -479,6 +483,8 @@ def main():
         "removed": removed,
         "install_cache": cache,
     }
+    if prev_dl:
+        data["downloads"] = prev_dl  # 下载区（Office 激活文件 / 清理工具等）不随每日扫描重建而丢失
 
     os.makedirs(os.path.dirname(DATA), exist_ok=True)
     with open(DATA, "w", encoding="utf-8") as f:

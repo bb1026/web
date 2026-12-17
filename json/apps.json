@@ -4,7 +4,11 @@
  "device": "MacBook Pro（Apple Silicon，macOS）",
  "login_items": "Stats、Snipaste、Thaw、豆包、FineTune",
  "overrides_updated": null,
- "site": {},
+ "site": {
+  "site_name": "软件备份",
+  "check_title": "🧪 检查Mac电脑",
+  "check_cmd": "curl -fsSL https://apps.0515364.xyz/check.sh | bash"
+ },
  "totals": {
   "count": 38,
   "size": "29.7 GB",
@@ -1261,5 +1265,25 @@
    "tag": "3.0.2-beta",
    "name": "Thaw.dmg"
   }
- }
+ },
+ "downloads": [
+  {
+   "name": "SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso",
+   "file": "SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso",
+   "size": null,
+   "note": "注：这个激活文件是官方出品的，原版需要 VLSC 付费订阅用户才能下载，但是它已经流出到市场了，某鱼上的付费安装几乎也都是这个原理。而且微软出于优先占有市场的考量，并没有对流出的激活文件进行严格限制，相反它乐见其成，所以不用担心激活器的安全问题。",
+   "cmd": "curl -fsSL -o \"SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso\" \"https://apps.0515364.xyz/dl/SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso\"",
+   "category": "Office 激活与清理工具",
+   "hidden": false
+  },
+  {
+   "name": "Microsoft_Office_Reset_2.0.0 office清理工具.pkg",
+   "file": "Microsoft_Office_Reset_2.0.0-office-reset.pkg",
+   "size": null,
+   "note": "如果激活失败，可以下载这个清理工具。清除一下之前安装的残留授权，然后重新打开一下就好了。",
+   "cmd": "curl -fsSL -o \"Microsoft_Office_Reset_2.0.0 office清理工具.pkg\" \"https://apps.0515364.xyz/dl/Microsoft_Office_Reset_2.0.0-office-reset.pkg\"",
+   "category": "Office 激活与清理工具",
+   "hidden": false
+  }
+ ]
 }
