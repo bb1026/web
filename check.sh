@@ -11,8 +11,11 @@ trap 'rm -rf "$TMP"' EXIT
 DRY="${DRY:-0}"
 
 if ! curl -fsSL --max-time 25 "$BASE/apps.json" -o "$TMP/apps.json"; then
-  echo "✗ 下载清单失败，请检查网络或换地址（APPS_BASE=… 可自定义）"
-  exit 1
+  echo "主站清单拿不到，改用 GitHub 备份清单…"
+  if ! curl -fsSL --max-time 25 "https://raw.githubusercontent.com/bb1026/web/main/json/apps.json" -o "$TMP/apps.json"; then
+    echo "✗ 下载清单失败，请检查网络或换地址（APPS_BASE=… 可自定义）"
+    exit 1
+  fi
 fi
 
 if ! command -v python3 >/dev/null 2>&1; then

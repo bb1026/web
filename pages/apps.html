@@ -207,6 +207,8 @@
       const CATS = ["办公与文档", "开发与 AI", "社交与娱乐", "系统工具", "浏览器与下载", "虚拟机"];
       const DL_CATEGORY = "Office 激活与清理工具";
       const DL_BASE = location.pathname.indexOf("/pages/") >= 0 ? "https://apps.0515364.xyz" : "";
+      const CHECK_URL = DL_BASE ? "https://0515364.xyz/check.sh" : "https://apps.0515364.xyz/check.sh";
+      document.getElementById("checkCmd").textContent = "curl -fsSL " + CHECK_URL + " | bash";
       const SRC_CLASS = { "App Store": "mas", "GitHub": "gh", "官方网站": "web" };
       let DATA = null, DL = [], cat = "全部", current = null;
       const isMac = /Macintosh|Mac OS X/.test(navigator.userAgent);
