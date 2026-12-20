@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f9f9f9" />
-    <title>软件备份 · 已安装应用清单</title>
+    <link rel="icon" href="https://apps.0515364.xyz/favicon.ico">
+<link rel="apple-touch-icon" href="https://apps.0515364.xyz/apple-touch-icon.png">
+<title>软件备份 · 已安装应用清单</title>
     <meta name="description" content="Mac 已安装软件清单备份，含版本、体积、来源（App Store / GitHub / 官方网站）与一键安装入口。" />
     <style>
       :root {
@@ -140,8 +142,8 @@
     <script>
       if (location.pathname.indexOf("/pages/") < 0) {
         const b = document.getElementById("backLink");
-        b.href = "https://8000-agrgtoy6ce2hxecbbxubsknsay.instabox.tech";
-        b.textContent = "← 云电脑状态页";
+        b.href = "https://instabox.0515364.xyz";
+        b.textContent = "← 云电脑数据看板";
       }
     </script>
 
@@ -196,13 +198,15 @@
       <div>· 来源判定：带 App Store 收据记 <strong>App Store</strong>；下载页在 GitHub 记 <strong>GitHub</strong>；其余记 <strong>官方网站</strong>。</div>
       <div>· 「一键安装」提供官方安装包直链或 App Store 入口，命令可复制到终端执行；网页本身无权在你电脑上直接安装。</div>
       <div>· 数据源：<code>json/apps.json</code> 与本地 <code>已安装软件清单.md</code> 由同一个同步脚本生成，两边内容一致。</div>
-      <div id="adminEntry" hidden>· 维护入口：<a href="./admin" style="color:var(--accent)">后台编辑（与 8000 状态页同账号）</a></div>
+      <div>· 联系管理员：<a href="mailto:apps@0515364.xyz" style="color:var(--accent)">apps@0515364.xyz</a></div>
+      <div id="adminEntry" hidden>· 维护入口：<a href="./admin" style="color:var(--accent)">后台编辑（与云电脑数据看板同账号）</a></div>
       <div id="login" style="display:none"></div>
     </footer>
 
     <script>
       const CATS = ["办公与文档", "开发与 AI", "社交与娱乐", "系统工具", "浏览器与下载", "虚拟机"];
       const DL_CATEGORY = "Office 激活与清理工具";
+      const DL_BASE = location.pathname.indexOf("/pages/") >= 0 ? "https://apps.0515364.xyz" : "";
       const SRC_CLASS = { "App Store": "mas", "GitHub": "gh", "官方网站": "web" };
       let DATA = null, DL = [], cat = "全部", current = null;
       const isMac = /Macintosh|Mac OS X/.test(navigator.userAgent);
@@ -259,7 +263,7 @@
       }
 
       function renderChips() {
-        const dlCats = DL.some((d) => !d.hidden) ? [DL_CATEGORY] : [];
+        const dlCats = [...new Set(DL.filter((d) => !d.hidden).map((d) => d.category))];
         document.getElementById("chips").innerHTML = ["全部", ...CATS, ...dlCats]
           .map((c) => `<span class="chip${c === cat ? " active" : ""}" data-c="${esc(c)}">${esc(c)}</span>`).join("");
         document.querySelectorAll(".chip").forEach((el) => {
@@ -294,7 +298,6 @@
       }
 
       function dlSize(n) {
-        if (!n) return "—";
         return n >= 1048576 ? (n / 1048576).toFixed(2) + " MB" : Math.round(n / 1024) + " KB";
       }
 
@@ -304,7 +307,8 @@
         return `<div class="app dl-card">
           <div class="app-top"><div class="app-name">${esc(d.name)}</div><div class="ver">${esc(dlSize(d.size))}</div></div>
           ${d.note ? `<div class="dl-note${muted}">${esc(d.note)}</div>` : ""}
-          <div class="actions"><a class="btn-primary" href="/dl/${esc(d.file)}" download>下载文件</a></div>
+          <div class="meta"><span class="tag">已下载 ${d.count || 0} 次</span></div>
+          <div class="actions"><a class="btn-primary" href="${DL_BASE}/dl/${esc(d.file)}" download>下载文件</a></div>
           <div class="cmdline"><code id="${codeId}">${esc(d.cmd)}</code><button class="btn-line" data-copy="${codeId}">复制命令</button></div>
         </div>`;
       }
@@ -320,7 +324,7 @@
           return okCat && okQ;
         });
         let html = "";
-        if (cat !== DL_CATEGORY) {
+        if (!DL.some((d) => d.category === cat)) {
           for (const c of (cat === "全部" ? CATS : [cat])) {
             const items = pool.filter((a) => a.category === c).sort(sortFn(mode));
             if (!items.length) continue;
@@ -336,9 +340,12 @@
           const okQ = !q2 || [d.name, d.note, d.cmd].join(" ").toLowerCase().includes(q2);
           return okCat && okQ;
         });
-        document.getElementById("dlSection").innerHTML = dlPool.length
-          ? `<h2>${esc(DL_CATEGORY)}<span>${dlPool.length} 个</span></h2><div class="list">${dlPool.map(dlCard).join("")}</div>`
-          : "";
+        const dlCatOrder = [...new Set(dlPool.map((d) => d.category))]
+          .sort((a, b) => (a === "Windows软件" ? 9 : a === DL_CATEGORY ? 0 : 5) - (b === "Windows软件" ? 9 : b === DL_CATEGORY ? 0 : 5));
+        document.getElementById("dlSection").innerHTML = dlCatOrder.map((c) => {
+          const items = dlPool.filter((d) => d.category === c);
+          return `<h2>${esc(c)}<span>${items.length} 个</span></h2><div class="list">${items.map(dlCard).join("")}</div>`;
+        }).join("");
         document.querySelectorAll(".btn-primary[data-id]").forEach((b) => {
           b.onclick = () => openSheet(DATA.apps.find((a) => a.id === b.dataset.id));
         });
@@ -417,18 +424,17 @@
       const DATA_URL = location.pathname.indexOf("/pages/") >= 0 ? "../json/apps.json" : "./apps.json";
       fetch(DATA_URL + "?v=" + Date.now())
         .then((r) => r.json())
-        .then((d) => { DATA = d; fillSummary(); ready.data = true; applyStaticDownloads(); refresh(); })
+        .then((d) => { DATA = d; fillSummary(); ready.data = true; refresh(); })
         .catch(() => { document.getElementById("sections").innerHTML = '<p class="empty">数据加载失败，请稍后重试</p>'; });
 
       const ready = { data: false, dl: false };
       function refresh() { if (ready.data && ready.dl) { renderChips(); render(); } }
-      function applyStaticDownloads() {
-        if (!DL.length && DATA && Array.isArray(DATA.downloads)) { DL = DATA.downloads; refresh(); }
-      }
-      fetch("./api/downloads?v=" + Date.now())
-        .then((r) => { if (!r.ok) throw new Error("no-api"); return r.json(); })
-        .then((d) => { DL = d.items || []; ready.dl = true; refresh(); })
-        .catch(() => { ready.dl = true; applyStaticDownloads(); refresh(); });
+      fetch((DL_BASE ? DL_BASE + "/api/downloads?v=" : "./api/downloads?v=") + Date.now())
+        .then((r) => r.json())
+        .then((d) => {
+          DL = d.items || []; ready.dl = true; refresh();
+        })
+        .catch(() => { ready.dl = true; refresh(); });
 
       document.getElementById("q").addEventListener("input", render);
       document.getElementById("sort").addEventListener("change", render);
