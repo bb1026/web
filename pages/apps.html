@@ -207,6 +207,8 @@
       const CATS = ["办公与文档", "开发与 AI", "社交与娱乐", "系统工具", "浏览器与下载", "虚拟机"];
       const DL_CATEGORY = "Office 激活与清理工具";
       const DL_BASE = location.pathname.indexOf("/pages/") >= 0 ? "https://apps.0515364.xyz" : "";
+      const FALLBACK_DL = [{"file": "Microsoft_Office_Reset_2.0.0-office-reset.pkg", "name": "Microsoft_Office_Reset_2.0.0 office清理工具.pkg", "category": "Office 激活与清理工具", "size": 145819, "note": "如果激活失败，可以下载这个清理工具。清除一下之前安装的残留授权，然后重新打开一下就好了。", "count": 0, "cmd": "curl -fsSL -o \"Microsoft_Office_Reset_2.0.0 office清理工具.pkg\" \"https://dl.0515364.xyz/Microsoft_Office_Reset_2.0.0-office-reset.pkg\"", "hidden": false}, {"file": "SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso", "name": "SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso", "category": "Office 激活与清理工具", "size": 7565312, "note": "注：这个激活文件是官方出品的，原版需要 VLSC 付费订阅用户才能下载，但是它已经流出到市场了，某鱼上的付费安装几乎也都是这个原理。而且微软出于优先占有市场的考量，并没有对流出的激活文件进行严格限制，相反它乐见其成，所以不用担心激活器的安全问题。", "count": 0, "cmd": "curl -fsSL -o \"SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso\" \"https://dl.0515364.xyz/SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso\"", "hidden": false}, {"file": "1.VBA_For_WPS_2023_WPS_VBA.exe", "name": "VBA For WPS 2023（WPS VBA 插件）.exe", "category": "Windows软件", "size": 6598438, "note": "给 Windows 版 WPS 安装 VBA 支持，装完 WPS 就能运行带宏的 Excel 文件（.xlsm）。下载后双击安装即可。", "count": 0, "cmd": "curl -fsSL -o \"VBA_For_WPS_2023.exe\" \"https://dl.0515364.xyz/1.VBA_For_WPS_2023_WPS_VBA.exe\"", "hidden": false}];
+      let DL_MIRROR = false;
       const CHECK_URL = DL_BASE ? "https://0515364.xyz/check.sh" : "https://apps.0515364.xyz/check.sh";
       document.getElementById("checkCmd").textContent = "curl -fsSL " + CHECK_URL + " | bash";
       const SRC_CLASS = { "App Store": "mas", "GitHub": "gh", "官方网站": "web" };
@@ -310,7 +312,7 @@
           <div class="app-top"><div class="app-name">${esc(d.name)}</div><div class="ver">${esc(dlSize(d.size))}</div></div>
           ${d.note ? `<div class="dl-note${muted}">${esc(d.note)}</div>` : ""}
           <div class="meta"><span class="tag">已下载 ${d.count || 0} 次</span></div>
-          <div class="actions"><a class="btn-primary" href="${DL_BASE}/dl/${esc(d.file)}" download>下载文件</a></div>
+          <div class="actions"><a class="btn-primary" href="${DL_MIRROR ? "https://dl.0515364.xyz/" + esc(d.file) : DL_BASE + "/dl/" + esc(d.file)}" download>下载文件</a></div>
           <div class="cmdline"><code id="${codeId}">${esc(d.cmd)}</code><button class="btn-line" data-copy="${codeId}">复制命令</button></div>
         </div>`;
       }
@@ -436,7 +438,7 @@
         .then((d) => {
           DL = d.items || []; ready.dl = true; refresh();
         })
-        .catch(() => { ready.dl = true; refresh(); });
+        .catch(() => { DL = FALLBACK_DL; DL_MIRROR = true; ready.dl = true; refresh(); });
 
       document.getElementById("q").addEventListener("input", render);
       document.getElementById("sort").addEventListener("change", render);
