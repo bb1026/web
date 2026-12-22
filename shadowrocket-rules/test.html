@@ -2,243 +2,113 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>去广告规则测试</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='%23007bff'%3E%3Cpath%20d='M12%202a9%209%200%200%200-9%209c0%205%205%208%209%2012%204-4%209-7%209-12a9%209%200%200%200-9-9zM11%209h2v5h-2V9zm0%207h2v2h-2v-2z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffcc00' d='M32 2l22 10v14c0 14-9 26-22 30C19 52 10 40 10 26V12z'/%3E%3Cpath fill='%23000' d='M32 6l18 8v12c0 12-7 22-18 26-11-4-18-14-18-26V14z'/%3E%3C/svg%3E">
 <style>
-:root{
-  --bg-light:#ffffff;
-  --bg-dark:#1e1e1e;
-  --text-light:#000000;
-  --text-dark:#f0f0f0;
-  --badge-pending:#777;
-  --badge-testing:#1e90ff;
-  --badge-blocked:#d9534f;
-  --badge-reachable:#5cb85c;
-  --badge-timeout:#f0ad4e;
-}
-body{
-  margin:0;
-  font-family:system-ui,Arial,sans-serif;
-  background:var(--bg-light);
-  color:var(--text-light);
-  line-height:1.5;
-}
-body.dark{
-  background:var(--bg-dark);
-  color:var(--text-dark);
-}
-.container{
-  max-width:960px;
-  margin:0 auto;
-  padding:1rem;
-}
-h1{
-  margin-top:0;
-  font-size:1.8rem;
-}
-p{
-  margin:0.5rem 0 1rem;
-}
-button{
-  padding:0.5rem 1rem;
-  font-size:1rem;
-  cursor:pointer;
-}
-button:disabled{
-  opacity:0.6;
-  cursor:not-allowed;
-}
-.table-wrapper{
-  overflow-x:auto;
-}
-table{
-  width:100%;
-  border-collapse:collapse;
-}
-th,td{
-  padding:0.5rem;
-  text-align:left;
-  white-space:nowrap;
-}
-th{
-  background:#f5f5f5;
-}
-body.dark th{
-  background:#2c2c2c;
-}
-.badge{
-  display:inline-block;
-  padding:0.2rem 0.5rem;
-  border-radius:0.3rem;
-  font-size:0.85rem;
-  color:#fff;
-}
-.badge.pending{background:var(--badge-pending);}
-.badge.testing{background:var(--badge-testing);}
-.badge.blocked{background:var(--badge-blocked);}
-.badge.reachable{background:var(--badge-reachable);}
-.badge.timeout{background:var(--badge-timeout);}
-
-/* Theme switcher */
-.theme-switch{
-  margin:1rem 0;
-}
-.theme-switch button{
-  margin-right:0.5rem;
-}
+:root{--bg:#fff;--fg:#000;--card:#f9f9f9;--link:#0066cc;--badge-ok:#4caf50;--badge-bad:#f44336;--badge-warn:#ff9800}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#e0e0e0;--card:#1e1e1e;--link:#82aaff}}
+[data-theme="dark"]{--bg:#121212;--fg:#e0e0e0;--card:#1e1e1e;--link:#82aaff}
+[data-theme="light"]{--bg:#fff;--fg:#000;--card:#f9f9f9;--link:#0066cc}
+body{margin:0;font-family:sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;min-height:100vh}
+a{color:var(--link)}
+header,footer{padding:1rem;background:var(--card);text-align:center}
+main{flex:1;padding:1rem;overflow-x:auto}
+h2{margin:1rem 0 0.5rem}
+table{border-collapse:collapse;width:100%;max-width:800px;margin:auto}
+th,td{border:1px solid #ccc;padding:0.3rem 0.5rem;text-align:left;white-space:nowrap}
+.badge{display:inline-block;padding:0.1rem 0.4rem;border-radius:0.3rem;font-size:0.8rem;color:#fff}
+.ok{background:var(--badge-ok)}
+.bad{background:var(--badge-bad)}
+.warn{background:var(--badge-warn)}
+button{margin:0.5rem;padding:0.5rem 1rem;font-size:1rem;cursor:pointer}
+#themeToggle{position:fixed;top:1rem;right:1rem}
 </style>
 </head>
 <body>
-<div class="container">
+<header>
 <h1>去广告规则测试</h1>
-<p>请先在 Shadowrocket 中更新订阅并开启相应规则，然后点击「开始测试」按钮。</p>
-<p>若广告域名显示「已拦截」则规则生效；白名单/对照域名应显示「可达」。</p>
-
-<div class="theme-switch">
-  <span>主题：</span>
-  <button id="theme-auto">自动</button>
-  <button id="theme-light">浅色</button>
-  <button id="theme-dark">深色</button>
-</div>
-
-<p id="summary">广告拦截 0/8，白名单可达 0/4</p>
-
+<p>说明：先更新订阅开启规则再测</p>
 <button id="startBtn">开始测试</button>
-
-<div class="table-wrapper">
-<table id="domainsTable">
-  <thead>
-    <tr>
-      <th>域名</th>
-      <th>预期</th>
-      <th>状态</th>
-    </tr>
-  </thead>
-  <tbody>
-    <!-- 广告组 -->
-    <tr data-type="ad"><td>gdt.qq.com</td><td>已拦截</td><td><span class="badge pending">待测</span></td></tr>
-    <tr data-type="ad"><td>hm.baidu.com</td><td>已拦截</td><td><span class="badge pending">待测</span></td></tr>
-    <tr data-type="ad"><td>cm.bilibili.com</td><td>已拦截</td><td><span class="badge pending">待测</span></td></tr>
-    <tr data-type="ad"><td>amdc.alipay.com</td><td>已拦截</td><td><span class="badge pending">待测</span></td></tr>
-    <tr data-type="ad"><td>doubleclick.net</td><td>已拦截</td><td><span class="badge pending">待测</span></td></tr>
-    <tr data-type="ad"><td>googlesyndication.com</td><td>已拦截</td><td><span class="badge pending">待测</span></td></tr>
-    <tr data-type="ad"><td>ads.tiktok.com</td><td>已拦截</td><td><span class="badge pending">待测</span></td></tr>
-    <tr data-type="ad"><td>exoclick.com</td><td>已拦截</td><td><span class="badge pending">待测</span></td></tr>
-    <!-- 白名单组 -->
-    <tr data-type="whitelist"><td>www.qq.com</td><td>可达</td><td><span class="badge pending">待测</span></td></tr>
-    <tr data-type="whitelist"><td>www.baidu.com</td><td>可达</td><td><span class="badge pending">待测</span></td></tr>
-    <tr data-type="whitelist"><td>www.bilibili.com</td><td>可达</td><td><span class="badge pending">待测</span></td></tr>
-    <tr data-type="whitelist"><td>www.apple.com</td><td>可达</td><td><span class="badge pending">待测</span></td></tr>
-  </tbody>
-</table>
-</div>
-</div>
-
+<span id="summary"></span>
+</header>
+<main id="container"></main>
+<footer>© 2026 测试页</footer>
+<button id="themeToggle">切换主题</button>
 <script>
-(() => {
-  const THEME_KEY = 'theme-mode'; // auto, light, dark
-
-  function applyTheme(mode) {
-    document.body.classList.remove('light','dark');
-    if (mode === 'light') {
-      document.body.classList.add('light');
-    } else if (mode === 'dark') {
-      document.body.classList.add('dark');
-    } else { // auto
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.body.classList.add(prefersDark ? 'dark' : 'light');
-    }
-  }
-
-  function initTheme() {
-    let mode = localStorage.getItem(THEME_KEY) || 'auto';
-    applyTheme(mode);
-  }
-
-  document.getElementById('theme-auto').addEventListener('click', () => {
-    localStorage.setItem(THEME_KEY, 'auto');
-    applyTheme('auto');
-  });
-  document.getElementById('theme-light').addEventListener('click', () => {
-    localStorage.setItem(THEME_KEY, 'light');
-    applyTheme('light');
-  });
-  document.getElementById('theme-dark').addEventListener('click', () => {
-    localStorage.setItem(THEME_KEY, 'dark');
-    applyTheme('dark');
-  });
-
-  initTheme();
-
-  // ---------- 测试逻辑 ----------
-  const rows = Array.from(document.querySelectorAll('#domainsTable tbody tr'));
-  const startBtn = document.getElementById('startBtn');
-  const summaryEl = document.getElementById('summary');
-
-  let adIntercepted = 0;
-  let whitelistReachable = 0;
-
-  function updateSummary() {
-    summaryEl.textContent = `广告拦截 ${adIntercepted}/8，白名单可达 ${whitelistReachable}/4`;
-  }
-
-  async function testDomain(domain) {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 5000);
-    try {
-      await fetch(`https://${domain}/favicon.ico?t=${Date.now()}`, {
-        mode: 'no-cors',
-        cache: 'no-store',
-        signal: controller.signal
-      });
-      clearTimeout(timeoutId);
-      return 'reachable';
-    } catch (e) {
-      if (controller.signal.aborted) {
-        return 'timeout';
-      }
-      return 'blocked';
-    }
-  }
-
-  async function runTests() {
-    startBtn.disabled = true;
-    adIntercepted = 0;
-    whitelistReachable = 0;
-    updateSummary();
-
-    for (const tr of rows) {
-      const tdStatus = tr.cells[2].firstElementChild;
-      tdStatus.textContent = '测试中';
-      tdStatus.className = 'badge testing';
-
-      const domain = tr.cells[0].textContent.trim();
-      const type = tr.dataset.type; // 'ad' or 'whitelist'
-
-      const result = await testDomain(domain);
-
-      if (result === 'reachable') {
-        tdStatus.textContent = '可达';
-        tdStatus.className = 'badge reachable';
-        if (type === 'whitelist') whitelistReachable++;
-      } else if (result === 'blocked') {
-        tdStatus.textContent = '已拦截';
-        tdStatus.className = 'badge blocked';
-        if (type === 'ad') adIntercepted++;
-      } else { // timeout
-        tdStatus.textContent = '超时';
-        tdStatus.className = 'badge timeout';
-      }
-
-      updateSummary();
-    }
-
-    startBtn.disabled = false;
-  }
-
-  startBtn.addEventListener('click', runTests);
-})();
+const groups=[
+{title:"国内广告",expected:"已拦截",domains:["gdt.qq.com","hm.baidu.com","cm.bilibili.com","amdc.alipay.com","www.alimama.com","tinfo.pinduoduo.com","ads.xiaohongshu.com","pgdt.gtimg.cn","www.umeng.com"]},
+{title:"国外广告",expected:"已拦截",domains:["doubleclick.net","googlesyndication.com","ads.tiktok.com","exoclick.com","googleadservices.com","www.taboola.com","www.outbrain.com","popads.net","propellerads.com","trafficjunky.net","juicyads.com","www.adroll.com"]},
+{title:"外网正常",expected:"可达",domains:["www.google.com","www.youtube.com","www.github.com","www.wikipedia.org","www.microsoft.com","www.amazon.com","www.netflix.com","www.instagram.com","www.reddit.com","www.cloudflare.com"]},
+{title:"白名单",expected:"可达",domains:["www.qq.com","www.baidu.com","www.bilibili.com","www.apple.com"]}
+];
+const container=document.getElementById('container');
+let total=0,ok=0,bad=0,warn=0;
+function createBadge(text,cls){const s=document.createElement('span');s.className='badge '+cls;s.textContent=text;return s}
+function render(){
+groups.forEach(g=>{
+let cnt=g.domains.length;
+let hdr=document.createElement('h2');
+hdr.textContent=`${g.title}（${cnt}）`;
+container.appendChild(hdr);
+let tbl=document.createElement('table');
+let thead=document.createElement('thead');
+thead.innerHTML=`<tr><th>域名</th><th>预期</th><th>状态</th></tr>`;
+tbl.appendChild(thead);
+let tbody=document.createElement('tbody');
+g.domains.forEach(d=>{
+let tr=document.createElement('tr');
+tr.innerHTML=`<td>${d}</td><td>${g.expected}</td><td class="status"></td>`;
+tbody.appendChild(tr);
+});
+tbl.appendChild(tbody);
+container.appendChild(tbl);
+total+=cnt;
+});
+updateSummary();
+}
+function updateSummary(){
+document.getElementById('summary').textContent=`总计 ${total}，可达 ${ok}，已拦截 ${bad}，超时 ${warn}`;
+}
+async function testDomain(td,domain){
+let statusTd=td.parentElement.querySelector('.status');
+let ctrl=new AbortController();
+let timeout=setTimeout(()=>ctrl.abort(),5000);
+try{
+await fetch(`https://${domain}/favicon.ico?t=${Date.now()}`,{mode:'no-cors',cache:'no-store',signal:ctrl.signal});
+clearTimeout(timeout);
+statusTd.appendChild(createBadge('可达','ok'));
+ok++;
+}catch(e){
+if(ctrl.signal.aborted){statusTd.appendChild(createBadge('超时','warn'));warn++;}
+else{statusTd.appendChild(createBadge('已拦截','bad'));bad++;}
+}
+updateSummary();
+}
+document.getElementById('startBtn').onclick=()=>{
+document.querySelectorAll('tbody tr').forEach(tr=>{
+let domain=tr.cells[0].textContent;
+let statusCell=tr.cells[2];
+statusCell.textContent='测试中...';
+testDomain(statusCell,domain);
+});
+};
+function applyTheme(t){
+document.documentElement.dataset.theme=t;
+localStorage.setItem('theme',t);
+}
+function initTheme(){
+let saved=localStorage.getItem('theme');
+if(saved){applyTheme(saved);return;}
+let pref=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+applyTheme(pref);
+}
+document.getElementById('themeToggle').onclick=()=>{
+let cur=document.documentElement.dataset.theme;
+applyTheme(cur==='dark'?'light':'dark');
+};
+initTheme();
+render();
 </script>
 </body>
 </html>
