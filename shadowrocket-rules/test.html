@@ -35,8 +35,10 @@ h2{font-size:1.25rem;margin:1.6rem 0 .4rem;white-space:nowrap}
 <p>广告域名显示「已拦截」则规则生效；外网正常和白名单应显示「可达」。</p>
 <div id="summary"></div>
 <button id="startBtn"><i class="fa-solid fa-play"></i> 开始测试</button>
-<div id="links" style="margin:1.2rem 0;line-height:2">
-<div><i class="fa-solid fa-link"></i> 规则订阅：<a href="https://0515364.xyz/shadowrocket-rules/adblock.conf">0515364.xyz/shadowrocket-rules/adblock.conf</a> <button onclick="copyText('https://0515364.xyz/shadowrocket-rules/adblock.conf',this)">复制</button></div>
+<div id="links" style="margin:1.2rem 0;display:flex;gap:.6rem;flex-wrap:wrap">
+<button onclick="copyText('https://0515364.xyz/shadowrocket-rules/adblock.conf',this)"><i class="fa-solid fa-link"></i> 复制规则订阅</button>
+<button onclick="location.href='https://0515364.xyz/shadowrocket-rules/adblock-dns.mobileconfig'"><i class="fa-solid fa-download"></i> 下载描述文件</button>
+</div>
 <div><i class="fa-solid fa-download"></i> 描述文件：<a href="https://0515364.xyz/shadowrocket-rules/adblock-dns.mobileconfig">下载安装（不开小火箭也拦广告）</a></div>
 </div>
 <div id="groups"></div>
@@ -99,7 +101,7 @@ if(scrollY===0&&e.changedTouches[0].clientY-startY>90)location.reload();
 },{passive:true});
 render();
 function copyText(s,btn){
-navigator.clipboard.writeText(s).then(()=>{btn.textContent='已复制';setTimeout(()=>btn.textContent='复制',1500);});
+navigator.clipboard.writeText(s).then(()=>{const old=btn.innerHTML;btn.innerHTML='已复制';setTimeout(()=>btn.innerHTML=old,1500);});
 }
 </script>
 </body>
