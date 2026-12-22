@@ -77,15 +77,15 @@ let timeout=setTimeout(()=>ctrl.abort(),5000);
 try{
 await fetch(`https://${domain}/favicon.ico?t=${Date.now()}`,{mode:'no-cors',cache:'no-store',signal:ctrl.signal});
 clearTimeout(timeout);
-statusTd.appendChild(createBadge('可达','ok'));
+statusTd.textContent='';statusTd.appendChild(createBadge('可达','ok'));
 ok++;
 }catch(e){
-if(ctrl.signal.aborted){statusTd.appendChild(createBadge('超时','warn'));warn++;}
-else{statusTd.appendChild(createBadge('已拦截','bad'));bad++;}
+if(ctrl.signal.aborted){statusTd.textContent='';statusTd.appendChild(createBadge('超时','warn'));warn++;}
+else{statusTd.textContent='';statusTd.appendChild(createBadge('已拦截','bad'));bad++;}
 }
 updateSummary();
 }
-document.getElementById('startBtn').onclick=()=>{
+document.getElementById('startBtn').onclick=()=>{ok=0;bad=0;warn=0;updateSummary();
 document.querySelectorAll('tbody tr').forEach(tr=>{
 let domain=tr.cells[0].textContent;
 let statusCell=tr.cells[2];
