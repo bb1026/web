@@ -1,6 +1,6 @@
 {
-  "version": "2.1",
-  "notes": "全身形象、更新词元按钮、在线更新",
+  "version": "2.2",
+  "notes": "查看空间支持同步空间名",
   "mainSwiftURL": "https://raw.githubusercontent.com/bb1026/web/main/pet/main.swift",
-  "sha256": "6f18f8bee7752966d877a022de10843f0eb89c77dcbf3e6baf5e46b2c271e220"
+  "sha256": "16a044ee83c750b52e11527398b9f1ba8ec50cc3a1f4d9e3cf236cf1ff2def5a"
 }

@@ -2,7 +2,7 @@ import AppKit
 import CryptoKit
 
 // Muse 桌面宠物 v2.1
-let petVersion = "2.1"
+let petVersion = "2.2"
 let updateManifestURL = "https://raw.githubusercontent.com/bb1026/web/main/pet/manifest.json"
 // - 形象：多套装扮动态帧；「跟随 Muse」时，Muse 通过状态接口推送新装扮后自动切换
 // - 状态接口：~/Library/Application Support/MusePet/status.json（Muse 更新，宠物轮询）
@@ -22,6 +22,7 @@ struct PetStatus: Codable {
     var alert: String?
     var outfit: String?
     var remoteStatusURL: String?
+    var spaces: [String]?
 }
 
 enum Mode: String, CaseIterable {
@@ -728,7 +729,7 @@ final class PetView: NSView, NSMenuDelegate {
 
         let spacesItem = NSMenuItem(title: "查看空间", action: nil, keyEquivalent: "")
         let spacesMenu = NSMenu()
-        for name in spaces { _ = add(name, #selector(openSpace(_:)), to: spacesMenu) }
+        for name in (status.spaces ?? spaces) { _ = add(name, #selector(openSpace(_:)), to: spacesMenu) }
         spacesItem.submenu = spacesMenu
         menu.addItem(spacesItem)
 
