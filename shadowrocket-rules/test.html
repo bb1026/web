@@ -15,6 +15,7 @@ h1{font-size:1.6rem;margin:.2rem 0 .8rem;white-space:nowrap}
 p{margin:.5rem 0}
 button{padding:.55rem 1.2rem;font-size:1rem;border:0;border-radius:999px;background:var(--pill);color:var(--fg);cursor:pointer}
 button.on{outline:2px solid #007bff}
+#startBtn{background:#007bff;color:#fff;font-weight:700}
 .theme{margin:1rem 0;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 #summary{margin:1rem 0;font-size:1.05rem;line-height:1.9}
 #summary b{white-space:nowrap}
@@ -34,13 +35,12 @@ h2{font-size:1.25rem;margin:1.6rem 0 .4rem;white-space:nowrap}
 <p>请先在 Shadowrocket 中更新订阅并开启相应规则，然后点击「开始测试」按钮。</p>
 <p>广告域名显示「已拦截」则规则生效；外网正常和白名单应显示「可达」。</p>
 <div id="summary"></div>
-<button id="startBtn"><i class="fa-solid fa-play"></i> 开始测试</button>
 <div id="links" style="margin:1.2rem 0;display:flex;gap:.6rem;flex-wrap:wrap">
 <button onclick="location.href='shadowrocket://config/add/'+encodeURIComponent('https://0515364.xyz/shadowrocket-rules/adblock.conf')"><i class="fa-solid fa-rocket"></i> 一键添加到小火箭</button>
 <button onclick="copyText('https://0515364.xyz/shadowrocket-rules/adblock.conf',this)"><i class="fa-solid fa-link"></i> 复制规则订阅</button>
 <button onclick="location.href='https://0515364.xyz/shadowrocket-rules/adblock-dns.mobileconfig'"><i class="fa-solid fa-download"></i> 下载描述文件</button>
 </div>
-</div>
+<button id="startBtn"><i class="fa-solid fa-play"></i> 开始测试</button>
 <div id="groups"></div>
 </div>
 <script>
