@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerURL</key>
+				<string>https://doh.0515364.xyz/dns-query</string>
+			</dict>
+			<key>PayloadDescription</key>
+			<string>加密 DNS 去广告，规则自动更新</string>
+			<key>PayloadDisplayName</key>
+			<string>去广告 DNS</string>
+			<key>PayloadIdentifier</key>
+			<string>xyz.0515364.adblock-dns.dns</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>C2DACFD8-E5A7-40FD-A6C3-CEDC763EAF64</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>自建加密 DNS，只拦广告域名，其余正常解析。不开小火箭也一直生效，规则服务器端自动更新。</string>
+	<key>PayloadDisplayName</key>
+	<string>去广告 DNS（0515364）</string>
+	<key>PayloadIdentifier</key>
+	<string>xyz.0515364.adblock-dns</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>43EED973-C2D3-46AC-991D-61EB26F53B60</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
