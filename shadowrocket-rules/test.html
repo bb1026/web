@@ -12,7 +12,7 @@
 [data-theme="light"]{--bg:#fff;--fg:#000;--card:#f9f9f9;--link:#0066cc}
 body{margin:0;font-family:sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;min-height:100vh}
 a{color:var(--link)}
-header,footer{padding:1rem;background:var(--card);text-align:center}
+header{padding:calc(1rem + env(safe-area-inset-top)) 1rem 1rem}footer{padding:1rem;background:var(--card);text-align:center}
 main{flex:1;padding:1rem;overflow-x:auto}
 h2{margin:1rem 0 0.5rem}
 table{border-collapse:collapse;width:100%;max-width:800px;margin:auto}
@@ -22,7 +22,7 @@ th,td{border:1px solid #ccc;padding:0.3rem 0.5rem;text-align:left;white-space:no
 .bad{background:var(--badge-bad)}
 .warn{background:var(--badge-warn)}
 button{margin:0.5rem;padding:0.5rem 1rem;font-size:1rem;cursor:pointer}
-#themeToggle{position:fixed;top:1rem;right:1rem}
+#themeToggle{position:static}
 </style>
 </head>
 <body>
@@ -30,11 +30,10 @@ button{margin:0.5rem;padding:0.5rem 1rem;font-size:1rem;cursor:pointer}
 <h1>去广告规则测试</h1>
 <p>说明：先更新订阅开启规则再测</p>
 <button id="startBtn">开始测试</button>
-<span id="summary"></span>
+<span id="summary"></span><br><button id="themeToggle">切换主题</button>
 </header>
 <main id="container"></main>
 <footer>© 2026 测试页</footer>
-<button id="themeToggle">切换主题</button>
 <script>
 const groups=[
 {title:"国内广告",expected:"已拦截",domains:["gdt.qq.com","hm.baidu.com","cm.bilibili.com","amdc.alipay.com","www.alimama.com","tinfo.pinduoduo.com","ads.xiaohongshu.com","pgdt.gtimg.cn","www.umeng.com"]},
