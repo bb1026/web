@@ -21,11 +21,11 @@ button.on{outline:2px solid #007bff}
 h2{font-size:1.25rem;margin:1.6rem 0 .4rem;white-space:nowrap}
 .row{display:flex;align-items:center;gap:.8rem;padding:.55rem .2rem;border-bottom:1px solid var(--line)}
 .row .d{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .e{color:var(--muted);white-space:nowrap}
-.badge{display:inline-block;padding:.2rem .6rem;border-radius:.35rem;font-size:.85rem;color:#fff;white-space:nowrap;min-width:4.2em;text-align:center}
+.row .e{color:var(--muted);white-space:nowrap;width:3.5em;text-align:right;flex:none}
+.badge{display:inline-block;box-sizing:border-box;width:6em;flex:none;padding:.2rem .6rem;border-radius:.35rem;font-size:.85rem;color:#fff;white-space:nowrap;min-width:4.2em;text-align:center}
 .pending{background:#777}.testing{background:#1e90ff}.blocked{background:#d9534f}.reachable{background:#5cb85c}.timeout{background:#f0ad4e}
 .head{display:flex;gap:.8rem;padding:.55rem .2rem;background:var(--head);font-weight:700}
-.head .d{flex:1}
+.head .d{flex:1}.head .e{width:3.5em;text-align:right;flex:none}.head .s{width:6em;text-align:center;flex:none}
 </style>
 </head>
 <body>
@@ -55,7 +55,7 @@ const box=document.getElementById('groups');box.innerHTML='';
 groups.forEach(g=>{
 const h=document.createElement('h2');h.innerHTML=`<i class="fa-solid ${g.icon}"></i> ${g.title}（${g.domains.length}）`;box.appendChild(h);
 const head=document.createElement('div');head.className='head';
-head.innerHTML='<span class="d">域名</span><span>预期</span><span>状态</span>';box.appendChild(head);
+head.innerHTML='<span class="d">域名</span><span class="e">预期</span><span class="s">状态</span>';box.appendChild(head);
 g.domains.forEach(d=>{
 const r=document.createElement('div');r.className='row';r.dataset.domain=d;
 r.innerHTML=`<span class="d">${d}</span><span class="e">${g.expected}</span><span class="badge pending"><i class="fa-solid ${icons.pending}"></i> 待测</span>`;
