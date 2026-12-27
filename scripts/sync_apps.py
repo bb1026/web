@@ -61,6 +61,7 @@ META = {
     "com.tencent.xinWeChat":     ("微信 WeChat", "社交与娱乐", "https://mac.weixin.qq.com/", ""),
     "com.tencent.qq":            ("QQ", "社交与娱乐", "https://im.qq.com/macqq/index.shtml", ""),
     "com.bytedance.douyin.desktop": ("抖音", "社交与娱乐", "https://www.douyin.com/downloadpage/pc", ""),
+    "com.soda.music":            ("汽水音乐", "社交与娱乐", "https://www.qishui.com/download", "抖音音乐版，Mac 桌面客户端"),
     "io.github.jackotom.hongguo-drama-mac": ("红果短剧", "社交与娱乐", "https://github.com/jackotom/hongguo-drama/releases", ""),
     "net.whatsapp.WhatsApp":     ("WhatsApp", "社交与娱乐", "https://www.whatsapp.com/download", "App Store 亦有同一版本"),
 
@@ -80,6 +81,15 @@ META = {
     "vip.datatool.datatool":     ("DataTool", "浏览器与下载", "https://www.datatool.vip/", "视频下载工具（DataTool.vip）"),
 
     "com.vmware.fusion":         ("VMware Fusion", "虚拟机", "https://www.vmware.com/products/fusion.html", ""),
+
+    "com.valvesoftware.steam":   ("Steam", "社交与娱乐", "https://store.steampowered.com/about/", "游戏平台；创意工坊壁纸需配合 Wallpaper Engine"),
+    "app.wallpapermachine":      ("WallpaperMachine", "社交与娱乐", "https://github.com/MMFoundation/WallpaperMachine/releases/latest", "开源壁纸引擎，GitHub Releases 分发"),
+    "xyz.0515364.scriptmac":     ("ScriptMac", "系统工具", "待确认", "本地自建小组件应用，无公开下载地址"),
+    "me.nabdev.iloader":         ("iloader", "系统工具", "https://github.com/nab138/iloader/releases/latest", "开源 iOS 侧载工具（SideStore/IPA），官网 iloader.app"),
+    "com.google.drivefs":        ("Google Drive", "办公与文档", "https://www.google.com/drive/download/", "随安装附带 Docs/Sheets/Slides 快捷入口"),
+    "com.google.drivefs.shortcuts.docs": ("Google Docs", "办公与文档", "https://workspace.google.com/products/docs/", "Google Drive 安装时附加的快捷入口，实际用浏览器打开"),
+    "com.google.drivefs.shortcuts.sheets": ("Google Sheets", "办公与文档", "https://workspace.google.com/products/sheets/", "Google Drive 安装时附加的快捷入口，实际用浏览器打开"),
+    "com.google.drivefs.shortcuts.slides": ("Google Slides", "办公与文档", "https://workspace.google.com/products/slides/", "Google Drive 安装时附加的快捷入口，实际用浏览器打开"),
 }
 
 # bundle_id -> GitHub 仓库（来源标记为 GitHub，并可解析最新安装包）
@@ -102,6 +112,7 @@ DIRECT_DL = {
     "com.microsoft.VSCode": "https://update.code.visualstudio.com/latest/darwin-arm64/stable",
     "com.openai.codex": "https://persistent.oaistatic.com/sidekick/public/ChatGPT.dmg",
     "net.whatsapp.WhatsApp": "https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release",
+    "com.soda.music": "https://lf-luna-release.qishui.com/obj/luna-release/4.0.0/604844871/SodaMusic-v4.0.0-official-darwin_universal.dmg",
     "com.liguangming.Shadowrocket": ("Shadowrocket", "系统工具", "https://apps.apple.com/sg/app/id932747118", "iPad 版在 Mac 上运行，需 App Store 购买"),
     "com.cloudflare.1dot1dot1dot1.macos": ("Cloudflare WARP", "系统工具", "https://1.1.1.1/download", "Zero Trust 客户端，需登录团队域名"),
     "io.tailscale.ipn.macsys":  ("Tailscale", "系统工具", "https://tailscale.com/download/mac", "组虚拟局域网；需在系统设置里允许网络扩展"),
