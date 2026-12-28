@@ -475,6 +475,13 @@ def main():
             if name not in removed_names:
                 removed.append({"date": date, "name": name, "version": x.get("version", "—")})
 
+    for a in apps:
+        prev = old_map.get(a.get("id") or "")
+        if a.get("uninstalled") and not (prev or {}).get("uninstalled") and a["name"] not in removed_names:
+            removed.append({"date": a.get("uninstalled_date") or date, "name": a["name"],
+                            "version": (prev or {}).get("version") or a.get("version", "—")})
+            removed_names.add(a["name"])
+
     # 线上读不到时，沿用上一次 json 里的站点文案与下载区清单，避免兜底页（pages/apps.html）丢内容
     site = (ov or {}).get("site") or (old or {}).get("site") or {}
     prev_dl = (old or {}).get("downloads")
