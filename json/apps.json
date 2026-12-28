@@ -1543,6 +1543,11 @@
    "date": "2026-12-13",
    "name": "CloseAll",
    "version": "1.0.0"
+  },
+  {
+   "date": "2026-12-28",
+   "name": "Wireshark",
+   "version": "5.0.0"
   }
  ],
  "install_cache": {
