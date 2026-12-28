@@ -480,7 +480,7 @@ def main():
     prev_dl = (old or {}).get("downloads")
 
     visible = [a for a in apps if not a.get("hidden")]
-    total_kb = sum(a["size_kb"] for a in visible if not a.get("uninstalled"))
+    total_kb = sum(a["size_kb"] for a in visible)
     kinds = {k: sum(1 for a in visible if a["source_kind"] == k) for k in ("App Store", "GitHub", "官方网站")}
     data = {
         "updated": date,
@@ -490,7 +490,6 @@ def main():
         "overrides_updated": (ov or {}).get("updated"),
         "site": site,
         "totals": {"count": len(visible), "size": size_text(total_kb),
-                   "uninstalled": sum(1 for a in visible if a.get("uninstalled")),
                    "mas": kinds["App Store"], "github": kinds["GitHub"], "official": kinds["官方网站"]},
         "apps": apps,
         "changes": changes,
@@ -524,8 +523,9 @@ def write_md(d):
     L.append("| --- | --- |")
     L.append(f"| 自行安装的应用 | {d['totals']['count']} 个 |")
     L.append(f"| 占用空间 | 约 {d['totals']['size']}（仅本机仍在的应用） |")
-    if d["totals"].get("uninstalled"):
-        L.append(f"| 已卸载（仍保留记录） | {d['totals']['uninstalled']} 个 |")
+    _un = sum(1 for a in d['apps'] if a.get('uninstalled') and not a.get('hidden'))
+    if _un:
+        L.append(f"| 已卸载（仍保留记录） | {_un} 个 |")
     L.append(f"| App Store 来源 | {d['totals']['mas']} 个（" + "、".join(a['name'] for a in d['apps'] if a['source_kind'] == 'App Store') + "） |")
     L.append(f"| GitHub 来源 | {d['totals']['github']} 个（" + "、".join(a['name'] for a in d['apps'] if a['source_kind'] == 'GitHub') + "） |")
     L.append(f"| 官方网站来源 | {d['totals']['official']} 个 |")

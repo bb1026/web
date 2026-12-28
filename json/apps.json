@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-28",
- "updated_at": "2026-12-28 21:25",
+ "updated_at": "2026-12-28 21:28",
  "device": "MacBook Pro（Apple Silicon，macOS）",
  "login_items": "Stats、Snipaste、Thaw、豆包、FineTune",
  "overrides_updated": "2026-12-21T22:54:08",
@@ -11,8 +11,7 @@
  },
  "totals": {
   "count": 48,
-  "size": "31.0 GB",
-  "uninstalled": 1,
+  "size": "31.5 GB",
   "mas": 3,
   "github": 9,
   "official": 36
