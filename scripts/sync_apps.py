@@ -56,6 +56,7 @@ META = {
     "io.tailscale.ipn.macsys":  ("Tailscale", "系统工具", "https://tailscale.com/download/mac", "组虚拟局域网；需在系统设置里允许网络扩展"),
     "com.proxyman.NSProxy":      ("Proxyman", "开发与 AI", "https://proxyman.io/", "App Store 亦有；HTTPS 需装证书"),
     "org.wireshark.Wireshark":   ("Wireshark", "系统工具", "https://www.wireshark.org/download.html", "抓包需授权 BPF 权限"),
+    "me.yudaotor.lyrimuse":      ("Lyrimuse", "系统工具", "https://yudaotor.github.io/lyrimuse/zh/", "开源逐字歌词，挂在桌面/菜单栏/刘海，支持 Apple Music、QQ 音乐、网易云等 30 款播放器"),
     "com.meta.endo":             ("Muse", "开发与 AI", "https://www.meta.com/", "Meta 内测原型应用，无公开下载页"),
 
     "com.tencent.xinWeChat":     ("微信 WeChat", "社交与娱乐", "https://mac.weixin.qq.com/", ""),
@@ -113,6 +114,7 @@ DIRECT_DL = {
     "com.openai.codex": "https://persistent.oaistatic.com/sidekick/public/ChatGPT.dmg",
     "net.whatsapp.WhatsApp": "https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release",
     "com.soda.music": "https://lf-luna-release.qishui.com/obj/luna-release/4.0.0/604844871/SodaMusic-v4.0.0-official-darwin_universal.dmg",
+    "me.yudaotor.lyrimuse": "https://github.com/Yudaotor/lyrimuse/releases/download/v1.16.0/Lyrimuse-v1.16.0-macos-universal.dmg",
     "com.liguangming.Shadowrocket": ("Shadowrocket", "系统工具", "https://apps.apple.com/sg/app/id932747118", "iPad 版在 Mac 上运行，需 App Store 购买"),
     "com.cloudflare.1dot1dot1dot1.macos": ("Cloudflare WARP", "系统工具", "https://1.1.1.1/download", "Zero Trust 客户端，需登录团队域名"),
     "io.tailscale.ipn.macsys":  ("Tailscale", "系统工具", "https://tailscale.com/download/mac", "组虚拟局域网；需在系统设置里允许网络扩展"),
@@ -148,6 +150,7 @@ DESC = {
     "com.proxyman.NSProxy":      ("Proxyman", "开发与 AI", "https://proxyman.io/", "App Store 亦有；HTTPS 需装证书"),
     "org.wireshark.Wireshark":   ("Wireshark", "系统工具", "https://www.wireshark.org/download.html", "抓包需授权 BPF 权限"),
     "com.meta.endo": ("Meta 内测原型应用，功能未公开", ["Endo 项目实验性客户端", "无公开下载渠道"]),
+    "me.yudaotor.lyrimuse": ("Mac 桌面逐字歌词", ["歌词挂在桌面、菜单栏和刘海", "支持 Apple Music、QQ 音乐、网易云等 30 款播放器", "开源免费，可切灵动岛样式"]),
 
     "com.tencent.xinWeChat": ("即时通讯与文件互传", ["聊天、群聊、语音视频", "文件传输助手跨设备互传", "小程序与公众号"]),
     "com.tencent.qq": ("即时通讯与群组协作", ["好友 / 群聊、文件互传", "语音视频与屏幕共享", "QQ 空间、邮箱入口"]),

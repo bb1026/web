@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-28",
- "updated_at": "2026-12-28 21:23",
+ "updated_at": "2026-12-28 21:25",
  "device": "MacBook Pro（Apple Silicon，macOS）",
  "login_items": "Stats、Snipaste、Thaw、豆包、FineTune",
  "overrides_updated": "2026-12-21T22:54:08",
@@ -419,18 +419,22 @@
    "installed": "2026-12-25",
    "name": "Lyrimuse",
    "category": "系统工具",
-   "url": "",
-   "note": "待确认下载地址",
-   "desc": "",
-   "features": [],
+   "url": "https://yudaotor.github.io/lyrimuse/zh/",
+   "note": "开源逐字歌词，挂在桌面/菜单栏/刘海，支持 Apple Music、QQ 音乐、网易云等 30 款播放器",
+   "desc": "Mac 桌面逐字歌词",
+   "features": [
+    "歌词挂在桌面、菜单栏和刘海",
+    "支持 Apple Music、QQ 音乐、网易云等 30 款播放器",
+    "开源免费，可切灵动岛样式"
+   ],
    "size": "103 MB",
    "repo": null,
    "source_kind": "官方网站",
    "install": {
-    "mode": "page",
-    "url": "",
-    "open_url": "",
-    "cmd": ""
+    "mode": "dmg",
+    "url": "https://github.com/Yudaotor/lyrimuse/releases/download/v1.16.0/Lyrimuse-v1.16.0-macos-universal.dmg",
+    "open_url": "https://yudaotor.github.io/lyrimuse/zh/",
+    "cmd": "curl -L \"https://github.com/Yudaotor/lyrimuse/releases/download/v1.16.0/Lyrimuse-v1.16.0-macos-universal.dmg\" -o /tmp/Lyrimuse.dmg && open /tmp/Lyrimuse.dmg"
    },
    "days": 3,
    "share": 0.3,
@@ -1532,7 +1536,7 @@
    "version": "1.16.0",
    "size": "103 MB",
    "source": "官方网站",
-   "url": ""
+   "url": "https://yudaotor.github.io/lyrimuse/zh/"
   }
  ],
  "removed": [
