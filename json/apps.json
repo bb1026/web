@@ -1,1585 +1,1621 @@
 {
-  "updated": "2026-12-26",
-  "updated_at": "2026-12-26 21:42",
-  "device": "MacBook Pro（Apple Silicon，macOS）",
-  "login_items": "Stats、Snipaste、Thaw、豆包、FineTune",
-  "overrides_updated": "2026-12-21T22:54:08",
-  "site": {
-    "site_name": "Mac软件",
-    "check_title": "🧪 检查我的Mac电脑",
-    "check_desc": "在这台 Mac 的「终端」里粘一行命令，直接读出本机，只读 Info.plist，不下载、不安装。"
+ "updated": "2026-12-28",
+ "updated_at": "2026-12-28 21:23",
+ "device": "MacBook Pro（Apple Silicon，macOS）",
+ "login_items": "Stats、Snipaste、Thaw、豆包、FineTune",
+ "overrides_updated": "2026-12-21T22:54:08",
+ "site": {
+  "site_name": "Mac软件",
+  "check_title": "🧪 检查我的Mac电脑",
+  "check_desc": "在这台 Mac 的「终端」里粘一行命令，直接读出本机，只读 Info.plist，不下载、不安装。"
+ },
+ "totals": {
+  "count": 48,
+  "size": "31.0 GB",
+  "uninstalled": 1,
+  "mas": 3,
+  "github": 9,
+  "official": 36
+ },
+ "apps": [
+  {
+   "id": "com.mak5er.aircard",
+   "bundle_id": "com.mak5er.aircard",
+   "version": "1.2.6",
+   "size_kb": 8268,
+   "installed": "2026-12-10",
+   "name": "AirCard",
+   "category": "系统工具",
+   "url": "https://github.com/Mak5er/AirCard/releases",
+   "note": "",
+   "desc": "自定义 iPhone 钱包卡片外观",
+   "features": [
+    "替换钱包卡片的图案样式",
+    "支持 iOS 18+，免越狱",
+    "开源小工具"
+   ],
+   "size": "8 MB",
+   "repo": "Mak5er/AirCard",
+   "source_kind": "GitHub",
+   "install": {
+    "mode": "dmg",
+    "url": "https://github.com/Mak5er/AirCard/releases/download/v1.2.6/AirCard.dmg",
+    "open_url": "https://github.com/Mak5er/AirCard/releases",
+    "tag": "v1.2.6",
+    "cmd": "curl -L \"https://github.com/Mak5er/AirCard/releases/download/v1.2.6/AirCard.dmg\" -o /tmp/AirCard.dmg && open /tmp/AirCard.dmg"
+   },
+   "days": 18,
+   "share": 0.0,
+   "first_seen": "2026-12-11"
   },
-  "totals": {
-    "count": 47,
-    "size": "31.3 GB",
-    "mas": 3,
-    "github": 9,
-    "official": 35
+  {
+   "id": "com.openai.codex",
+   "bundle_id": "com.openai.codex",
+   "version": "26.1209.21633",
+   "size_kb": 1509296,
+   "installed": "2026-12-11",
+   "name": "ChatGPT",
+   "category": "开发与 AI",
+   "url": "https://chatgpt.com/download",
+   "note": "",
+   "desc": "OpenAI 官方 AI 对话客户端",
+   "features": [
+    "多轮对话与联网搜索",
+    "文件上传、图片理解",
+    "语音输入与快捷唤起"
+   ],
+   "size": "1.4 GB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "dmg",
+    "url": "https://persistent.oaistatic.com/sidekick/public/ChatGPT.dmg",
+    "open_url": "https://chatgpt.com/download",
+    "cmd": "curl -L \"https://persistent.oaistatic.com/sidekick/public/ChatGPT.dmg\" -o /tmp/ChatGPT.dmg && open /tmp/ChatGPT.dmg"
+   },
+   "days": 17,
+   "share": 4.6,
+   "first_seen": "2026-12-11"
   },
-  "apps": [
-    {
-      "id": "com.mak5er.aircard",
-      "bundle_id": "com.mak5er.aircard",
-      "version": "1.2.6",
-      "size_kb": 8268,
-      "installed": "2026-12-10",
-      "name": "AirCard",
-      "category": "系统工具",
-      "url": "https://github.com/Mak5er/AirCard/releases",
-      "note": "",
-      "desc": "自定义 iPhone 钱包卡片外观",
-      "features": [
-        "替换钱包卡片的图案样式",
-        "支持 iOS 18+，免越狱",
-        "开源小工具"
-      ],
-      "size": "8 MB",
-      "repo": "Mak5er/AirCard",
-      "source_kind": "GitHub",
-      "install": {
-        "mode": "dmg",
-        "url": "https://github.com/Mak5er/AirCard/releases/download/v1.2.6/AirCard.dmg",
-        "open_url": "https://github.com/Mak5er/AirCard/releases",
-        "tag": "v1.2.6",
-        "cmd": "curl -L \"https://github.com/Mak5er/AirCard/releases/download/v1.2.6/AirCard.dmg\" -o /tmp/AirCard.dmg && open /tmp/AirCard.dmg"
-      },
-      "days": 16,
-      "share": 0.0,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.openai.codex",
-      "bundle_id": "com.openai.codex",
-      "version": "26.1209.21633",
-      "size_kb": 1509296,
-      "installed": "2026-12-11",
-      "name": "ChatGPT",
-      "category": "开发与 AI",
-      "url": "https://chatgpt.com/download",
-      "note": "",
-      "desc": "OpenAI 官方 AI 对话客户端",
-      "features": [
-        "多轮对话与联网搜索",
-        "文件上传、图片理解",
-        "语音输入与快捷唤起"
-      ],
-      "size": "1.4 GB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "dmg",
-        "url": "https://persistent.oaistatic.com/sidekick/public/ChatGPT.dmg",
-        "open_url": "https://chatgpt.com/download",
-        "cmd": "curl -L \"https://persistent.oaistatic.com/sidekick/public/ChatGPT.dmg\" -o /tmp/ChatGPT.dmg && open /tmp/ChatGPT.dmg"
-      },
-      "days": 15,
-      "share": 4.6,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.cloudflare.1dot1dot1dot1.macos",
-      "bundle_id": "com.cloudflare.1dot1dot1dot1.macos",
-      "version": "2026.9.3927.0",
-      "size_kb": 515020,
-      "installed": "2026-12-13",
-      "name": "Cloudflare WARP",
-      "category": "系统工具",
-      "url": "https://1.1.1.1/download",
-      "note": "Zero Trust 客户端，需登录团队域名",
-      "desc": "零信任客户端，接入 Cloudflare 内网",
-      "features": [
-        "登录团队域名后加密接入",
-        "访问隧道暴露的私有网络设备",
-        "可配合 Gateway 做流量审计与过滤"
-      ],
-      "size": "503 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "dmg",
-        "url": "https://downloads.cloudflareclient.com/v1/download/macos/ga",
-        "open_url": "https://1.1.1.1/download",
-        "cmd": "curl -L \"https://downloads.cloudflareclient.com/v1/download/macos/ga\" -o /tmp/CloudflareWARP.dmg && open /tmp/CloudflareWARP.dmg"
-      },
-      "days": 13,
-      "share": 1.6,
-      "first_seen": "2026-12-13"
-    },
-    {
-      "id": "com.todesktop.241012ess7yxs0e",
-      "bundle_id": "com.todesktop.241012ess7yxs0e",
-      "version": "1.2.5",
-      "size_kb": 475740,
-      "installed": "2026-12-10",
-      "name": "Comfy Desktop",
-      "category": "开发与 AI",
-      "url": "https://www.comfy.org/download",
-      "note": "",
-      "desc": "节点式 AI 图像 / 视频生成",
-      "features": [
-        "ComfyUI 图形化工作流",
-        "文生图、图生图、图生视频",
-        "本地模型管理，数据不出本机"
-      ],
-      "size": "465 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://www.comfy.org/download",
-        "open_url": "https://www.comfy.org/download",
-        "cmd": ""
-      },
-      "days": 16,
-      "share": 1.4,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "vip.datatool.datatool",
-      "bundle_id": "vip.datatool.datatool",
-      "version": "3.0.3",
-      "size_kb": 261252,
-      "installed": "2026-12-07",
-      "name": "DataTool",
-      "category": "浏览器与下载",
-      "url": "https://www.datatool.vip/",
-      "note": "视频下载工具（DataTool.vip）",
-      "desc": "视频下载工具",
-      "features": [
-        "多站点视频解析下载",
-        "按清晰度、字幕选择",
-        "批量任务队列"
-      ],
-      "size": "255 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://www.datatool.vip/",
-        "open_url": "https://www.datatool.vip/",
-        "cmd": ""
-      },
-      "days": 19,
-      "share": 0.8,
-      "first_seen": "2026-12-13"
-    },
-    {
-      "id": "com.bot.pc.doubao",
-      "bundle_id": "com.bot.pc.doubao",
-      "version": "2.41.16",
-      "size_kb": 1448464,
-      "installed": "2026-12-22",
-      "name": "豆包",
-      "category": "开发与 AI",
-      "url": "https://www.doubao.com/download",
-      "note": "",
-      "desc": "字节 AI 助手桌面端",
-      "features": [
-        "问答、写作与翻译",
-        "文档 / 图片 / PDF 解析",
-        "划词与截图问答"
-      ],
-      "size": "1.4 GB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://www.doubao.com/download",
-        "open_url": "https://www.doubao.com/download",
-        "cmd": ""
-      },
-      "days": 4,
-      "share": 4.4,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.finetuneapp.FineTune",
-      "bundle_id": "com.finetuneapp.FineTune",
-      "version": "1.9.0",
-      "size_kb": 10516,
-      "installed": "2026-12-11",
-      "name": "FineTune",
-      "category": "系统工具",
-      "url": "https://github.com/ronitsingh10/FineTune/releases",
-      "note": "",
-      "desc": "按应用独立控制音量",
-      "features": [
-        "每个应用单独调音量",
-        "多设备音频输出与路由",
-        "10 段均衡器，SoundSource 替代"
-      ],
-      "size": "10 MB",
-      "repo": "ronitsingh10/FineTune",
-      "source_kind": "GitHub",
-      "install": {
-        "mode": "dmg",
-        "url": "https://github.com/ronitsingh10/FineTune/releases/download/v1.9.0/FineTune.dmg",
-        "open_url": "https://github.com/ronitsingh10/FineTune/releases",
-        "tag": "v1.9.0",
-        "cmd": "curl -L \"https://github.com/ronitsingh10/FineTune/releases/download/v1.9.0/FineTune.dmg\" -o /tmp/FineTune.dmg && open /tmp/FineTune.dmg"
-      },
-      "days": 15,
-      "share": 0.0,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.xychr.ghostdownloader",
-      "bundle_id": "com.xychr.ghostdownloader",
-      "version": "4.6.6",
-      "size_kb": 137368,
-      "installed": "2026-12-08",
-      "name": "Ghost Downloader",
-      "category": "浏览器与下载",
-      "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases",
-      "note": "",
-      "desc": "多线程下载器",
-      "features": [
-        "HTTP / BT 多任务并行",
-        "断点续传与限速",
-        "浏览器扩展接管下载"
-      ],
-      "size": "134 MB",
-      "repo": "XiaoYouChR/Ghost-Downloader-3",
-      "source_kind": "GitHub",
-      "install": {
-        "mode": "dmg",
-        "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.7.1/Ghost-Downloader-v4.7.1-macOS-arm64.dmg",
-        "open_url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases",
-        "tag": "v4.7.1",
-        "cmd": "curl -L \"https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.7.1/Ghost-Downloader-v4.7.1-macOS-arm64.dmg\" -o /tmp/GhostDownloader.dmg && open /tmp/GhostDownloader.dmg"
-      },
-      "days": 18,
-      "share": 0.4,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.google.Chrome",
-      "bundle_id": "com.google.Chrome",
-      "version": "159.0.8154.113",
-      "size_kb": 1546612,
-      "installed": "2026-12-01",
-      "name": "Google Chrome",
-      "category": "浏览器与下载",
-      "url": "https://www.google.com/chrome/",
-      "note": "",
-      "desc": "Google 浏览器",
-      "features": [
-        "多标签与标签组",
-        "账号同步书签 / 密码 / 扩展",
-        "内置 PDF 阅读与开发者工具"
-      ],
-      "size": "1.5 GB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "dmg",
-        "url": "https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg",
-        "open_url": "https://www.google.com/chrome/",
-        "cmd": "curl -L \"https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg\" -o /tmp/GoogleChrome.dmg && open /tmp/GoogleChrome.dmg"
-      },
-      "days": 25,
-      "share": 4.7,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.google.drivefs.shortcuts.docs",
-      "bundle_id": "com.google.drivefs.shortcuts.docs",
-      "version": "135.0",
-      "size_kb": 68,
-      "installed": "2026-12-22",
-      "name": "Google Docs",
-      "category": "办公与文档",
-      "url": "https://workspace.google.com/products/docs/",
-      "note": "Google Drive 安装时附加的快捷入口，实际用浏览器打开",
-      "desc": "",
-      "features": [],
-      "size": "0 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://workspace.google.com/products/docs/",
-        "open_url": "https://workspace.google.com/products/docs/",
-        "cmd": ""
-      },
-      "days": 4,
-      "share": 0.0,
-      "first_seen": "2026-12-23"
-    },
-    {
-      "id": "com.google.drivefs",
-      "bundle_id": "com.google.drivefs",
-      "version": "135.0",
-      "size_kb": 351368,
-      "installed": "2026-12-22",
-      "name": "Google Drive",
-      "category": "办公与文档",
-      "url": "https://www.google.com/drive/download/",
-      "note": "随安装附带 Docs/Sheets/Slides 快捷入口",
-      "desc": "",
-      "features": [],
-      "size": "343 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://www.google.com/drive/download/",
-        "open_url": "https://www.google.com/drive/download/",
-        "cmd": ""
-      },
-      "days": 4,
-      "share": 1.1,
-      "first_seen": "2026-12-23"
-    },
-    {
-      "id": "com.google.drivefs.shortcuts.sheets",
-      "bundle_id": "com.google.drivefs.shortcuts.sheets",
-      "version": "135.0",
-      "size_kb": 68,
-      "installed": "2026-12-22",
-      "name": "Google Sheets",
-      "category": "办公与文档",
-      "url": "https://workspace.google.com/products/sheets/",
-      "note": "Google Drive 安装时附加的快捷入口，实际用浏览器打开",
-      "desc": "",
-      "features": [],
-      "size": "0 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://workspace.google.com/products/sheets/",
-        "open_url": "https://workspace.google.com/products/sheets/",
-        "cmd": ""
-      },
-      "days": 4,
-      "share": 0.0,
-      "first_seen": "2026-12-23"
-    },
-    {
-      "id": "com.google.drivefs.shortcuts.slides",
-      "bundle_id": "com.google.drivefs.shortcuts.slides",
-      "version": "135.0",
-      "size_kb": 72,
-      "installed": "2026-12-22",
-      "name": "Google Slides",
-      "category": "办公与文档",
-      "url": "https://workspace.google.com/products/slides/",
-      "note": "Google Drive 安装时附加的快捷入口，实际用浏览器打开",
-      "desc": "",
-      "features": [],
-      "size": "0 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://workspace.google.com/products/slides/",
-        "open_url": "https://workspace.google.com/products/slides/",
-        "cmd": ""
-      },
-      "days": 4,
-      "share": 0.0,
-      "first_seen": "2026-12-23"
-    },
-    {
-      "id": "com.hegenberg.KeyboardCleanTool",
-      "bundle_id": "com.hegenberg.KeyboardCleanTool",
-      "version": "9.0",
-      "size_kb": 5260,
-      "installed": "2026-12-08",
-      "name": "KeyboardCleanTool",
-      "category": "系统工具",
-      "url": "https://folivora.ai/keyboardcleantool",
-      "note": "",
-      "desc": "锁住键盘，方便清洁",
-      "features": [
-        "一键屏蔽键盘输入",
-        "屏幕提示防误触",
-        "解锁即恢复，无需拔线"
-      ],
-      "size": "5 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://folivora.ai/keyboardcleantool",
-        "open_url": "https://folivora.ai/keyboardcleantool",
-        "cmd": ""
-      },
-      "days": 18,
-      "share": 0.0,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "org.p0deje.Maccy",
-      "bundle_id": "org.p0deje.Maccy",
-      "version": "2.8.0",
-      "size_kb": 11260,
-      "installed": "2026-12-08",
-      "name": "Maccy",
-      "category": "系统工具",
-      "url": "https://github.com/p0deje/Maccy/releases",
-      "note": "",
-      "desc": "剪贴板历史管理",
-      "features": [
-        "记录文本 / 图片 / 文件复制历史",
-        "快捷搜索、回车即粘贴",
-        "可置顶常用片段"
-      ],
-      "size": "11 MB",
-      "repo": "p0deje/Maccy",
-      "source_kind": "GitHub",
-      "install": {
-        "mode": "dmg",
-        "url": "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip",
-        "open_url": "https://github.com/p0deje/Maccy/releases",
-        "tag": "2.8.0",
-        "cmd": "curl -L \"https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip\" -o /tmp/Maccy.dmg && open /tmp/Maccy.dmg"
-      },
-      "days": 18,
-      "share": 0.0,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "MiHome",
-      "bundle_id": "",
-      "version": "",
-      "size_kb": 611544,
-      "installed": "2026-12-13",
-      "name": "MiHome",
-      "category": "系统工具",
-      "url": "",
-      "note": "待确认下载地址",
-      "desc": "",
-      "features": [],
-      "size": "597 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "",
-        "open_url": "",
-        "cmd": ""
-      },
-      "days": 13,
-      "share": 1.9,
-      "first_seen": "2026-12-13"
-    },
-    {
-      "id": "com.microsoft.Excel",
-      "bundle_id": "com.microsoft.Excel",
-      "version": "16.118.1",
-      "size_kb": 2757692,
-      "installed": "2026-12-24",
-      "name": "Microsoft Excel",
-      "category": "办公与文档",
-      "url": "https://www.microsoft.com/zh-cn/microsoft-365",
-      "note": "",
-      "desc": "表格计算与数据分析",
-      "features": [
-        "公式函数与数据透视表",
-        "图表、条件格式与切片器",
-        "几十万行数据汇总分析"
-      ],
-      "size": "2.6 GB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://www.microsoft.com/zh-cn/microsoft-365",
-        "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
-        "cmd": ""
-      },
-      "days": 2,
-      "share": 8.4,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.microsoft.Outlook",
-      "bundle_id": "com.microsoft.Outlook",
-      "version": "16.118.1",
-      "size_kb": 2826336,
-      "installed": "2026-12-24",
-      "name": "Microsoft Outlook",
-      "category": "办公与文档",
-      "url": "https://www.microsoft.com/zh-cn/microsoft-365",
-      "note": "",
-      "desc": "邮件、日历与联系人一体",
-      "features": [
-        "多邮箱统一收发",
-        "日历与会议邀请",
-        "规则过滤与全局搜索"
-      ],
-      "size": "2.7 GB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://www.microsoft.com/zh-cn/microsoft-365",
-        "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
-        "cmd": ""
-      },
-      "days": 2,
-      "share": 8.6,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.microsoft.Powerpoint",
-      "bundle_id": "com.microsoft.Powerpoint",
-      "version": "16.115.3",
-      "size_kb": 2418772,
-      "installed": "2026-12-08",
-      "name": "Microsoft PowerPoint",
-      "category": "办公与文档",
-      "url": "https://www.microsoft.com/zh-cn/microsoft-365",
-      "note": "",
-      "desc": "制作演示文稿与幻灯片",
-      "features": [
-        "母版版式、动画与切换",
-        "演示者视图与批注",
-        "导出 PDF / 视频"
-      ],
-      "size": "2.3 GB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://www.microsoft.com/zh-cn/microsoft-365",
-        "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
-        "cmd": ""
-      },
-      "days": 18,
-      "share": 7.4,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.microsoft.Word",
-      "bundle_id": "com.microsoft.Word",
-      "version": "16.118.1",
-      "size_kb": 2965252,
-      "installed": "2026-12-24",
-      "name": "Microsoft Word",
-      "category": "办公与文档",
-      "url": "https://www.microsoft.com/zh-cn/microsoft-365",
-      "note": "",
-      "desc": "写文档、排版与协作",
-      "features": [
-        "富文本排版、样式与目录",
-        "批注 / 修订 / 多人协作",
-        "导出 PDF，兼容 docx"
-      ],
-      "size": "2.8 GB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://www.microsoft.com/zh-cn/microsoft-365",
-        "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
-        "cmd": ""
-      },
-      "days": 2,
-      "share": 9.0,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.meta.endo",
-      "bundle_id": "com.meta.endo",
-      "version": "20.1",
-      "size_kb": 289484,
-      "installed": "2026-12-23",
-      "name": "Muse",
-      "category": "开发与 AI",
-      "url": "https://www.meta.com/",
-      "note": "Meta 内测原型应用，无公开下载页",
-      "desc": "Meta 内测原型应用，功能未公开",
-      "features": [
-        "Endo 项目实验性客户端",
-        "无公开下载渠道"
-      ],
-      "size": "283 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://www.meta.com/",
-        "open_url": "https://www.meta.com/",
-        "cmd": ""
-      },
-      "days": 3,
-      "share": 0.9,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.microsoft.OneDrive",
-      "bundle_id": "com.microsoft.OneDrive",
-      "version": "26.228.1122",
-      "size_kb": 1055380,
-      "installed": "2026-12-24",
-      "name": "OneDrive",
-      "category": "办公与文档",
-      "url": "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/download",
-      "note": "",
-      "desc": "微软云盘，自动同步与备份",
-      "features": [
-        "桌面 / 文档目录按需同步",
-        "版本历史与回收站",
-        "与 Office 深度联动"
-      ],
-      "size": "1.0 GB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/download",
-        "open_url": "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/download",
-        "cmd": ""
-      },
-      "days": 2,
-      "share": 3.2,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.pdfeditor.pdfeditormac",
-      "bundle_id": "com.pdfeditor.pdfeditormac",
-      "version": "2.31",
-      "size_kb": 300348,
-      "installed": "2026-12-19",
-      "name": "PDFgear",
-      "category": "办公与文档",
-      "url": "https://apps.apple.com/cn/app/id6469021132",
-      "note": "",
-      "desc": "免费 PDF 阅读、编辑与转换",
-      "features": [
-        "阅读、批注、表单填写",
-        "PDF 转 Word / Excel / 图片",
-        "合并、拆分、压缩、加密"
-      ],
-      "size": "293 MB",
-      "repo": null,
-      "source_kind": "App Store",
-      "install": {
-        "mode": "appstore",
-        "url": "https://apps.apple.com/cn/app/id6469021132",
-        "open_url": "macappstore://apps.apple.com/cn/app/id6469021132",
-        "cmd": "mas install 6469021132"
-      },
-      "days": 7,
-      "share": 0.9,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.proxyman.NSProxy",
-      "bundle_id": "com.proxyman.NSProxy",
-      "version": "26.7.0",
-      "size_kb": 147756,
-      "installed": "2026-12-13",
-      "name": "Proxyman",
-      "category": "开发与 AI",
-      "url": "https://proxyman.io/",
-      "note": "App Store 亦有；HTTPS 需装证书",
-      "desc": "图形化 HTTP(S) 抓包调试",
-      "features": [
-        "实时抓 App / 网页请求，分栏查看",
-        "JSON 高亮、断点改包、限速模拟弱网",
-        "手机连同一 Wi-Fi 也能抓包"
-      ],
-      "size": "144 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "dmg",
-        "url": "https://proxyman.com/release/osx/Proxyman_latest.dmg",
-        "open_url": "https://proxyman.io/",
-        "cmd": "curl -L \"https://proxyman.com/release/osx/Proxyman_latest.dmg\" -o /tmp/Proxyman.dmg && open /tmp/Proxyman.dmg"
-      },
-      "days": 13,
-      "share": 0.4,
-      "first_seen": "2026-12-13"
-    },
-    {
-      "id": "com.tencent.qq",
-      "bundle_id": "com.tencent.qq",
-      "version": "7.0.0",
-      "size_kb": 1162508,
-      "installed": "2026-12-08",
-      "name": "QQ",
-      "category": "社交与娱乐",
-      "url": "https://im.qq.com/macqq/index.shtml",
-      "note": "",
-      "desc": "即时通讯与群组协作",
-      "features": [
-        "好友 / 群聊、文件互传",
-        "语音视频与屏幕共享",
-        "QQ 空间、邮箱入口"
-      ],
-      "size": "1.1 GB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://im.qq.com/macqq/index.shtml",
-        "open_url": "https://im.qq.com/macqq/index.shtml",
-        "cmd": ""
-      },
-      "days": 18,
-      "share": 3.5,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "xyz.0515364.scriptmac",
-      "bundle_id": "xyz.0515364.scriptmac",
-      "version": "1.0",
-      "size_kb": 3296,
-      "installed": "2026-12-17",
-      "name": "ScriptMac",
-      "category": "系统工具",
-      "url": "待确认",
-      "note": "本地自建小组件应用，无公开下载地址",
-      "desc": "",
-      "features": [],
-      "size": "3 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "待确认",
-        "open_url": "待确认",
-        "cmd": ""
-      },
-      "days": 9,
-      "share": 0.0,
-      "first_seen": "2026-12-19"
-    },
-    {
-      "id": "com.liguangming.Shadowrocket",
-      "bundle_id": "com.liguangming.Shadowrocket",
-      "version": "2.2.94",
-      "size_kb": 72008,
-      "installed": "2026-12-24",
-      "name": "Shadowrocket",
-      "category": "系统工具",
-      "url": "https://apps.apple.com/sg/app/id932747118",
-      "note": "iPad 版在 Mac 上运行，需 App Store 购买",
-      "desc": "按规则分流的代理客户端",
-      "features": [
-        "导入订阅链接或二维码，规则自动分流",
-        "全局 / 直连 / 规则三种模式",
-        "支持 ss / vmess 等常见协议"
-      ],
-      "size": "70 MB",
-      "repo": null,
-      "source_kind": "App Store",
-      "install": {
-        "mode": "appstore",
-        "url": "https://apps.apple.com/sg/app/id932747118",
-        "open_url": "https://apps.apple.com/sg/app/id932747118",
-        "cmd": ""
-      },
-      "days": 2,
-      "share": 0.2,
-      "first_seen": "2026-12-13"
-    },
-    {
-      "id": "com.Snipaste",
-      "bundle_id": "com.Snipaste",
-      "version": "2.11.3",
-      "size_kb": 95112,
-      "installed": "2026-12-09",
-      "name": "Snipaste",
-      "category": "系统工具",
-      "url": "https://www.snipaste.com/download.html",
-      "note": "",
-      "desc": "截图、贴图与标注",
-      "features": [
-        "区域截图与滚动截图",
-        "把截图贴回屏幕当参照",
-        "箭头、文字、马赛克标注"
-      ],
-      "size": "93 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://www.snipaste.com/download.html",
-        "open_url": "https://www.snipaste.com/download.html",
-        "cmd": ""
-      },
-      "days": 17,
-      "share": 0.3,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.snowtale.desktop",
-      "bundle_id": "com.snowtale.desktop",
-      "version": "1.6.0",
-      "size_kb": 34432,
-      "installed": "2026-11-29",
-      "name": "SnowTale",
-      "category": "系统工具",
-      "url": "https://github.com/zeyu-snowtale/SnowTale/releases",
-      "note": "ad-hoc 签名，重装后若打不开执行 xattr -cr",
-      "desc": "桌面下雪特效与圣诞桌宠",
-      "features": [
-        "全屏飘雪氛围动画",
-        "桌面小宠物互动",
-        "开源，占用极小"
-      ],
-      "size": "34 MB",
-      "repo": "zeyu-snowtale/SnowTale",
-      "source_kind": "GitHub",
-      "install": {
-        "mode": "dmg",
-        "url": "https://github.com/zeyu-snowtale/SnowTale/releases/download/v1.0.3/SnowTale.dmg",
-        "open_url": "https://github.com/zeyu-snowtale/SnowTale/releases",
-        "tag": "v1.0.3",
-        "cmd": "curl -L \"https://github.com/zeyu-snowtale/SnowTale/releases/download/v1.0.3/SnowTale.dmg\" -o /tmp/SnowTale.dmg && open /tmp/SnowTale.dmg"
-      },
-      "days": 27,
-      "share": 0.1,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "eu.exelban.Stats",
-      "bundle_id": "eu.exelban.Stats",
-      "version": "3.1.5",
-      "size_kb": 22028,
-      "installed": "2026-12-20",
-      "name": "Stats",
-      "category": "系统工具",
-      "url": "https://github.com/exelban/stats/releases",
-      "note": "",
-      "desc": "菜单栏系统监控",
-      "features": [
-        "CPU / 内存 / 磁盘 / 网络曲线",
-        "温度、风扇转速、电池健康",
-        "模块可自定义显示"
-      ],
-      "size": "22 MB",
-      "repo": "exelban/stats",
-      "source_kind": "GitHub",
-      "install": {
-        "mode": "dmg",
-        "url": "https://github.com/exelban/stats/releases/download/v3.1.5/Stats.dmg",
-        "open_url": "https://github.com/exelban/stats/releases",
-        "tag": "v3.1.5",
-        "cmd": "curl -L \"https://github.com/exelban/stats/releases/download/v3.1.5/Stats.dmg\" -o /tmp/Stats.dmg && open /tmp/Stats.dmg"
-      },
-      "days": 6,
-      "share": 0.1,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.valvesoftware.steam",
-      "bundle_id": "com.valvesoftware.steam",
-      "version": "6.1",
-      "size_kb": 11076,
-      "installed": "2026-03-03",
-      "name": "Steam",
-      "category": "社交与娱乐",
-      "url": "https://store.steampowered.com/about/",
-      "note": "游戏平台；创意工坊壁纸需配合 Wallpaper Engine",
-      "desc": "",
-      "features": [],
-      "size": "11 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://store.steampowered.com/about/",
-        "open_url": "https://store.steampowered.com/about/",
-        "cmd": ""
-      },
-      "days": 298,
-      "share": 0.0,
-      "first_seen": "2026-12-19"
-    },
-    {
-      "id": "io.tailscale.ipn.macsys",
-      "bundle_id": "io.tailscale.ipn.macsys",
-      "version": "1.106.7",
-      "size_kb": 78864,
-      "installed": "2026-12-23",
-      "name": "Tailscale",
-      "category": "系统工具",
-      "url": "https://tailscale.com/download/mac",
-      "note": "组虚拟局域网；需在系统设置里允许网络扩展",
-      "desc": "跨设备组网与远程直连",
-      "features": [
-        "登录账号后自动组虚拟局域网",
-        "直连 NAS / 云主机，无需公网 IP",
-        "支持 Exit Node 与内网穿透"
-      ],
-      "size": "77 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "dmg",
-        "url": "https://pkgs.tailscale.com/stable/Tailscale-latest-macos.pkg",
-        "open_url": "https://tailscale.com/download/mac",
-        "cmd": "curl -L \"https://pkgs.tailscale.com/stable/Tailscale-latest-macos.pkg\" -o /tmp/Tailscale.dmg && open /tmp/Tailscale.dmg"
-      },
-      "days": 3,
-      "share": 0.2,
-      "first_seen": "2026-12-13"
-    },
-    {
-      "id": "com.stonerl.Thaw",
-      "bundle_id": "com.stonerl.Thaw",
-      "version": "3.0.1",
-      "size_kb": 40056,
-      "installed": "2026-12-17",
-      "name": "Thaw",
-      "category": "系统工具",
-      "url": "https://github.com/thaw-app/Thaw/releases",
-      "note": "",
-      "desc": "菜单栏图标管理（Ice 类）",
-      "features": [
-        "隐藏拥挤的菜单栏图标",
-        "分组、悬停展开",
-        "开源，Bartender 替代"
-      ],
-      "size": "39 MB",
-      "repo": "thaw-app/Thaw",
-      "source_kind": "GitHub",
-      "install": {
-        "mode": "dmg",
-        "url": "https://github.com/thaw-app/Thaw/releases/download/3.1.0-beta.2/Thaw.dmg",
-        "open_url": "https://github.com/thaw-app/Thaw/releases",
-        "tag": "3.1.0-beta.2",
-        "cmd": "curl -L \"https://github.com/thaw-app/Thaw/releases/download/3.1.0-beta.2/Thaw.dmg\" -o /tmp/Thaw.dmg && open /tmp/Thaw.dmg"
-      },
-      "days": 9,
-      "share": 0.1,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.xunlei.Thunder",
-      "bundle_id": "com.xunlei.Thunder",
-      "version": "5.80.9",
-      "size_kb": 378296,
-      "installed": "2026-10-27",
-      "name": "Thunder",
-      "category": "系统工具",
-      "url": "",
-      "note": "待确认下载地址",
-      "desc": "",
-      "features": [],
-      "size": "369 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "",
-        "open_url": "",
-        "cmd": ""
-      },
-      "days": 60,
-      "share": 1.2,
-      "first_seen": "2026-12-17"
-    },
-    {
-      "id": "com.vmware.fusion",
-      "bundle_id": "com.vmware.fusion",
-      "version": "26.0.1",
-      "size_kb": 959856,
-      "installed": "2026-08-18",
-      "name": "VMware Fusion",
-      "category": "虚拟机",
-      "url": "https://www.vmware.com/products/fusion.html",
-      "note": "",
-      "desc": "在 Mac 上跑 Windows / Linux 虚拟机",
-      "features": [
-        "创建 Win11 ARM / Linux 虚拟机",
-        "与 macOS 共享文件、剪贴板",
-        "快照回滚、多系统并存"
-      ],
-      "size": "937 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://www.vmware.com/products/fusion.html",
-        "open_url": "https://www.vmware.com/products/fusion.html",
-        "cmd": ""
-      },
-      "days": 130,
-      "share": 2.9,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.microsoft.VSCode",
-      "bundle_id": "com.microsoft.VSCode",
-      "version": "1.150.0",
-      "size_kb": 954484,
-      "installed": "2026-11-26",
-      "name": "VS Code",
-      "category": "开发与 AI",
-      "url": "https://code.visualstudio.com/download",
-      "note": "",
-      "desc": "轻量代码编辑器",
-      "features": [
-        "多语言高亮与智能补全",
-        "内置终端与 Git 集成",
-        "插件市场按需扩展"
-      ],
-      "size": "932 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "dmg",
-        "url": "https://update.code.visualstudio.com/latest/darwin-arm64/stable",
-        "open_url": "https://code.visualstudio.com/download",
-        "cmd": "curl -L \"https://update.code.visualstudio.com/latest/darwin-arm64/stable\" -o /tmp/VSCode.dmg && open /tmp/VSCode.dmg"
-      },
-      "days": 30,
-      "share": 2.9,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "app.wallpapermachine",
-      "bundle_id": "app.wallpapermachine",
-      "version": "1.24.0",
-      "size_kb": 135620,
-      "installed": "2026-12-24",
-      "name": "WallpaperMachine",
-      "category": "社交与娱乐",
-      "url": "https://github.com/MMFoundation/WallpaperMachine/releases/latest",
-      "note": "开源壁纸引擎，GitHub Releases 分发",
-      "desc": "",
-      "features": [],
-      "size": "132 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://github.com/MMFoundation/WallpaperMachine/releases/latest",
-        "open_url": "https://github.com/MMFoundation/WallpaperMachine/releases/latest",
-        "cmd": ""
-      },
-      "days": 2,
-      "share": 0.4,
-      "first_seen": "2026-12-19"
-    },
-    {
-      "id": "com.tencent.xinWeChat",
-      "bundle_id": "com.tencent.xinWeChat",
-      "version": "4.2.1",
-      "size_kb": 1476384,
-      "installed": "2026-12-16",
-      "name": "微信 WeChat",
-      "category": "社交与娱乐",
-      "url": "https://mac.weixin.qq.com/",
-      "note": "",
-      "desc": "即时通讯与文件互传",
-      "features": [
-        "聊天、群聊、语音视频",
-        "文件传输助手跨设备互传",
-        "小程序与公众号"
-      ],
-      "size": "1.4 GB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://mac.weixin.qq.com/",
-        "open_url": "https://mac.weixin.qq.com/",
-        "cmd": ""
-      },
-      "days": 10,
-      "share": 4.5,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "net.whatsapp.WhatsApp",
-      "bundle_id": "net.whatsapp.WhatsApp",
-      "version": "27.1.19",
-      "size_kb": 949852,
-      "installed": "2026-12-16",
-      "name": "WhatsApp",
-      "category": "社交与娱乐",
-      "url": "https://www.whatsapp.com/download",
-      "note": "App Store 亦有同一版本",
-      "desc": "跨平台聊天与通话",
-      "features": [
-        "文字 / 语音 / 视频通话",
-        "端到端加密，手机扫码登录",
-        "群组、文件传输与状态"
-      ],
-      "size": "928 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "dmg",
-        "url": "https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release",
-        "open_url": "https://www.whatsapp.com/download",
-        "cmd": "curl -L \"https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release\" -o /tmp/WhatsApp.dmg && open /tmp/WhatsApp.dmg"
-      },
-      "days": 10,
-      "share": 2.9,
-      "first_seen": "2026-12-13"
-    },
-    {
-      "id": "org.wireshark.Wireshark",
-      "bundle_id": "org.wireshark.Wireshark",
-      "version": "5.0.0",
-      "size_kb": 462092,
-      "installed": "2026-12-13",
-      "name": "Wireshark",
-      "category": "系统工具",
-      "url": "https://www.wireshark.org/download.html",
-      "note": "抓包需授权 BPF 权限",
-      "desc": "底层网络协议抓包分析",
-      "features": [
-        "抓 TCP / UDP / DNS / TLS 全量数据包",
-        "着色规则与协议解析",
-        "导出 pcap 供深入分析"
-      ],
-      "size": "451 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "dmg",
-        "url": "https://2.na.dl.wireshark.org/osx/Wireshark%204.6.10.dmg",
-        "open_url": "https://www.wireshark.org/download.html",
-        "cmd": "curl -L \"https://2.na.dl.wireshark.org/osx/Wireshark%204.6.10.dmg\" -o /tmp/Wireshark.dmg && open /tmp/Wireshark.dmg"
-      },
-      "days": 13,
-      "share": 1.4,
-      "first_seen": "2026-12-13"
-    },
-    {
-      "id": "com.apple.dt.Xcode",
-      "bundle_id": "com.apple.dt.Xcode",
-      "version": "27.3",
-      "size_kb": 4156452,
-      "installed": "2026-12-15",
-      "name": "Xcode",
-      "category": "开发与 AI",
-      "url": "https://apps.apple.com/cn/app/id497799835",
-      "note": "",
-      "desc": "苹果平台开发工具链",
-      "features": [
-        "Swift / Objective-C 编译调试",
-        "模拟器与 Instruments 性能分析",
-        "签名打包、上架 App Store"
-      ],
-      "size": "4.0 GB",
-      "repo": null,
-      "source_kind": "App Store",
-      "install": {
-        "mode": "appstore",
-        "url": "https://apps.apple.com/cn/app/id497799835",
-        "open_url": "macappstore://apps.apple.com/cn/app/id497799835",
-        "cmd": "mas install 497799835"
-      },
-      "days": 11,
-      "share": 12.6,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.tencent.yybmac",
-      "bundle_id": "com.tencent.yybmac",
-      "version": "0.9.0",
-      "size_kb": 183004,
-      "installed": "2026-12-19",
-      "name": "腾讯应用宝",
-      "category": "浏览器与下载",
-      "url": "https://sj.qq.com/",
-      "note": "",
-      "desc": "安卓应用与游戏管理客户端",
-      "features": [
-        "应用 / 游戏搜索下载",
-        "连接手机管理与安装",
-        "应用更新与卸载"
-      ],
-      "size": "179 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://sj.qq.com/",
-        "open_url": "https://sj.qq.com/",
-        "cmd": ""
-      },
-      "days": 7,
-      "share": 0.6,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "app.closeall.closeAll",
-      "bundle_id": "app.closeall.closeAll",
-      "version": "1.1.0",
-      "size_kb": 664,
-      "installed": "2026-11-07",
-      "name": "CloseAll",
-      "category": "系统工具",
-      "url": "https://github.com/Alhamou/closeAll/releases",
-      "note": "",
-      "desc": "菜单栏一键退出所有应用",
-      "features": [
-        "一键强制退出 Dock 里的应用",
-        "保留访达等常驻进程",
-        "菜单栏常驻、零打扰"
-      ],
-      "size": "1 MB",
-      "repo": "Alhamou/closeAll",
-      "source_kind": "GitHub",
-      "install": {
-        "mode": "dmg",
-        "url": "https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip",
-        "open_url": "https://github.com/Alhamou/closeAll/releases",
-        "tag": "v1.1.0",
-        "cmd": "curl -L \"https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip\" -o /tmp/CloseAll.dmg && open /tmp/CloseAll.dmg"
-      },
-      "days": 49,
-      "share": 0.0,
-      "first_seen": "2026-12-13"
-    },
-    {
-      "id": "me.nabdev.iloader",
-      "bundle_id": "me.nabdev.iloader",
-      "version": "2.4.5",
-      "size_kb": 55572,
-      "installed": "2026-12-14",
-      "name": "iloader",
-      "category": "系统工具",
-      "url": "https://github.com/nab138/iloader/releases/latest",
-      "note": "开源 iOS 侧载工具（SideStore/IPA），官网 iloader.app",
-      "desc": "",
-      "features": [],
-      "size": "54 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://github.com/nab138/iloader/releases/latest",
-        "open_url": "https://github.com/nab138/iloader/releases/latest",
-        "cmd": ""
-      },
-      "days": 12,
-      "share": 0.2,
-      "first_seen": "2026-12-20"
-    },
-    {
-      "id": "com.bytedance.douyin.desktop",
-      "bundle_id": "com.bytedance.douyin.desktop",
-      "version": "8.8.1",
-      "size_kb": 807020,
-      "installed": "2026-12-04",
-      "name": "抖音",
-      "category": "社交与娱乐",
-      "url": "https://www.douyin.com/downloadpage/pc",
-      "note": "",
-      "desc": "短视频与直播客户端",
-      "features": [
-        "竖屏短视频连播",
-        "直播与弹幕互动",
-        "本地上传、剪辑发布"
-      ],
-      "size": "788 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "page",
-        "url": "https://www.douyin.com/downloadpage/pc",
-        "open_url": "https://www.douyin.com/downloadpage/pc",
-        "cmd": ""
-      },
-      "days": 22,
-      "share": 2.5,
-      "first_seen": "2026-12-11"
-    },
-    {
-      "id": "com.soda.music",
-      "bundle_id": "com.soda.music",
-      "version": "4.0.0",
-      "size_kb": 773196,
-      "installed": "2026-12-26",
-      "name": "汽水音乐",
-      "category": "社交与娱乐",
-      "url": "https://www.qishui.com/download",
-      "note": "抖音音乐版，Mac 桌面客户端",
-      "desc": "",
-      "features": [],
-      "size": "755 MB",
-      "repo": null,
-      "source_kind": "官方网站",
-      "install": {
-        "mode": "dmg",
-        "url": "https://lf-luna-release.qishui.com/obj/luna-release/4.0.0/604844871/SodaMusic-v4.0.0-official-darwin_universal.dmg",
-        "open_url": "https://www.qishui.com/download",
-        "cmd": "curl -L \"https://lf-luna-release.qishui.com/obj/luna-release/4.0.0/604844871/SodaMusic-v4.0.0-official-darwin_universal.dmg\" -o /tmp/汽水音乐.dmg && open /tmp/汽水音乐.dmg"
-      },
-      "days": 0,
-      "share": 2.4,
-      "first_seen": "2026-12-26"
-    },
-    {
-      "id": "io.github.jackotom.hongguo-drama-mac",
-      "bundle_id": "io.github.jackotom.hongguo-drama-mac",
-      "version": "10.1.0",
-      "size_kb": 407392,
-      "installed": "2026-12-21",
-      "name": "红果短剧",
-      "category": "社交与娱乐",
-      "url": "https://github.com/jackotom/hongguo-drama/releases",
-      "note": "",
-      "desc": "短剧搜索、播放与追剧",
-      "features": [
-        "三来源聚合搜索",
-        "在线播放与剧集下载",
-        "追剧进度记录（开源第三方）"
-      ],
-      "size": "398 MB",
-      "repo": "jackotom/hongguo-drama",
-      "source_kind": "GitHub",
-      "install": {
-        "mode": "dmg",
-        "url": "https://github.com/jackotom/hongguo-drama/releases/download/v10.4.8/Hongguo-10.4.8-mac-arm64.dmg",
-        "open_url": "https://github.com/jackotom/hongguo-drama/releases",
-        "tag": "v10.4.8",
-        "cmd": "curl -L \"https://github.com/jackotom/hongguo-drama/releases/download/v10.4.8/Hongguo-10.4.8-mac-arm64.dmg\" -o /tmp/红果短剧.dmg && open /tmp/红果短剧.dmg"
-      },
-      "days": 5,
-      "share": 1.2,
-      "first_seen": "2026-12-11"
-    }
-  ],
-  "changes": [
-    {
-      "date": "2026-12-13",
-      "name": "DataTool",
-      "version": "3.0.3",
-      "size": "255 MB",
-      "source": "官方网站",
-      "url": "https://www.datatool.vip/"
-    },
-    {
-      "date": "2026-12-13",
-      "name": "closeAll",
-      "version": "1.1.0",
-      "size": "1 MB",
-      "source": "官方网站",
-      "url": ""
-    },
-    {
-      "date": "2026-12-13",
-      "name": "WhatsApp",
-      "version": "26.49.22",
-      "size": "912 MB",
-      "source": "官方网站",
-      "url": "https://www.whatsapp.com/download"
-    },
-    {
-      "date": "2026-12-13",
-      "name": "MiHome",
-      "version": "",
-      "size": "597 MB",
-      "source": "官方网站",
-      "url": ""
-    },
-    {
-      "date": "2026-12-13",
-      "name": "Proxyman",
-      "version": "26.7.0",
-      "size": "144 MB",
-      "source": "官方网站",
-      "url": "https://proxyman.io/"
-    },
-    {
-      "date": "2026-12-13",
-      "name": "Wireshark",
-      "version": "4.6.10",
-      "size": "431 MB",
-      "source": "官方网站",
-      "url": "https://www.wireshark.org/download.html"
-    },
-    {
-      "date": "2026-12-13",
-      "name": "Tailscale",
-      "version": "1.106.5",
-      "size": "77 MB",
-      "source": "官方网站",
-      "url": "https://tailscale.com/download/mac"
-    },
-    {
-      "date": "2026-12-13",
-      "name": "Shadowrocket",
-      "version": "2.2.93",
-      "size": "38 MB",
-      "source": "App Store",
-      "url": "https://apps.apple.com/sg/app/id932747118"
-    },
-    {
-      "date": "2026-12-13",
-      "name": "Cloudflare WARP",
-      "version": "2026.9.3927.0",
-      "size": "503 MB",
-      "source": "官方网站",
-      "url": "https://1.1.1.1/download"
-    },
-    {
-      "date": "2026-12-17",
-      "name": "Thunder",
-      "version": "5.80.9",
-      "size": "369 MB",
-      "source": "官方网站",
-      "url": ""
-    },
-    {
-      "date": "2026-12-19",
-      "name": "ScriptMac",
-      "version": "1.0",
-      "size": "3 MB",
-      "source": "官方网站",
-      "url": "待确认"
-    },
-    {
-      "date": "2026-12-19",
-      "name": "Steam",
-      "version": "6.1",
-      "size": "11 MB",
-      "source": "官方网站",
-      "url": "https://store.steampowered.com/about/"
-    },
-    {
-      "date": "2026-12-19",
-      "name": "WallpaperMachine",
-      "version": "1.22.0",
-      "size": "132 MB",
-      "source": "官方网站",
-      "url": "https://github.com/MMFoundation/WallpaperMachine/releases/latest"
-    },
-    {
-      "date": "2026-12-20",
-      "name": "iloader",
-      "version": "2.4.5",
-      "size": "54 MB",
-      "source": "官方网站",
-      "url": "https://github.com/nab138/iloader/releases/latest"
-    },
-    {
-      "date": "2026-12-23",
-      "name": "Google Docs",
-      "version": "135.0",
-      "size": "0 MB",
-      "source": "官方网站",
-      "url": "https://workspace.google.com/products/docs/"
-    },
-    {
-      "date": "2026-12-23",
-      "name": "Google Drive",
-      "version": "135.0",
-      "size": "343 MB",
-      "source": "官方网站",
-      "url": "https://www.google.com/drive/download/"
-    },
-    {
-      "date": "2026-12-23",
-      "name": "Google Sheets",
-      "version": "135.0",
-      "size": "0 MB",
-      "source": "官方网站",
-      "url": "https://workspace.google.com/products/sheets/"
-    },
-    {
-      "date": "2026-12-23",
-      "name": "Google Slides",
-      "version": "135.0",
-      "size": "0 MB",
-      "source": "官方网站",
-      "url": "https://workspace.google.com/products/slides/"
-    },
-    {
-      "date": "2026-12-26",
-      "name": "汽水音乐",
-      "version": "4.0.0",
-      "size": "755 MB",
-      "source": "官方网站",
-      "url": "https://www.qishui.com/download"
-    }
-  ],
-  "removed": [
-    {
-      "date": "2026-12-13",
-      "name": "CloseAll",
-      "version": "1.0.0"
-    }
-  ],
-  "install_cache": {
-    "Mak5er/AirCard": {
-      "checked": "2026-12-26",
-      "asset": "https://github.com/Mak5er/AirCard/releases/download/v1.2.6/AirCard.dmg",
-      "tag": "v1.2.6",
-      "name": "AirCard.dmg"
-    },
-    "Alhamou/closeAll": {
-      "checked": "2026-12-26",
-      "asset": "https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip",
-      "tag": "v1.1.0",
-      "name": "closeAll-1.1.0-macos.zip"
-    },
-    "ronitsingh10/FineTune": {
-      "checked": "2026-12-26",
-      "asset": "https://github.com/ronitsingh10/FineTune/releases/download/v1.9.0/FineTune.dmg",
-      "tag": "v1.9.0",
-      "name": "FineTune.dmg"
-    },
-    "XiaoYouChR/Ghost-Downloader-3": {
-      "checked": "2026-12-26",
-      "asset": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.7.1/Ghost-Downloader-v4.7.1-macOS-arm64.dmg",
-      "tag": "v4.7.1",
-      "name": "Ghost-Downloader-v4.7.1-macOS-arm64.dmg"
-    },
-    "p0deje/Maccy": {
-      "checked": "2026-12-26",
-      "asset": "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip",
-      "tag": "2.8.0",
-      "name": "Maccy.app.zip"
-    },
-    "zeyu-snowtale/SnowTale": {
-      "checked": "2026-12-26",
-      "asset": "https://github.com/zeyu-snowtale/SnowTale/releases/download/v1.0.3/SnowTale.dmg",
-      "tag": "v1.0.3",
-      "name": "SnowTale.dmg"
-    },
-    "exelban/stats": {
-      "checked": "2026-12-26",
-      "asset": "https://github.com/exelban/stats/releases/download/v3.1.5/Stats.dmg",
-      "tag": "v3.1.5",
-      "name": "Stats.dmg"
-    },
-    "jackotom/hongguo-drama": {
-      "checked": "2026-12-26",
-      "asset": "https://github.com/jackotom/hongguo-drama/releases/download/v10.4.8/Hongguo-10.4.8-mac-arm64.dmg",
-      "tag": "v10.4.8",
-      "name": "Hongguo-10.4.8-mac-arm64.dmg"
-    },
-    "thaw-app/Thaw": {
-      "checked": "2026-12-26",
-      "asset": "https://github.com/thaw-app/Thaw/releases/download/3.1.0-beta.2/Thaw.dmg",
-      "tag": "3.1.0-beta.2",
-      "name": "Thaw.dmg"
-    }
+  {
+   "id": "com.cloudflare.1dot1dot1dot1.macos",
+   "bundle_id": "com.cloudflare.1dot1dot1dot1.macos",
+   "version": "2026.9.3927.0",
+   "size_kb": 515020,
+   "installed": "2026-12-13",
+   "name": "Cloudflare WARP",
+   "category": "系统工具",
+   "url": "https://1.1.1.1/download",
+   "note": "Zero Trust 客户端，需登录团队域名",
+   "desc": "零信任客户端，接入 Cloudflare 内网",
+   "features": [
+    "登录团队域名后加密接入",
+    "访问隧道暴露的私有网络设备",
+    "可配合 Gateway 做流量审计与过滤"
+   ],
+   "size": "503 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "dmg",
+    "url": "https://downloads.cloudflareclient.com/v1/download/macos/ga",
+    "open_url": "https://1.1.1.1/download",
+    "cmd": "curl -L \"https://downloads.cloudflareclient.com/v1/download/macos/ga\" -o /tmp/CloudflareWARP.dmg && open /tmp/CloudflareWARP.dmg"
+   },
+   "days": 15,
+   "share": 1.6,
+   "first_seen": "2026-12-13"
   },
-  "downloads": [
-    {
-      "name": "SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso",
-      "file": "SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso",
-      "size": null,
-      "note": "注：这个激活文件是官方出品的，原版需要 VLSC 付费订阅用户才能下载，但是它已经流出到市场了，某鱼上的付费安装几乎也都是这个原理。而且微软出于优先占有市场的考量，并没有对流出的激活文件进行严格限制，相反它乐见其成，所以不用担心激活器的安全问题。",
-      "cmd": "curl -fsSL -o \"SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso\" \"https://apps.0515364.xyz/dl/SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso\"",
-      "category": "Office 激活与清理工具",
-      "hidden": false
-    },
-    {
-      "name": "Microsoft_Office_Reset_2.0.0 office清理工具.pkg",
-      "file": "Microsoft_Office_Reset_2.0.0-office-reset.pkg",
-      "size": null,
-      "note": "如果激活失败，可以下载这个清理工具。清除一下之前安装的残留授权，然后重新打开一下就好了。",
-      "cmd": "curl -fsSL -o \"Microsoft_Office_Reset_2.0.0 office清理工具.pkg\" \"https://apps.0515364.xyz/dl/Microsoft_Office_Reset_2.0.0-office-reset.pkg\"",
-      "category": "Office 激活与清理工具",
-      "hidden": false
-    }
-  ]
+  {
+   "id": "com.todesktop.241012ess7yxs0e",
+   "bundle_id": "com.todesktop.241012ess7yxs0e",
+   "version": "1.2.5",
+   "size_kb": 475740,
+   "installed": "2026-12-10",
+   "name": "Comfy Desktop",
+   "category": "开发与 AI",
+   "url": "https://www.comfy.org/download",
+   "note": "",
+   "desc": "节点式 AI 图像 / 视频生成",
+   "features": [
+    "ComfyUI 图形化工作流",
+    "文生图、图生图、图生视频",
+    "本地模型管理，数据不出本机"
+   ],
+   "size": "465 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.comfy.org/download",
+    "open_url": "https://www.comfy.org/download",
+    "cmd": ""
+   },
+   "days": 18,
+   "share": 1.5,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "vip.datatool.datatool",
+   "bundle_id": "vip.datatool.datatool",
+   "version": "3.0.3",
+   "size_kb": 261252,
+   "installed": "2026-12-07",
+   "name": "DataTool",
+   "category": "浏览器与下载",
+   "url": "https://www.datatool.vip/",
+   "note": "视频下载工具（DataTool.vip）",
+   "desc": "视频下载工具",
+   "features": [
+    "多站点视频解析下载",
+    "按清晰度、字幕选择",
+    "批量任务队列"
+   ],
+   "size": "255 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.datatool.vip/",
+    "open_url": "https://www.datatool.vip/",
+    "cmd": ""
+   },
+   "days": 21,
+   "share": 0.8,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "id": "com.bot.pc.doubao",
+   "bundle_id": "com.bot.pc.doubao",
+   "version": "2.41.16",
+   "size_kb": 1448464,
+   "installed": "2026-12-22",
+   "name": "豆包",
+   "category": "开发与 AI",
+   "url": "https://www.doubao.com/download",
+   "note": "",
+   "desc": "字节 AI 助手桌面端",
+   "features": [
+    "问答、写作与翻译",
+    "文档 / 图片 / PDF 解析",
+    "划词与截图问答"
+   ],
+   "size": "1.4 GB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.doubao.com/download",
+    "open_url": "https://www.doubao.com/download",
+    "cmd": ""
+   },
+   "days": 6,
+   "share": 4.5,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.finetuneapp.FineTune",
+   "bundle_id": "com.finetuneapp.FineTune",
+   "version": "1.9.0",
+   "size_kb": 10516,
+   "installed": "2026-12-11",
+   "name": "FineTune",
+   "category": "系统工具",
+   "url": "https://github.com/ronitsingh10/FineTune/releases",
+   "note": "",
+   "desc": "按应用独立控制音量",
+   "features": [
+    "每个应用单独调音量",
+    "多设备音频输出与路由",
+    "10 段均衡器，SoundSource 替代"
+   ],
+   "size": "10 MB",
+   "repo": "ronitsingh10/FineTune",
+   "source_kind": "GitHub",
+   "install": {
+    "mode": "dmg",
+    "url": "https://github.com/ronitsingh10/FineTune/releases/download/v1.9.0/FineTune.dmg",
+    "open_url": "https://github.com/ronitsingh10/FineTune/releases",
+    "tag": "v1.9.0",
+    "cmd": "curl -L \"https://github.com/ronitsingh10/FineTune/releases/download/v1.9.0/FineTune.dmg\" -o /tmp/FineTune.dmg && open /tmp/FineTune.dmg"
+   },
+   "days": 17,
+   "share": 0.0,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.xychr.ghostdownloader",
+   "bundle_id": "com.xychr.ghostdownloader",
+   "version": "4.6.6",
+   "size_kb": 137368,
+   "installed": "2026-12-08",
+   "name": "Ghost Downloader",
+   "category": "浏览器与下载",
+   "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases",
+   "note": "",
+   "desc": "多线程下载器",
+   "features": [
+    "HTTP / BT 多任务并行",
+    "断点续传与限速",
+    "浏览器扩展接管下载"
+   ],
+   "size": "134 MB",
+   "repo": "XiaoYouChR/Ghost-Downloader-3",
+   "source_kind": "GitHub",
+   "install": {
+    "mode": "dmg",
+    "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.7.3/Ghost-Downloader-v4.7.3-macOS-arm64.dmg",
+    "open_url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases",
+    "tag": "v4.7.3",
+    "cmd": "curl -L \"https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.7.3/Ghost-Downloader-v4.7.3-macOS-arm64.dmg\" -o /tmp/GhostDownloader.dmg && open /tmp/GhostDownloader.dmg"
+   },
+   "days": 20,
+   "share": 0.4,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.google.Chrome",
+   "bundle_id": "com.google.Chrome",
+   "version": "159.0.8154.113",
+   "size_kb": 1546612,
+   "installed": "2026-12-01",
+   "name": "Google Chrome",
+   "category": "浏览器与下载",
+   "url": "https://www.google.com/chrome/",
+   "note": "",
+   "desc": "Google 浏览器",
+   "features": [
+    "多标签与标签组",
+    "账号同步书签 / 密码 / 扩展",
+    "内置 PDF 阅读与开发者工具"
+   ],
+   "size": "1.5 GB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "dmg",
+    "url": "https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg",
+    "open_url": "https://www.google.com/chrome/",
+    "cmd": "curl -L \"https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg\" -o /tmp/GoogleChrome.dmg && open /tmp/GoogleChrome.dmg"
+   },
+   "days": 27,
+   "share": 4.8,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.google.drivefs.shortcuts.docs",
+   "bundle_id": "com.google.drivefs.shortcuts.docs",
+   "version": "135.0",
+   "size_kb": 68,
+   "installed": "2026-12-22",
+   "name": "Google Docs",
+   "category": "办公与文档",
+   "url": "https://workspace.google.com/products/docs/",
+   "note": "Google Drive 安装时附加的快捷入口，实际用浏览器打开",
+   "desc": "",
+   "features": [],
+   "size": "0 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://workspace.google.com/products/docs/",
+    "open_url": "https://workspace.google.com/products/docs/",
+    "cmd": ""
+   },
+   "days": 6,
+   "share": 0.0,
+   "first_seen": "2026-12-23"
+  },
+  {
+   "id": "com.google.drivefs",
+   "bundle_id": "com.google.drivefs",
+   "version": "135.0",
+   "size_kb": 351368,
+   "installed": "2026-12-22",
+   "name": "Google Drive",
+   "category": "办公与文档",
+   "url": "https://www.google.com/drive/download/",
+   "note": "随安装附带 Docs/Sheets/Slides 快捷入口",
+   "desc": "",
+   "features": [],
+   "size": "343 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.google.com/drive/download/",
+    "open_url": "https://www.google.com/drive/download/",
+    "cmd": ""
+   },
+   "days": 6,
+   "share": 1.1,
+   "first_seen": "2026-12-23"
+  },
+  {
+   "id": "com.google.drivefs.shortcuts.sheets",
+   "bundle_id": "com.google.drivefs.shortcuts.sheets",
+   "version": "135.0",
+   "size_kb": 68,
+   "installed": "2026-12-22",
+   "name": "Google Sheets",
+   "category": "办公与文档",
+   "url": "https://workspace.google.com/products/sheets/",
+   "note": "Google Drive 安装时附加的快捷入口，实际用浏览器打开",
+   "desc": "",
+   "features": [],
+   "size": "0 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://workspace.google.com/products/sheets/",
+    "open_url": "https://workspace.google.com/products/sheets/",
+    "cmd": ""
+   },
+   "days": 6,
+   "share": 0.0,
+   "first_seen": "2026-12-23"
+  },
+  {
+   "id": "com.google.drivefs.shortcuts.slides",
+   "bundle_id": "com.google.drivefs.shortcuts.slides",
+   "version": "135.0",
+   "size_kb": 72,
+   "installed": "2026-12-22",
+   "name": "Google Slides",
+   "category": "办公与文档",
+   "url": "https://workspace.google.com/products/slides/",
+   "note": "Google Drive 安装时附加的快捷入口，实际用浏览器打开",
+   "desc": "",
+   "features": [],
+   "size": "0 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://workspace.google.com/products/slides/",
+    "open_url": "https://workspace.google.com/products/slides/",
+    "cmd": ""
+   },
+   "days": 6,
+   "share": 0.0,
+   "first_seen": "2026-12-23"
+  },
+  {
+   "id": "com.hegenberg.KeyboardCleanTool",
+   "bundle_id": "com.hegenberg.KeyboardCleanTool",
+   "version": "9.0",
+   "size_kb": 5260,
+   "installed": "2026-12-08",
+   "name": "KeyboardCleanTool",
+   "category": "系统工具",
+   "url": "https://folivora.ai/keyboardcleantool",
+   "note": "",
+   "desc": "锁住键盘，方便清洁",
+   "features": [
+    "一键屏蔽键盘输入",
+    "屏幕提示防误触",
+    "解锁即恢复，无需拔线"
+   ],
+   "size": "5 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://folivora.ai/keyboardcleantool",
+    "open_url": "https://folivora.ai/keyboardcleantool",
+    "cmd": ""
+   },
+   "days": 20,
+   "share": 0.0,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "me.yudaotor.lyrimuse",
+   "bundle_id": "me.yudaotor.lyrimuse",
+   "version": "1.16.0",
+   "size_kb": 105340,
+   "installed": "2026-12-25",
+   "name": "Lyrimuse",
+   "category": "系统工具",
+   "url": "",
+   "note": "待确认下载地址",
+   "desc": "",
+   "features": [],
+   "size": "103 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "",
+    "open_url": "",
+    "cmd": ""
+   },
+   "days": 3,
+   "share": 0.3,
+   "first_seen": "2026-12-28"
+  },
+  {
+   "id": "org.p0deje.Maccy",
+   "bundle_id": "org.p0deje.Maccy",
+   "version": "2.8.0",
+   "size_kb": 11260,
+   "installed": "2026-12-08",
+   "name": "Maccy",
+   "category": "系统工具",
+   "url": "https://github.com/p0deje/Maccy/releases",
+   "note": "",
+   "desc": "剪贴板历史管理",
+   "features": [
+    "记录文本 / 图片 / 文件复制历史",
+    "快捷搜索、回车即粘贴",
+    "可置顶常用片段"
+   ],
+   "size": "11 MB",
+   "repo": "p0deje/Maccy",
+   "source_kind": "GitHub",
+   "install": {
+    "mode": "dmg",
+    "url": "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip",
+    "open_url": "https://github.com/p0deje/Maccy/releases",
+    "tag": "2.8.0",
+    "cmd": "curl -L \"https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip\" -o /tmp/Maccy.dmg && open /tmp/Maccy.dmg"
+   },
+   "days": 20,
+   "share": 0.0,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "MiHome",
+   "bundle_id": "",
+   "version": "",
+   "size_kb": 611544,
+   "installed": "2026-12-13",
+   "name": "MiHome",
+   "category": "系统工具",
+   "url": "",
+   "note": "待确认下载地址",
+   "desc": "",
+   "features": [],
+   "size": "597 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "",
+    "open_url": "",
+    "cmd": ""
+   },
+   "days": 15,
+   "share": 1.9,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "id": "com.microsoft.Excel",
+   "bundle_id": "com.microsoft.Excel",
+   "version": "16.118.1",
+   "size_kb": 2757692,
+   "installed": "2026-12-24",
+   "name": "Microsoft Excel",
+   "category": "办公与文档",
+   "url": "https://www.microsoft.com/zh-cn/microsoft-365",
+   "note": "",
+   "desc": "表格计算与数据分析",
+   "features": [
+    "公式函数与数据透视表",
+    "图表、条件格式与切片器",
+    "几十万行数据汇总分析"
+   ],
+   "size": "2.6 GB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.microsoft.com/zh-cn/microsoft-365",
+    "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
+    "cmd": ""
+   },
+   "days": 4,
+   "share": 8.5,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.microsoft.Outlook",
+   "bundle_id": "com.microsoft.Outlook",
+   "version": "16.118.1",
+   "size_kb": 2826336,
+   "installed": "2026-12-24",
+   "name": "Microsoft Outlook",
+   "category": "办公与文档",
+   "url": "https://www.microsoft.com/zh-cn/microsoft-365",
+   "note": "",
+   "desc": "邮件、日历与联系人一体",
+   "features": [
+    "多邮箱统一收发",
+    "日历与会议邀请",
+    "规则过滤与全局搜索"
+   ],
+   "size": "2.7 GB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.microsoft.com/zh-cn/microsoft-365",
+    "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
+    "cmd": ""
+   },
+   "days": 4,
+   "share": 8.7,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.microsoft.Powerpoint",
+   "bundle_id": "com.microsoft.Powerpoint",
+   "version": "16.115.3",
+   "size_kb": 2418772,
+   "installed": "2026-12-08",
+   "name": "Microsoft PowerPoint",
+   "category": "办公与文档",
+   "url": "https://www.microsoft.com/zh-cn/microsoft-365",
+   "note": "",
+   "desc": "制作演示文稿与幻灯片",
+   "features": [
+    "母版版式、动画与切换",
+    "演示者视图与批注",
+    "导出 PDF / 视频"
+   ],
+   "size": "2.3 GB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.microsoft.com/zh-cn/microsoft-365",
+    "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
+    "cmd": ""
+   },
+   "days": 20,
+   "share": 7.4,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.microsoft.Word",
+   "bundle_id": "com.microsoft.Word",
+   "version": "16.118.1",
+   "size_kb": 2965252,
+   "installed": "2026-12-24",
+   "name": "Microsoft Word",
+   "category": "办公与文档",
+   "url": "https://www.microsoft.com/zh-cn/microsoft-365",
+   "note": "",
+   "desc": "写文档、排版与协作",
+   "features": [
+    "富文本排版、样式与目录",
+    "批注 / 修订 / 多人协作",
+    "导出 PDF，兼容 docx"
+   ],
+   "size": "2.8 GB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.microsoft.com/zh-cn/microsoft-365",
+    "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
+    "cmd": ""
+   },
+   "days": 4,
+   "share": 9.1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.meta.endo",
+   "bundle_id": "com.meta.endo",
+   "version": "20.1",
+   "size_kb": 289484,
+   "installed": "2026-12-23",
+   "name": "Muse",
+   "category": "开发与 AI",
+   "url": "https://www.meta.com/",
+   "note": "Meta 内测原型应用，无公开下载页",
+   "desc": "Meta 内测原型应用，功能未公开",
+   "features": [
+    "Endo 项目实验性客户端",
+    "无公开下载渠道"
+   ],
+   "size": "283 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.meta.com/",
+    "open_url": "https://www.meta.com/",
+    "cmd": ""
+   },
+   "days": 5,
+   "share": 0.9,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.microsoft.OneDrive",
+   "bundle_id": "com.microsoft.OneDrive",
+   "version": "26.228.1122",
+   "size_kb": 1055380,
+   "installed": "2026-12-24",
+   "name": "OneDrive",
+   "category": "办公与文档",
+   "url": "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/download",
+   "note": "",
+   "desc": "微软云盘，自动同步与备份",
+   "features": [
+    "桌面 / 文档目录按需同步",
+    "版本历史与回收站",
+    "与 Office 深度联动"
+   ],
+   "size": "1.0 GB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/download",
+    "open_url": "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/download",
+    "cmd": ""
+   },
+   "days": 4,
+   "share": 3.2,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.pdfeditor.pdfeditormac",
+   "bundle_id": "com.pdfeditor.pdfeditormac",
+   "version": "2.31",
+   "size_kb": 300348,
+   "installed": "2026-12-19",
+   "name": "PDFgear",
+   "category": "办公与文档",
+   "url": "https://apps.apple.com/cn/app/id6469021132",
+   "note": "",
+   "desc": "免费 PDF 阅读、编辑与转换",
+   "features": [
+    "阅读、批注、表单填写",
+    "PDF 转 Word / Excel / 图片",
+    "合并、拆分、压缩、加密"
+   ],
+   "size": "293 MB",
+   "repo": null,
+   "source_kind": "App Store",
+   "install": {
+    "mode": "appstore",
+    "url": "https://apps.apple.com/cn/app/id6469021132",
+    "open_url": "macappstore://apps.apple.com/cn/app/id6469021132",
+    "cmd": "mas install 6469021132"
+   },
+   "days": 9,
+   "share": 0.9,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.proxyman.NSProxy",
+   "bundle_id": "com.proxyman.NSProxy",
+   "version": "26.7.0",
+   "size_kb": 147756,
+   "installed": "2026-12-13",
+   "name": "Proxyman",
+   "category": "开发与 AI",
+   "url": "https://proxyman.io/",
+   "note": "App Store 亦有；HTTPS 需装证书",
+   "desc": "图形化 HTTP(S) 抓包调试",
+   "features": [
+    "实时抓 App / 网页请求，分栏查看",
+    "JSON 高亮、断点改包、限速模拟弱网",
+    "手机连同一 Wi-Fi 也能抓包"
+   ],
+   "size": "144 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "dmg",
+    "url": "https://proxyman.com/release/osx/Proxyman_latest.dmg",
+    "open_url": "https://proxyman.io/",
+    "cmd": "curl -L \"https://proxyman.com/release/osx/Proxyman_latest.dmg\" -o /tmp/Proxyman.dmg && open /tmp/Proxyman.dmg"
+   },
+   "days": 15,
+   "share": 0.5,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "id": "com.tencent.qq",
+   "bundle_id": "com.tencent.qq",
+   "version": "7.0.0",
+   "size_kb": 1162508,
+   "installed": "2026-12-08",
+   "name": "QQ",
+   "category": "社交与娱乐",
+   "url": "https://im.qq.com/macqq/index.shtml",
+   "note": "",
+   "desc": "即时通讯与群组协作",
+   "features": [
+    "好友 / 群聊、文件互传",
+    "语音视频与屏幕共享",
+    "QQ 空间、邮箱入口"
+   ],
+   "size": "1.1 GB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://im.qq.com/macqq/index.shtml",
+    "open_url": "https://im.qq.com/macqq/index.shtml",
+    "cmd": ""
+   },
+   "days": 20,
+   "share": 3.6,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "xyz.0515364.scriptmac",
+   "bundle_id": "xyz.0515364.scriptmac",
+   "version": "1.0",
+   "size_kb": 3296,
+   "installed": "2026-12-17",
+   "name": "ScriptMac",
+   "category": "系统工具",
+   "url": "待确认",
+   "note": "本地自建小组件应用，无公开下载地址",
+   "desc": "",
+   "features": [],
+   "size": "3 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "待确认",
+    "open_url": "待确认",
+    "cmd": ""
+   },
+   "days": 11,
+   "share": 0.0,
+   "first_seen": "2026-12-19"
+  },
+  {
+   "id": "com.liguangming.Shadowrocket",
+   "bundle_id": "com.liguangming.Shadowrocket",
+   "version": "2.2.94",
+   "size_kb": 72008,
+   "installed": "2026-12-24",
+   "name": "Shadowrocket",
+   "category": "系统工具",
+   "url": "https://apps.apple.com/sg/app/id932747118",
+   "note": "iPad 版在 Mac 上运行，需 App Store 购买",
+   "desc": "按规则分流的代理客户端",
+   "features": [
+    "导入订阅链接或二维码，规则自动分流",
+    "全局 / 直连 / 规则三种模式",
+    "支持 ss / vmess 等常见协议"
+   ],
+   "size": "70 MB",
+   "repo": null,
+   "source_kind": "App Store",
+   "install": {
+    "mode": "appstore",
+    "url": "https://apps.apple.com/sg/app/id932747118",
+    "open_url": "https://apps.apple.com/sg/app/id932747118",
+    "cmd": ""
+   },
+   "days": 4,
+   "share": 0.2,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "id": "com.Snipaste",
+   "bundle_id": "com.Snipaste",
+   "version": "2.11.3",
+   "size_kb": 95112,
+   "installed": "2026-12-09",
+   "name": "Snipaste",
+   "category": "系统工具",
+   "url": "https://www.snipaste.com/download.html",
+   "note": "",
+   "desc": "截图、贴图与标注",
+   "features": [
+    "区域截图与滚动截图",
+    "把截图贴回屏幕当参照",
+    "箭头、文字、马赛克标注"
+   ],
+   "size": "93 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.snipaste.com/download.html",
+    "open_url": "https://www.snipaste.com/download.html",
+    "cmd": ""
+   },
+   "days": 19,
+   "share": 0.3,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.snowtale.desktop",
+   "bundle_id": "com.snowtale.desktop",
+   "version": "1.6.0",
+   "size_kb": 34432,
+   "installed": "2026-11-29",
+   "name": "SnowTale",
+   "category": "系统工具",
+   "url": "https://github.com/zeyu-snowtale/SnowTale/releases",
+   "note": "ad-hoc 签名，重装后若打不开执行 xattr -cr",
+   "desc": "桌面下雪特效与圣诞桌宠",
+   "features": [
+    "全屏飘雪氛围动画",
+    "桌面小宠物互动",
+    "开源，占用极小"
+   ],
+   "size": "34 MB",
+   "repo": "zeyu-snowtale/SnowTale",
+   "source_kind": "GitHub",
+   "install": {
+    "mode": "dmg",
+    "url": "https://github.com/zeyu-snowtale/SnowTale/releases/download/v1.0.3/SnowTale.dmg",
+    "open_url": "https://github.com/zeyu-snowtale/SnowTale/releases",
+    "tag": "v1.0.3",
+    "cmd": "curl -L \"https://github.com/zeyu-snowtale/SnowTale/releases/download/v1.0.3/SnowTale.dmg\" -o /tmp/SnowTale.dmg && open /tmp/SnowTale.dmg"
+   },
+   "days": 29,
+   "share": 0.1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "eu.exelban.Stats",
+   "bundle_id": "eu.exelban.Stats",
+   "version": "3.1.5",
+   "size_kb": 22028,
+   "installed": "2026-12-20",
+   "name": "Stats",
+   "category": "系统工具",
+   "url": "https://github.com/exelban/stats/releases",
+   "note": "",
+   "desc": "菜单栏系统监控",
+   "features": [
+    "CPU / 内存 / 磁盘 / 网络曲线",
+    "温度、风扇转速、电池健康",
+    "模块可自定义显示"
+   ],
+   "size": "22 MB",
+   "repo": "exelban/stats",
+   "source_kind": "GitHub",
+   "install": {
+    "mode": "dmg",
+    "url": "https://github.com/exelban/stats/releases/download/v3.1.6/Stats.dmg",
+    "open_url": "https://github.com/exelban/stats/releases",
+    "tag": "v3.1.6",
+    "cmd": "curl -L \"https://github.com/exelban/stats/releases/download/v3.1.6/Stats.dmg\" -o /tmp/Stats.dmg && open /tmp/Stats.dmg"
+   },
+   "days": 8,
+   "share": 0.1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.valvesoftware.steam",
+   "bundle_id": "com.valvesoftware.steam",
+   "version": "6.1",
+   "size_kb": 11076,
+   "installed": "2026-03-03",
+   "name": "Steam",
+   "category": "社交与娱乐",
+   "url": "https://store.steampowered.com/about/",
+   "note": "游戏平台；创意工坊壁纸需配合 Wallpaper Engine",
+   "desc": "",
+   "features": [],
+   "size": "11 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://store.steampowered.com/about/",
+    "open_url": "https://store.steampowered.com/about/",
+    "cmd": ""
+   },
+   "days": 300,
+   "share": 0.0,
+   "first_seen": "2026-12-19"
+  },
+  {
+   "id": "io.tailscale.ipn.macsys",
+   "bundle_id": "io.tailscale.ipn.macsys",
+   "version": "1.106.7",
+   "size_kb": 78864,
+   "installed": "2026-12-23",
+   "name": "Tailscale",
+   "category": "系统工具",
+   "url": "https://tailscale.com/download/mac",
+   "note": "组虚拟局域网；需在系统设置里允许网络扩展",
+   "desc": "跨设备组网与远程直连",
+   "features": [
+    "登录账号后自动组虚拟局域网",
+    "直连 NAS / 云主机，无需公网 IP",
+    "支持 Exit Node 与内网穿透"
+   ],
+   "size": "77 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "dmg",
+    "url": "https://pkgs.tailscale.com/stable/Tailscale-latest-macos.pkg",
+    "open_url": "https://tailscale.com/download/mac",
+    "cmd": "curl -L \"https://pkgs.tailscale.com/stable/Tailscale-latest-macos.pkg\" -o /tmp/Tailscale.dmg && open /tmp/Tailscale.dmg"
+   },
+   "days": 5,
+   "share": 0.2,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "id": "com.stonerl.Thaw",
+   "bundle_id": "com.stonerl.Thaw",
+   "version": "3.0.1",
+   "size_kb": 40056,
+   "installed": "2026-12-17",
+   "name": "Thaw",
+   "category": "系统工具",
+   "url": "https://github.com/thaw-app/Thaw/releases",
+   "note": "",
+   "desc": "菜单栏图标管理（Ice 类）",
+   "features": [
+    "隐藏拥挤的菜单栏图标",
+    "分组、悬停展开",
+    "开源，Bartender 替代"
+   ],
+   "size": "39 MB",
+   "repo": "thaw-app/Thaw",
+   "source_kind": "GitHub",
+   "install": {
+    "mode": "dmg",
+    "url": "https://github.com/thaw-app/Thaw/releases/download/punkto-0.2.0/Punkto.dmg",
+    "open_url": "https://github.com/thaw-app/Thaw/releases",
+    "tag": "punkto-0.2.0",
+    "cmd": "curl -L \"https://github.com/thaw-app/Thaw/releases/download/punkto-0.2.0/Punkto.dmg\" -o /tmp/Thaw.dmg && open /tmp/Thaw.dmg"
+   },
+   "days": 11,
+   "share": 0.1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.xunlei.Thunder",
+   "bundle_id": "com.xunlei.Thunder",
+   "version": "5.80.9",
+   "size_kb": 378296,
+   "installed": "2026-10-27",
+   "name": "Thunder",
+   "category": "系统工具",
+   "url": "",
+   "note": "待确认下载地址",
+   "desc": "",
+   "features": [],
+   "size": "369 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "",
+    "open_url": "",
+    "cmd": ""
+   },
+   "days": 62,
+   "share": 1.2,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "id": "com.vmware.fusion",
+   "bundle_id": "com.vmware.fusion",
+   "version": "26.0.1",
+   "size_kb": 959856,
+   "installed": "2026-08-18",
+   "name": "VMware Fusion",
+   "category": "虚拟机",
+   "url": "https://www.vmware.com/products/fusion.html",
+   "note": "",
+   "desc": "在 Mac 上跑 Windows / Linux 虚拟机",
+   "features": [
+    "创建 Win11 ARM / Linux 虚拟机",
+    "与 macOS 共享文件、剪贴板",
+    "快照回滚、多系统并存"
+   ],
+   "size": "937 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.vmware.com/products/fusion.html",
+    "open_url": "https://www.vmware.com/products/fusion.html",
+    "cmd": ""
+   },
+   "days": 132,
+   "share": 3.0,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.microsoft.VSCode",
+   "bundle_id": "com.microsoft.VSCode",
+   "version": "1.150.0",
+   "size_kb": 954484,
+   "installed": "2026-11-26",
+   "name": "VS Code",
+   "category": "开发与 AI",
+   "url": "https://code.visualstudio.com/download",
+   "note": "",
+   "desc": "轻量代码编辑器",
+   "features": [
+    "多语言高亮与智能补全",
+    "内置终端与 Git 集成",
+    "插件市场按需扩展"
+   ],
+   "size": "932 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "dmg",
+    "url": "https://update.code.visualstudio.com/latest/darwin-arm64/stable",
+    "open_url": "https://code.visualstudio.com/download",
+    "cmd": "curl -L \"https://update.code.visualstudio.com/latest/darwin-arm64/stable\" -o /tmp/VSCode.dmg && open /tmp/VSCode.dmg"
+   },
+   "days": 32,
+   "share": 2.9,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "app.wallpapermachine",
+   "bundle_id": "app.wallpapermachine",
+   "version": "1.24.0",
+   "size_kb": 135620,
+   "installed": "2026-12-24",
+   "name": "WallpaperMachine",
+   "category": "社交与娱乐",
+   "url": "https://github.com/MMFoundation/WallpaperMachine/releases/latest",
+   "note": "开源壁纸引擎，GitHub Releases 分发",
+   "desc": "",
+   "features": [],
+   "size": "132 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://github.com/MMFoundation/WallpaperMachine/releases/latest",
+    "open_url": "https://github.com/MMFoundation/WallpaperMachine/releases/latest",
+    "cmd": ""
+   },
+   "days": 4,
+   "share": 0.4,
+   "first_seen": "2026-12-19"
+  },
+  {
+   "id": "com.tencent.xinWeChat",
+   "bundle_id": "com.tencent.xinWeChat",
+   "version": "4.2.1",
+   "size_kb": 1476384,
+   "installed": "2026-12-16",
+   "name": "微信 WeChat",
+   "category": "社交与娱乐",
+   "url": "https://mac.weixin.qq.com/",
+   "note": "",
+   "desc": "即时通讯与文件互传",
+   "features": [
+    "聊天、群聊、语音视频",
+    "文件传输助手跨设备互传",
+    "小程序与公众号"
+   ],
+   "size": "1.4 GB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://mac.weixin.qq.com/",
+    "open_url": "https://mac.weixin.qq.com/",
+    "cmd": ""
+   },
+   "days": 12,
+   "share": 4.5,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "net.whatsapp.WhatsApp",
+   "bundle_id": "net.whatsapp.WhatsApp",
+   "version": "27.1.19",
+   "size_kb": 949852,
+   "installed": "2026-12-16",
+   "name": "WhatsApp",
+   "category": "社交与娱乐",
+   "url": "https://www.whatsapp.com/download",
+   "note": "App Store 亦有同一版本",
+   "desc": "跨平台聊天与通话",
+   "features": [
+    "文字 / 语音 / 视频通话",
+    "端到端加密，手机扫码登录",
+    "群组、文件传输与状态"
+   ],
+   "size": "928 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "dmg",
+    "url": "https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release",
+    "open_url": "https://www.whatsapp.com/download",
+    "cmd": "curl -L \"https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release\" -o /tmp/WhatsApp.dmg && open /tmp/WhatsApp.dmg"
+   },
+   "days": 12,
+   "share": 2.9,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "id": "com.apple.dt.Xcode",
+   "bundle_id": "com.apple.dt.Xcode",
+   "version": "27.3",
+   "size_kb": 4156452,
+   "installed": "2026-12-15",
+   "name": "Xcode",
+   "category": "开发与 AI",
+   "url": "https://apps.apple.com/cn/app/id497799835",
+   "note": "",
+   "desc": "苹果平台开发工具链",
+   "features": [
+    "Swift / Objective-C 编译调试",
+    "模拟器与 Instruments 性能分析",
+    "签名打包、上架 App Store"
+   ],
+   "size": "4.0 GB",
+   "repo": null,
+   "source_kind": "App Store",
+   "install": {
+    "mode": "appstore",
+    "url": "https://apps.apple.com/cn/app/id497799835",
+    "open_url": "macappstore://apps.apple.com/cn/app/id497799835",
+    "cmd": "mas install 497799835"
+   },
+   "days": 13,
+   "share": 12.8,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.tencent.yybmac",
+   "bundle_id": "com.tencent.yybmac",
+   "version": "0.9.0",
+   "size_kb": 183004,
+   "installed": "2026-12-19",
+   "name": "腾讯应用宝",
+   "category": "浏览器与下载",
+   "url": "https://sj.qq.com/",
+   "note": "",
+   "desc": "安卓应用与游戏管理客户端",
+   "features": [
+    "应用 / 游戏搜索下载",
+    "连接手机管理与安装",
+    "应用更新与卸载"
+   ],
+   "size": "179 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://sj.qq.com/",
+    "open_url": "https://sj.qq.com/",
+    "cmd": ""
+   },
+   "days": 9,
+   "share": 0.6,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "app.closeall.closeAll",
+   "bundle_id": "app.closeall.closeAll",
+   "version": "1.1.0",
+   "size_kb": 664,
+   "installed": "2026-11-07",
+   "name": "CloseAll",
+   "category": "系统工具",
+   "url": "https://github.com/Alhamou/closeAll/releases",
+   "note": "",
+   "desc": "菜单栏一键退出所有应用",
+   "features": [
+    "一键强制退出 Dock 里的应用",
+    "保留访达等常驻进程",
+    "菜单栏常驻、零打扰"
+   ],
+   "size": "1 MB",
+   "repo": "Alhamou/closeAll",
+   "source_kind": "GitHub",
+   "install": {
+    "mode": "dmg",
+    "url": "https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip",
+    "open_url": "https://github.com/Alhamou/closeAll/releases",
+    "tag": "v1.1.0",
+    "cmd": "curl -L \"https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip\" -o /tmp/CloseAll.dmg && open /tmp/CloseAll.dmg"
+   },
+   "days": 51,
+   "share": 0.0,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "id": "me.nabdev.iloader",
+   "bundle_id": "me.nabdev.iloader",
+   "version": "2.4.5",
+   "size_kb": 55572,
+   "installed": "2026-12-14",
+   "name": "iloader",
+   "category": "系统工具",
+   "url": "https://github.com/nab138/iloader/releases/latest",
+   "note": "开源 iOS 侧载工具（SideStore/IPA），官网 iloader.app",
+   "desc": "",
+   "features": [],
+   "size": "54 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://github.com/nab138/iloader/releases/latest",
+    "open_url": "https://github.com/nab138/iloader/releases/latest",
+    "cmd": ""
+   },
+   "days": 14,
+   "share": 0.2,
+   "first_seen": "2026-12-20"
+  },
+  {
+   "id": "com.bytedance.douyin.desktop",
+   "bundle_id": "com.bytedance.douyin.desktop",
+   "version": "8.8.1",
+   "size_kb": 807020,
+   "installed": "2026-12-04",
+   "name": "抖音",
+   "category": "社交与娱乐",
+   "url": "https://www.douyin.com/downloadpage/pc",
+   "note": "",
+   "desc": "短视频与直播客户端",
+   "features": [
+    "竖屏短视频连播",
+    "直播与弹幕互动",
+    "本地上传、剪辑发布"
+   ],
+   "size": "788 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.douyin.com/downloadpage/pc",
+    "open_url": "https://www.douyin.com/downloadpage/pc",
+    "cmd": ""
+   },
+   "days": 24,
+   "share": 2.5,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.soda.music",
+   "bundle_id": "com.soda.music",
+   "version": "4.0.0",
+   "size_kb": 773196,
+   "installed": "2026-12-26",
+   "name": "汽水音乐",
+   "category": "社交与娱乐",
+   "url": "https://www.qishui.com/download",
+   "note": "抖音音乐版，Mac 桌面客户端",
+   "desc": "",
+   "features": [],
+   "size": "755 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "dmg",
+    "url": "https://lf-luna-release.qishui.com/obj/luna-release/4.0.0/604844871/SodaMusic-v4.0.0-official-darwin_universal.dmg",
+    "open_url": "https://www.qishui.com/download",
+    "cmd": "curl -L \"https://lf-luna-release.qishui.com/obj/luna-release/4.0.0/604844871/SodaMusic-v4.0.0-official-darwin_universal.dmg\" -o /tmp/汽水音乐.dmg && open /tmp/汽水音乐.dmg"
+   },
+   "days": 2,
+   "share": 2.4,
+   "first_seen": "2026-12-26"
+  },
+  {
+   "id": "io.github.jackotom.hongguo-drama-mac",
+   "bundle_id": "io.github.jackotom.hongguo-drama-mac",
+   "version": "10.1.0",
+   "size_kb": 407392,
+   "installed": "2026-12-21",
+   "name": "红果短剧",
+   "category": "社交与娱乐",
+   "url": "https://github.com/jackotom/hongguo-drama/releases",
+   "note": "",
+   "desc": "短剧搜索、播放与追剧",
+   "features": [
+    "三来源聚合搜索",
+    "在线播放与剧集下载",
+    "追剧进度记录（开源第三方）"
+   ],
+   "size": "398 MB",
+   "repo": "jackotom/hongguo-drama",
+   "source_kind": "GitHub",
+   "install": {
+    "mode": "dmg",
+    "url": "https://github.com/jackotom/hongguo-drama/releases/download/v10.5.6/Hongguo-10.5.6-mac-arm64.dmg",
+    "open_url": "https://github.com/jackotom/hongguo-drama/releases",
+    "tag": "v10.5.6",
+    "cmd": "curl -L \"https://github.com/jackotom/hongguo-drama/releases/download/v10.5.6/Hongguo-10.5.6-mac-arm64.dmg\" -o /tmp/红果短剧.dmg && open /tmp/红果短剧.dmg"
+   },
+   "days": 7,
+   "share": 1.3,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "org.wireshark.Wireshark",
+   "bundle_id": "org.wireshark.Wireshark",
+   "version": "5.0.0",
+   "size_kb": 462092,
+   "installed": "2026-12-13",
+   "name": "Wireshark",
+   "category": "系统工具",
+   "url": "https://www.wireshark.org/download.html",
+   "note": "抓包需授权 BPF 权限；已在 2026-12-28 从本机卸载",
+   "desc": "底层网络协议抓包分析",
+   "features": [
+    "抓 TCP / UDP / DNS / TLS 全量数据包",
+    "着色规则与协议解析",
+    "导出 pcap 供深入分析"
+   ],
+   "size": "451 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "dmg",
+    "url": "https://2.na.dl.wireshark.org/osx/Wireshark%204.6.10.dmg",
+    "open_url": "https://www.wireshark.org/download.html",
+    "cmd": "curl -L \"https://2.na.dl.wireshark.org/osx/Wireshark%204.6.10.dmg\" -o /tmp/Wireshark.dmg && open /tmp/Wireshark.dmg"
+   },
+   "days": 13,
+   "share": 1.4,
+   "first_seen": "2026-12-13",
+   "uninstalled": true,
+   "uninstalled_date": "2026-12-28"
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-12-13",
+   "name": "DataTool",
+   "version": "3.0.3",
+   "size": "255 MB",
+   "source": "官方网站",
+   "url": "https://www.datatool.vip/"
+  },
+  {
+   "date": "2026-12-13",
+   "name": "closeAll",
+   "version": "1.1.0",
+   "size": "1 MB",
+   "source": "官方网站",
+   "url": ""
+  },
+  {
+   "date": "2026-12-13",
+   "name": "WhatsApp",
+   "version": "26.49.22",
+   "size": "912 MB",
+   "source": "官方网站",
+   "url": "https://www.whatsapp.com/download"
+  },
+  {
+   "date": "2026-12-13",
+   "name": "MiHome",
+   "version": "",
+   "size": "597 MB",
+   "source": "官方网站",
+   "url": ""
+  },
+  {
+   "date": "2026-12-13",
+   "name": "Proxyman",
+   "version": "26.7.0",
+   "size": "144 MB",
+   "source": "官方网站",
+   "url": "https://proxyman.io/"
+  },
+  {
+   "date": "2026-12-13",
+   "name": "Wireshark",
+   "version": "4.6.10",
+   "size": "431 MB",
+   "source": "官方网站",
+   "url": "https://www.wireshark.org/download.html"
+  },
+  {
+   "date": "2026-12-13",
+   "name": "Tailscale",
+   "version": "1.106.5",
+   "size": "77 MB",
+   "source": "官方网站",
+   "url": "https://tailscale.com/download/mac"
+  },
+  {
+   "date": "2026-12-13",
+   "name": "Shadowrocket",
+   "version": "2.2.93",
+   "size": "38 MB",
+   "source": "App Store",
+   "url": "https://apps.apple.com/sg/app/id932747118"
+  },
+  {
+   "date": "2026-12-13",
+   "name": "Cloudflare WARP",
+   "version": "2026.9.3927.0",
+   "size": "503 MB",
+   "source": "官方网站",
+   "url": "https://1.1.1.1/download"
+  },
+  {
+   "date": "2026-12-17",
+   "name": "Thunder",
+   "version": "5.80.9",
+   "size": "369 MB",
+   "source": "官方网站",
+   "url": ""
+  },
+  {
+   "date": "2026-12-19",
+   "name": "ScriptMac",
+   "version": "1.0",
+   "size": "3 MB",
+   "source": "官方网站",
+   "url": "待确认"
+  },
+  {
+   "date": "2026-12-19",
+   "name": "Steam",
+   "version": "6.1",
+   "size": "11 MB",
+   "source": "官方网站",
+   "url": "https://store.steampowered.com/about/"
+  },
+  {
+   "date": "2026-12-19",
+   "name": "WallpaperMachine",
+   "version": "1.22.0",
+   "size": "132 MB",
+   "source": "官方网站",
+   "url": "https://github.com/MMFoundation/WallpaperMachine/releases/latest"
+  },
+  {
+   "date": "2026-12-20",
+   "name": "iloader",
+   "version": "2.4.5",
+   "size": "54 MB",
+   "source": "官方网站",
+   "url": "https://github.com/nab138/iloader/releases/latest"
+  },
+  {
+   "date": "2026-12-23",
+   "name": "Google Docs",
+   "version": "135.0",
+   "size": "0 MB",
+   "source": "官方网站",
+   "url": "https://workspace.google.com/products/docs/"
+  },
+  {
+   "date": "2026-12-23",
+   "name": "Google Drive",
+   "version": "135.0",
+   "size": "343 MB",
+   "source": "官方网站",
+   "url": "https://www.google.com/drive/download/"
+  },
+  {
+   "date": "2026-12-23",
+   "name": "Google Sheets",
+   "version": "135.0",
+   "size": "0 MB",
+   "source": "官方网站",
+   "url": "https://workspace.google.com/products/sheets/"
+  },
+  {
+   "date": "2026-12-23",
+   "name": "Google Slides",
+   "version": "135.0",
+   "size": "0 MB",
+   "source": "官方网站",
+   "url": "https://workspace.google.com/products/slides/"
+  },
+  {
+   "date": "2026-12-26",
+   "name": "汽水音乐",
+   "version": "4.0.0",
+   "size": "755 MB",
+   "source": "官方网站",
+   "url": "https://www.qishui.com/download"
+  },
+  {
+   "date": "2026-12-28",
+   "name": "Lyrimuse",
+   "version": "1.16.0",
+   "size": "103 MB",
+   "source": "官方网站",
+   "url": ""
+  }
+ ],
+ "removed": [
+  {
+   "date": "2026-12-13",
+   "name": "CloseAll",
+   "version": "1.0.0"
+  }
+ ],
+ "install_cache": {
+  "Mak5er/AirCard": {
+   "checked": "2026-12-28",
+   "asset": "https://github.com/Mak5er/AirCard/releases/download/v1.2.6/AirCard.dmg",
+   "tag": "v1.2.6",
+   "name": "AirCard.dmg"
+  },
+  "Alhamou/closeAll": {
+   "checked": "2026-12-28",
+   "asset": "https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip",
+   "tag": "v1.1.0",
+   "name": "closeAll-1.1.0-macos.zip"
+  },
+  "ronitsingh10/FineTune": {
+   "checked": "2026-12-28",
+   "asset": "https://github.com/ronitsingh10/FineTune/releases/download/v1.9.0/FineTune.dmg",
+   "tag": "v1.9.0",
+   "name": "FineTune.dmg"
+  },
+  "XiaoYouChR/Ghost-Downloader-3": {
+   "checked": "2026-12-28",
+   "asset": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.7.3/Ghost-Downloader-v4.7.3-macOS-arm64.dmg",
+   "tag": "v4.7.3",
+   "name": "Ghost-Downloader-v4.7.3-macOS-arm64.dmg"
+  },
+  "p0deje/Maccy": {
+   "checked": "2026-12-28",
+   "asset": "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip",
+   "tag": "2.8.0",
+   "name": "Maccy.app.zip"
+  },
+  "zeyu-snowtale/SnowTale": {
+   "checked": "2026-12-28",
+   "asset": "https://github.com/zeyu-snowtale/SnowTale/releases/download/v1.0.3/SnowTale.dmg",
+   "tag": "v1.0.3",
+   "name": "SnowTale.dmg"
+  },
+  "exelban/stats": {
+   "checked": "2026-12-28",
+   "asset": "https://github.com/exelban/stats/releases/download/v3.1.6/Stats.dmg",
+   "tag": "v3.1.6",
+   "name": "Stats.dmg"
+  },
+  "jackotom/hongguo-drama": {
+   "checked": "2026-12-28",
+   "asset": "https://github.com/jackotom/hongguo-drama/releases/download/v10.5.6/Hongguo-10.5.6-mac-arm64.dmg",
+   "tag": "v10.5.6",
+   "name": "Hongguo-10.5.6-mac-arm64.dmg"
+  },
+  "thaw-app/Thaw": {
+   "checked": "2026-12-28",
+   "asset": "https://github.com/thaw-app/Thaw/releases/download/punkto-0.2.0/Punkto.dmg",
+   "tag": "punkto-0.2.0",
+   "name": "Punkto.dmg"
+  }
+ },
+ "downloads": [
+  {
+   "name": "SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso",
+   "file": "SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso",
+   "size": null,
+   "note": "注：这个激活文件是官方出品的，原版需要 VLSC 付费订阅用户才能下载，但是它已经流出到市场了，某鱼上的付费安装几乎也都是这个原理。而且微软出于优先占有市场的考量，并没有对流出的激活文件进行严格限制，相反它乐见其成，所以不用担心激活器的安全问题。",
+   "cmd": "curl -fsSL -o \"SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso\" \"https://apps.0515364.xyz/dl/SW_DVD5_Office_Mac_Serializer_2024_MLF_X23-81811.iso\"",
+   "category": "Office 激活与清理工具",
+   "hidden": false
+  },
+  {
+   "name": "Microsoft_Office_Reset_2.0.0 office清理工具.pkg",
+   "file": "Microsoft_Office_Reset_2.0.0-office-reset.pkg",
+   "size": null,
+   "note": "如果激活失败，可以下载这个清理工具。清除一下之前安装的残留授权，然后重新打开一下就好了。",
+   "cmd": "curl -fsSL -o \"Microsoft_Office_Reset_2.0.0 office清理工具.pkg\" \"https://apps.0515364.xyz/dl/Microsoft_Office_Reset_2.0.0-office-reset.pkg\"",
+   "category": "Office 激活与清理工具",
+   "hidden": false
+  }
+ ]
 }
