@@ -37,7 +37,14 @@ h2{font-size:17px;margin:28px 0 12px}
 .panel button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;cursor:pointer}
 .hidden{display:none}
 #ptr{position:fixed;top:0;left:0;right:0;text-align:center;font-size:13px;color:var(--muted);padding:8px;transform:translateY(-100%);transition:transform .2s;z-index:99}
-@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}h1{font-size:22px}}
+.announce{margin-top:16px;background:var(--accent);color:#fff;border-radius:999px;padding:9px 14px;overflow:hidden;display:flex;align-items:center;gap:8px;font-size:14px}
+.announce .track{overflow:hidden;flex:1;white-space:nowrap}
+.announce .scroll{display:inline-block;padding-left:100%;animation:marquee 18s linear infinite;white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-100%)}}
+.today{margin-top:16px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center}
+.today .date{font-weight:700;white-space:nowrap}.today .quote{color:var(--muted);font-size:14px;line-height:1.5}
+.search{margin-top:16px;width:100%;padding:12px 16px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);font-size:15px}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}h1{font-size:22px}.today{flex-direction:column;align-items:flex-start;gap:4px}}
 </style>
 </head>
 <body>
@@ -49,6 +56,9 @@ h2{font-size:17px;margin:28px 0 12px}
     <button class="theme" id="loginBtn">登录</button><button class="theme" id="themeBtn">自动</button>
   </div>
 
+  <div class="announce hidden" id="announce"><i class="fa-solid fa-bullhorn"></i><div class="track"><span class="scroll" id="announceText"></span></div></div>
+  <div class="today"><div class="date" id="todayDate"></div><div class="quote" id="dailyQuote"></div></div>
+  <input class="search" id="search" type="search" placeholder="搜索工具…">
   <div id="sites"><h2>加载中…</h2></div>
   <div class="panel hidden" id="adminPanel">
     <div style="font-weight:700;margin-bottom:6px">添加网址</div>
@@ -59,11 +69,14 @@ h2{font-size:17px;margin:28px 0 12px}
     <div style="color:var(--muted);font-size:13px">图标（可空，不传自动获取网站 logo）</div>
     <input id="fIcon" type="file" accept="image/*">
     <button id="addBtn">添加</button> <span id="msg" style="color:var(--muted);font-size:13px"></span>
+    <div style="font-weight:700;margin:18px 0 6px">滚动公告</div>
+    <input id="fAnnounce" placeholder="公告内容（留空不显示）" maxlength="300">
+    <button id="announceBtn">保存公告</button> <span id="announceMsg" style="color:var(--muted);font-size:13px"></span>
   </div>
 
   <div class="foot">
-    <a href="https://old.0515364.xyz">旧版主页</a> · <a href="https://github.com/bb1026/web">GitHub</a><br>
-    0515364.xyz
+    <i class="fa-solid fa-house"></i> 0515364.xyz · 小工具合集<br>
+    点开就能用 · <span id="siteCount"></span>
   </div>
 </div>
 <script>
@@ -98,11 +111,17 @@ h2{font-size:17px;margin:28px 0 12px}
     pulling=false;
   });
 
-  var isAdmin=false,iconData="";
+  var quotes=["日子慢慢过，工具顺手用。","把小事做好，就是大事。","今天也要开开心心。","慢慢来，比较快。","生活有仪式感，快乐自己安排。","新的一天，新的开始。","保持热爱，奔赴山海。"];
+  var now=new Date(),week=["日","一","二","三","四","五","六"][now.getDay()];
+  document.getElementById('todayDate').textContent=(now.getMonth()+1)+"月"+now.getDate()+"日 · 星期"+week;
+  var dayNum=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
+  document.getElementById('dailyQuote').textContent="「"+quotes[dayNum%quotes.length]+"」";
+  var isAdmin=false,iconData="",allSites=[];
   function esc(x){return String(x||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function render(list){
     var cats=[],by={};
     list.forEach(function(s){if(!by[s.cat]){by[s.cat]=[];cats.push(s.cat);}by[s.cat].push(s);});
+    if(!list.length){document.getElementById('sites').innerHTML='<h2>没找到，换个词试试</h2>';return;}
     document.getElementById('sites').innerHTML=cats.map(function(cat){
       return '<h2>'+esc(cat)+'</h2><div class="grid">'+by[cat].map(function(s){
         var ic=s.icon?'<img class="ic" src="'+s.icon+'" alt="">':'<div class="ic" style="background:'+esc(s.color||"#7c3aed")+'"><i class="fa-solid '+esc(s.fa||"fa-globe")+'"></i></div>';
@@ -122,7 +141,30 @@ h2{font-size:17px;margin:28px 0 12px}
       };
     });
   }
-  function load(){fetch('/home-api/sites').then(function(r){return r.json();}).then(function(d){render(d.sites||[]);});}
+  function showAnnounce(t){
+    var box=document.getElementById('announce');
+    if(t){document.getElementById('announceText').textContent=t;box.classList.remove('hidden');}
+    else box.classList.add('hidden');
+    var inp=document.getElementById('fAnnounce');if(inp&&document.activeElement!==inp)inp.value=t||"";
+  }
+  function load(){fetch('/home-api/sites').then(function(r){return r.json();}).then(function(d){
+    allSites=d.sites||[];showAnnounce(d.announcement||"");
+    document.getElementById('siteCount').textContent="共 "+allSites.filter(function(s){return !s.hidden;}).length+" 个工具";
+    render(allSites);
+  });}
+  document.getElementById('search').addEventListener('input',function(e){
+    var q=e.target.value.trim().toLowerCase();
+    render(q?allSites.filter(function(s){return (s.name+" "+s.desc+" "+s.cat).toLowerCase().indexOf(q)>=0;}):allSites);
+  });
+  document.getElementById('announceBtn').onclick=function(){
+    var msg=document.getElementById('announceMsg');msg.textContent='保存中…';
+    fetch('/home-api/announcement',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({text:document.getElementById('fAnnounce').value})})
+      .then(function(r){return r.json();}).then(function(d){
+        msg.textContent=d.ok?(d.announcement?'已保存':'已清空，不显示'):(d.error||'失败');
+        if(d.ok)showAnnounce(d.announcement||"");
+      });
+  };
   fetch('/home-api/me').then(function(r){return r.json();}).then(function(d){
     var btn=document.getElementById('loginBtn');
     if(d.user){isAdmin=true;btn.textContent='退出';document.getElementById('adminPanel').classList.remove('hidden');
