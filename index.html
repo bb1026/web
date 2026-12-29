@@ -113,7 +113,7 @@ h2{font-size:17px;margin:28px 0 12px}
     document.querySelectorAll('[data-del]').forEach(function(b){
       b.onclick=function(e){e.preventDefault();e.stopPropagation();
         if(!confirm('删除这个网址？'))return;
-        fetch('/home-api/sites/'+b.dataset.del,{method:'DELETE'}).then(load);
+        fetch('/home-api/sites/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:b.dataset.del})}).then(load);
       };
     });
   }
