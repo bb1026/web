@@ -194,7 +194,7 @@ h2{font-size:17px;margin:28px 0 12px}
     }
     sel.value=s.cat||"工具";
     document.getElementById('eIcon').value="";
-    document.querySelector('input[name=eIconMode][value=keep]').checked=true;
+    document.querySelector('input[name=eIconMode][value='+(s.iconMode==='auto'?'auto':'keep')+']').checked=true;
     document.getElementById('eErr').textContent="";
     var faCls=(s.fa==="fa-apple"?"fa-brands ":"fa-solid ")+esc(s.fa||"fa-globe");
     document.getElementById('eIconPreview').innerHTML=s.icon?'<img src="'+s.icon+'" alt="">':'<div class="ic" style="background:'+esc(s.color||"#7c3aed")+'"><i class="'+faCls+'"></i></div>';
@@ -205,6 +205,9 @@ h2{font-size:17px;margin:28px 0 12px}
     document.getElementById('editMask').classList.add('hidden');
     document.body.style.overflow='';
   }
+  document.querySelectorAll('input[name=eIconMode]').forEach(function(r){
+    r.onchange=function(){editIconData="";document.getElementById('eIcon').value="";};
+  });
   document.getElementById('eCancel').onclick=closeEdit;
   document.getElementById('editMask').addEventListener('click',function(e){if(e.target===this)closeEdit();});
   addEventListener('keydown',function(e){if(e.key==='Escape')closeEdit();});
