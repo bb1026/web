@@ -31,7 +31,7 @@ h2{font-size:17px;margin:28px 0 12px}
 .foot{color:var(--muted);font-size:13px;text-align:center;margin-top:36px;line-height:1.8}
 .foot a{color:var(--accent);text-decoration:none}
 .card{position:relative}.card img.ic{object-fit:cover;background:var(--card)}
-.card.hiddenSite{opacity:.45}.hideBtn{position:absolute;top:42px;right:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:999px;height:28px;padding:0 10px;cursor:pointer;font-size:12px;white-space:nowrap}.editBtn{position:absolute;top:8px;right:42px;border:1px solid var(--border);background:var(--card);border-radius:999px;width:28px;height:28px;cursor:pointer;font-size:13px;line-height:1;padding:0}.del{position:absolute;top:8px;right:8px;border:1px solid var(--border);background:var(--card);color:#dc2626;border-radius:999px;width:28px;height:28px;cursor:pointer}
+.card.hiddenSite{opacity:.45}.hideBtn{position:absolute;top:42px;right:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:999px;height:28px;padding:0 10px;cursor:pointer;font-size:12px;white-space:nowrap}.editBtn{position:absolute;top:8px;right:42px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;width:28px;height:28px;cursor:pointer;font-size:13px;line-height:1;padding:0}.del{position:absolute;top:8px;right:8px;border:1px solid var(--border);background:var(--card);color:#dc2626;border-radius:999px;width:28px;height:28px;cursor:pointer}
 .modalMask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:flex;align-items:flex-end;justify-content:center}
 .modalMask.hidden{display:none}
 .modal{background:var(--card);color:var(--text);width:100%;max-width:520px;max-height:92dvh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
@@ -163,7 +163,7 @@ h2{font-size:17px;margin:28px 0 12px}
         var faCls=(s.fa==="fa-apple"?"fa-brands ":"fa-solid ")+esc(s.fa||"fa-globe");
         var ic=s.icon?'<img class="ic" src="'+s.icon+'" alt="">':'<div class="ic" style="background:'+esc(s.color||"#7c3aed")+'"><i class="'+faCls+'"></i></div>';
         return '<a class="card'+(s.hidden?' hiddenSite':'')+'" href="'+esc(s.url)+'">'+ic+'<div class="name">'+esc(s.name)+'</div><div class="desc">'+esc(s.desc)+'</div>'+
-          (isAdmin?'<button class="hideBtn" data-hide="'+esc(s.id)+'" data-hidden="'+(s.hidden?1:0)+'">'+(s.hidden?'取消隐藏':'隐藏')+'</button><button class="editBtn" data-edit="'+esc(s.id)+'" title="编辑" aria-label="编辑">🖊️</button><button class="del" data-del="'+esc(s.id)+'" title="删除">×</button>':'')+'</a>';
+          (isAdmin?'<button class="hideBtn" data-hide="'+esc(s.id)+'" data-hidden="'+(s.hidden?1:0)+'">'+(s.hidden?'取消隐藏':'隐藏')+'</button><button class="editBtn" data-edit="'+esc(s.id)+'" title="编辑" aria-label="编辑"><i class="fa-solid fa-pen"></i></button><button class="del" data-del="'+esc(s.id)+'" title="删除">×</button>':'')+'</a>';
       }).join('')+'</div>';
     }).join('');
     document.querySelectorAll('[data-hide]').forEach(function(b){
