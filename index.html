@@ -31,7 +31,23 @@ h2{font-size:17px;margin:28px 0 12px}
 .foot{color:var(--muted);font-size:13px;text-align:center;margin-top:36px;line-height:1.8}
 .foot a{color:var(--accent);text-decoration:none}
 .card{position:relative}.card img.ic{object-fit:cover;background:var(--card)}
-.card.hiddenSite{opacity:.45}.hideBtn{position:absolute;top:8px;right:42px;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:999px;height:28px;padding:0 10px;cursor:pointer;font-size:12px}.del{position:absolute;top:8px;right:8px;border:1px solid var(--border);background:var(--card);color:#dc2626;border-radius:999px;width:28px;height:28px;cursor:pointer}
+.card.hiddenSite{opacity:.45}.hideBtn{position:absolute;top:8px;right:76px;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:999px;height:28px;padding:0 10px;cursor:pointer;font-size:12px;white-space:nowrap}.editBtn{position:absolute;top:8px;right:42px;border:1px solid var(--border);background:var(--card);border-radius:999px;width:28px;height:28px;cursor:pointer;font-size:13px;line-height:1;padding:0}.del{position:absolute;top:8px;right:8px;border:1px solid var(--border);background:var(--card);color:#dc2626;border-radius:999px;width:28px;height:28px;cursor:pointer}
+.modalMask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.modalMask.hidden{display:none}
+.modal{background:var(--card);color:var(--text);width:100%;max-width:520px;max-height:92dvh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:560px){.modalMask{align-items:center}.modal{border-radius:18px}}
+.modal h3{margin:0 0 10px;font-size:17px}
+.modal label{display:block;color:var(--muted);font-size:13px;margin-top:10px}
+.modal input[type=text],.modal input[type=url],.modal select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin-top:5px;font-size:15px}
+.modal .iconRow{display:flex;align-items:center;gap:12px;margin-top:8px}
+.modal .iconRow img,.modal .iconRow .ic{width:44px;height:44px;border-radius:12px;object-fit:cover;margin:0}
+.modal .radio{display:flex;gap:16px;margin-top:8px;font-size:14px}
+.modal .radio label{display:flex;align-items:center;gap:5px;margin:0;color:var(--text)}
+.modal .btns{display:flex;gap:10px;margin-top:18px}
+.modal .btns button{flex:1;border-radius:10px;padding:12px;font-size:15px;cursor:pointer}
+.modal .cancel{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.modal .save{background:var(--accent);color:#fff;border:0}
+.modal .err{color:#dc2626;font-size:13px;margin-top:10px;min-height:18px}
 .panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:20px}
 .panel input,.panel select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin:6px 0;font-size:15px}
 .panel button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;cursor:pointer}
@@ -74,6 +90,24 @@ h2{font-size:17px;margin:28px 0 12px}
     <div style="font-weight:700;margin:18px 0 6px">滚动公告</div>
     <input id="fAnnounce" placeholder="公告内容（留空不显示）" maxlength="300">
     <button id="announceBtn">保存公告</button> <span id="announceMsg" style="color:var(--muted);font-size:13px"></span>
+  </div>
+
+  <div class="modalMask hidden" id="editMask" data-norefresh>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="编辑网址">
+      <h3>编辑网址</h3>
+      <label>名称<input type="text" id="eName" maxlength="40"></label>
+      <label>网址<input type="url" id="eUrl" placeholder="https://…"></label>
+      <label>介绍<input type="text" id="eDesc" maxlength="80" placeholder="可空"></label>
+      <label>分类<select id="eCat"><option>出行</option><option>娱乐</option><option>工具</option></select></label>
+      <label>图标</label>
+      <div class="iconRow"><span id="eIconPreview"></span><input id="eIcon" type="file" accept="image/*"></div>
+      <div class="radio">
+        <label><input type="radio" name="eIconMode" value="keep" checked>保留原图标</label>
+        <label><input type="radio" name="eIconMode" value="auto">自动获取 logo</label>
+      </div>
+      <div class="err" id="eErr"></div>
+      <div class="btns"><button class="cancel" id="eCancel">取消</button><button class="save" id="eSave">保存</button></div>
+    </div>
   </div>
 
   <div class="foot">
@@ -126,9 +160,10 @@ h2{font-size:17px;margin:28px 0 12px}
     if(!list.length){document.getElementById('sites').innerHTML='<h2>没找到，换个词试试</h2>';return;}
     document.getElementById('sites').innerHTML=cats.map(function(cat){
       return '<h2>'+esc(cat)+'</h2><div class="grid">'+by[cat].map(function(s){
-        var ic=s.icon?'<img class="ic" src="'+s.icon+'" alt="">':'<div class="ic" style="background:'+esc(s.color||"#7c3aed")+'"><i class="fa-solid '+esc(s.fa||"fa-globe")+'"></i></div>';
+        var faCls=(s.fa==="fa-apple"?"fa-brands ":"fa-solid ")+esc(s.fa||"fa-globe");
+        var ic=s.icon?'<img class="ic" src="'+s.icon+'" alt="">':'<div class="ic" style="background:'+esc(s.color||"#7c3aed")+'"><i class="'+faCls+'"></i></div>';
         return '<a class="card'+(s.hidden?' hiddenSite':'')+'" href="'+esc(s.url)+'">'+ic+'<div class="name">'+esc(s.name)+'</div><div class="desc">'+esc(s.desc)+'</div>'+
-          (isAdmin?'<button class="hideBtn" data-hide="'+esc(s.id)+'" data-hidden="'+(s.hidden?1:0)+'">'+(s.hidden?'取消隐藏':'隐藏')+'</button><button class="del" data-del="'+esc(s.id)+'" title="删除">×</button>':'')+'</a>';
+          (isAdmin?'<button class="hideBtn" data-hide="'+esc(s.id)+'" data-hidden="'+(s.hidden?1:0)+'">'+(s.hidden?'取消隐藏':'隐藏')+'</button><button class="editBtn" data-edit="'+esc(s.id)+'" title="编辑" aria-label="编辑">🖊️</button><button class="del" data-del="'+esc(s.id)+'" title="删除">×</button>':'')+'</a>';
       }).join('')+'</div>';
     }).join('');
     document.querySelectorAll('[data-hide]').forEach(function(b){
@@ -142,7 +177,60 @@ h2{font-size:17px;margin:28px 0 12px}
         fetch('/home-api/remove',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:b.dataset.del})}).then(load);
       };
     });
+    document.querySelectorAll('[data-edit]').forEach(function(b){
+      b.onclick=function(e){e.preventDefault();e.stopPropagation();openEdit(b.dataset.edit);};
+    });
   }
+  var editId="",editIconData="";
+  function openEdit(id){
+    var s=allSites.filter(function(x){return x.id===id;})[0];if(!s)return;
+    editId=id;editIconData="";
+    document.getElementById('eName').value=s.name||"";
+    document.getElementById('eUrl').value=s.url||"";
+    document.getElementById('eDesc').value=s.desc||"";
+    var sel=document.getElementById('eCat');
+    if(!Array.prototype.some.call(sel.options,function(o){return o.value===s.cat;})){
+      var o=document.createElement('option');o.textContent=s.cat;sel.appendChild(o);
+    }
+    sel.value=s.cat||"工具";
+    document.getElementById('eIcon').value="";
+    document.querySelector('input[name=eIconMode][value=keep]').checked=true;
+    document.getElementById('eErr').textContent="";
+    var faCls=(s.fa==="fa-apple"?"fa-brands ":"fa-solid ")+esc(s.fa||"fa-globe");
+    document.getElementById('eIconPreview').innerHTML=s.icon?'<img src="'+s.icon+'" alt="">':'<div class="ic" style="background:'+esc(s.color||"#7c3aed")+'"><i class="'+faCls+'"></i></div>';
+    document.getElementById('editMask').classList.remove('hidden');
+    document.body.style.overflow='hidden';
+  }
+  function closeEdit(){
+    document.getElementById('editMask').classList.add('hidden');
+    document.body.style.overflow='';
+  }
+  document.getElementById('eCancel').onclick=closeEdit;
+  document.getElementById('editMask').addEventListener('click',function(e){if(e.target===this)closeEdit();});
+  addEventListener('keydown',function(e){if(e.key==='Escape')closeEdit();});
+  document.getElementById('eIcon').onchange=function(e){
+    var f=e.target.files[0];if(!f)return;
+    var img=new Image();img.onload=function(){
+      var c=document.createElement('canvas');c.width=c.height=128;
+      c.getContext('2d').drawImage(img,0,0,128,128);
+      editIconData=c.toDataURL('image/png');
+      document.getElementById('eIconPreview').innerHTML='<img src="'+editIconData+'" alt="">';
+    };img.src=URL.createObjectURL(f);
+  };
+  document.getElementById('eSave').onclick=function(){
+    var btn=this,err=document.getElementById('eErr');
+    var name=document.getElementById('eName').value.trim(),url=document.getElementById('eUrl').value.trim();
+    if(!name||!url){err.textContent='名称和网址都要填';return;}
+    btn.disabled=true;btn.textContent='保存中…';err.textContent='';
+    fetch('/home-api/edit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
+      id:editId,name:name,url:url,desc:document.getElementById('eDesc').value,
+      cat:document.getElementById('eCat').value,icon:editIconData,
+      iconMode:document.querySelector('input[name=eIconMode]:checked').value
+    })}).then(function(r){return r.json();}).then(function(d){
+      btn.disabled=false;btn.textContent='保存';
+      if(d.ok){closeEdit();load();}else err.textContent=d.error||'保存失败';
+    }).catch(function(){btn.disabled=false;btn.textContent='保存';err.textContent='保存失败，请重试';});
+  };
   function showAnnounce(t){
     var box=document.getElementById('announce');
     t=(t||"").trim();
