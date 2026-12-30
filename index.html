@@ -46,6 +46,7 @@ h2{font-size:17px;margin:28px 0 12px}
 .today .date{font-weight:700;white-space:nowrap}.today .quote{color:var(--muted);font-size:14px;line-height:1.5}
 .search{margin-top:16px;width:100%;padding:12px 16px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);font-size:15px}
 @media(max-width:480px){.grid{grid-template-columns:1fr 1fr}h1{font-size:22px}.today{flex-direction:column;align-items:flex-start;gap:4px}}
+.appLoading{display:flex;flex-direction:column;align-items:center;gap:12px;padding:36px 16px;color:var(--muted);font-size:15px;white-space:nowrap}.appSpinner{width:38px;height:38px;border-radius:50%;border:4px solid var(--border);border-top-color:var(--accent);animation:appSpin .8s linear infinite}@keyframes appSpin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -60,7 +61,7 @@ h2{font-size:17px;margin:28px 0 12px}
   <div class="announce hidden" id="announce"><i class="fa-solid fa-bullhorn"></i><div class="track"><span class="scroll" id="announceText"></span></div></div>
   <div class="today"><div class="date" id="todayDate"></div><div class="quote" id="dailyQuote"></div></div>
   <input class="search" id="search" type="search" placeholder="搜索工具…">
-  <div id="sites"><h2>加载中…</h2></div>
+  <div id="sites"><div class="appLoading"><div class="appSpinner"></div><div>正在加载…</div></div></div>
   <div class="panel hidden" id="adminPanel">
     <div style="font-weight:700;margin-bottom:6px">添加网址</div>
     <input id="fName" placeholder="名称">
@@ -153,7 +154,7 @@ h2{font-size:17px;margin:28px 0 12px}
     allSites=d.sites||[];showAnnounce(d.announcement||"");
     document.getElementById('siteCount').textContent="共 "+allSites.filter(function(s){return !s.hidden;}).length+" 个工具";
     render(allSites);
-  });}
+  }).catch(function(){document.getElementById('sites').innerHTML='<h2>加载失败，请下拉刷新重试</h2>';});}
   document.getElementById('search').addEventListener('input',function(e){
     var q=e.target.value.trim().toLowerCase();
     render(q?allSites.filter(function(s){return (s.name+" "+s.desc+" "+s.cat).toLowerCase().indexOf(q)>=0;}):allSites);
