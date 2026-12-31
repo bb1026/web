@@ -2,7 +2,6 @@ const API_URL = 'https://message.0515364.xyz';
 
 let currentPage = 1;
 let limitPerPage = 10;
-let adminPassword = '';
 let captchaCode = '';
 let isAdmin = false;
 
@@ -142,12 +141,12 @@ async function submitReply(key) {
 
   await fetch(API_URL, {
     method: 'PATCH',
+    credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       key,
       name: '管理员',
-      message,
-      password: adminPassword
+      message
     })
   });
 
@@ -160,8 +159,9 @@ async function deleteMessage(key) {
 
   await fetch(API_URL, {
     method: 'DELETE',
+    credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ password: adminPassword, key })
+    body: JSON.stringify({ key })
   });
 
   loadMessages();
@@ -172,11 +172,11 @@ async function deleteReply(key, index) {
 
   await fetch(API_URL, {
     method: 'PATCH',
+    credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       key,
-      delete_reply: index,
-      password: adminPassword
+      delete_reply: index
     })
   });
 
@@ -200,11 +200,11 @@ async function saveReply(key, index) {
 
   await fetch(API_URL, {
     method: 'PATCH',
+    credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       key,
-      update_reply: { index, message: newContent },
-      password: adminPassword
+      update_reply: { index, message: newContent }
     })
   });
 
@@ -212,35 +212,29 @@ async function saveReply(key, index) {
 }
 
 function showAdminLogin() {
-  const entry = document.getElementById('adminEntry');
-  entry.innerHTML = `
-    <input type="password" id="adminPassword" placeholder="管理员密码">
-    <button onclick="adminLogin()">登录</button>
-  `;
+  location.href = API_URL + '/__sso/login';
 }
 
-function logoutAdmin() {
-  adminPassword = '';
+async function logoutAdmin() {
+  await fetch(API_URL + '/__sso/logout', { method: 'POST', credentials: 'include' });
   isAdmin = false;
-  const entry = document.getElementById('adminEntry');
-  entry.innerHTML = `<button onclick="showAdminLogin()">管理员入口</button>`;
+  document.getElementById('adminEntry').innerHTML = `<button onclick="showAdminLogin()">管理员入口</button>`;
   loadMessages();
 }
 
-async function adminLogin() {
-  adminPassword = document.getElementById('adminPassword').value;
-  if (!adminPassword) {
-    alert('请输入密码');
-    return;
+async function checkAdmin() {
+  try {
+    const r = await fetch(API_URL + '/__sso/me', { credentials: 'include' });
+    const d = await r.json();
+    isAdmin = !!d.admin;
+  } catch { isAdmin = false; }
+  if (isAdmin) {
+    document.getElementById('adminEntry').innerHTML = `<button onclick="logoutAdmin()">退出管理</button>`;
+    loadMessages();
   }
-
-  isAdmin = true;
-  const entry = document.getElementById('adminEntry');
-  entry.innerHTML = `<button onclick="logoutAdmin()">退出管理</button>`;
-
-  loadMessages();
 }
 
 initName();
 generateCaptcha();
 loadMessages();
+checkAdmin();
