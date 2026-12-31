@@ -47,6 +47,9 @@ h2{font-size:17px;margin:28px 0 12px}
 .modal .btns button{flex:1;border-radius:10px;padding:12px;font-size:15px;cursor:pointer}
 .modal .cancel{background:var(--bg);color:var(--text);border:1px solid var(--border)}
 .modal .save{background:var(--accent);color:#fff;border:0}
+.modal .danger{background:#dc2626;color:#fff;border:0}
+.catRow{display:flex;gap:8px;align-items:center}.catRow input{flex:1}.catRow button{white-space:nowrap}
+.catChips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.catChips span{border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--muted);white-space:nowrap}
 .modal .err{color:#dc2626;font-size:13px;margin-top:10px;min-height:18px}
 .panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:20px}
 .panel input,.panel select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin:6px 0;font-size:15px}
@@ -83,10 +86,15 @@ h2{font-size:17px;margin:28px 0 12px}
     <input id="fName" placeholder="名称">
     <input id="fUrl" placeholder="网址 https://…">
     <input id="fDesc" placeholder="介绍（可空）">
-    <select id="fCat"><option>出行</option><option>娱乐</option><option selected>工具</option></select>
+    <select id="fCat"></select>
+    <input id="fCatNew" class="hidden" placeholder="新分类名称" maxlength="20">
     <div style="color:var(--muted);font-size:13px">图标（可空，不传自动获取网站 logo）</div>
     <input id="fIcon" type="file" accept="image/*">
     <button id="addBtn">添加</button> <span id="msg" style="color:var(--muted);font-size:13px"></span>
+    <div style="font-weight:700;margin:18px 0 6px">分类管理</div>
+    <div class="catChips" id="catChips"></div>
+    <div class="catRow"><input id="newCatName" placeholder="新分类名称" maxlength="20"><button id="addCatBtn">新增分类</button></div>
+    <span id="catMsg" style="color:var(--muted);font-size:13px"></span>
     <div style="font-weight:700;margin:18px 0 6px">滚动公告</div>
     <input id="fAnnounce" placeholder="公告内容（留空不显示）" maxlength="300">
     <button id="announceBtn">保存公告</button> <span id="announceMsg" style="color:var(--muted);font-size:13px"></span>
@@ -98,7 +106,8 @@ h2{font-size:17px;margin:28px 0 12px}
       <label>名称<input type="text" id="eName" maxlength="40"></label>
       <label>网址<input type="url" id="eUrl" placeholder="https://…"></label>
       <label>介绍<input type="text" id="eDesc" maxlength="80" placeholder="可空"></label>
-      <label>分类<select id="eCat"><option>出行</option><option>娱乐</option><option>工具</option></select></label>
+      <label>分类<select id="eCat"></select></label>
+      <label class="hidden" id="eCatNewWrap">新分类名称<input type="text" id="eCatNew" maxlength="20" placeholder="输入新分类"></label>
       <label>图标</label>
       <div class="iconRow"><span id="eIconPreview"></span><input id="eIcon" type="file" accept="image/*"></div>
       <div class="radio">
@@ -107,6 +116,15 @@ h2{font-size:17px;margin:28px 0 12px}
       </div>
       <div class="err" id="eErr"></div>
       <div class="btns"><button class="cancel" id="eCancel">取消</button><button class="save" id="eSave">保存</button></div>
+    </div>
+  </div>
+
+  <div class="modalMask hidden" id="delMask" data-norefresh>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="删除网址">
+      <h3>删除这个网址？</h3>
+      <div id="delName" style="color:var(--muted);font-size:14px;line-height:1.6"></div>
+      <div class="err" id="delErr"></div>
+      <div class="btns"><button class="cancel" id="delCancel">取消</button><button class="danger" id="delOk">删除</button></div>
     </div>
   </div>
 
@@ -152,8 +170,25 @@ h2{font-size:17px;margin:28px 0 12px}
   document.getElementById('todayDate').textContent=(now.getMonth()+1)+"月"+now.getDate()+"日 · 星期"+week;
   var dayNum=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
   document.getElementById('dailyQuote').textContent="「"+quotes[dayNum%quotes.length]+"」";
-  var isAdmin=false,iconData="",allSites=[];
+  var isAdmin=false,iconData="",allSites=[],allCats=['出行','娱乐','工具'];
   function esc(x){return String(x||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function fillCatSelect(sel,selected){
+    var cur=selected||sel.value||'工具';
+    sel.innerHTML='';
+    allCats.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
+    var n=document.createElement('option');n.value='__new__';n.textContent='+ 新增分类';sel.appendChild(n);
+    sel.value=allCats.indexOf(cur)>=0?cur:'工具';
+  }
+  function refreshCats(){
+    fillCatSelect(document.getElementById('fCat'));
+    fillCatSelect(document.getElementById('eCat'));
+    document.getElementById('catChips').innerHTML=allCats.map(function(c){return '<span>'+esc(c)+'</span>';}).join('');
+  }
+  function catValue(selId,inputId){
+    var sel=document.getElementById(selId);
+    if(sel.value==='__new__')return document.getElementById(inputId).value.trim();
+    return sel.value;
+  }
   function render(list){
     var cats=[],by={};
     list.forEach(function(s){if(!by[s.cat]){by[s.cat]=[];cats.push(s.cat);}by[s.cat].push(s);});
@@ -172,15 +207,55 @@ h2{font-size:17px;margin:28px 0 12px}
       };
     });
     document.querySelectorAll('[data-del]').forEach(function(b){
-      b.onclick=function(e){e.preventDefault();e.stopPropagation();
-        if(!confirm('删除这个网址？'))return;
-        fetch('/home-api/remove',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:b.dataset.del})}).then(load);
-      };
+      b.onclick=function(e){e.preventDefault();e.stopPropagation();openDel(b.dataset.del);};
     });
     document.querySelectorAll('[data-edit]').forEach(function(b){
       b.onclick=function(e){e.preventDefault();e.stopPropagation();openEdit(b.dataset.edit);};
     });
   }
+  var delId="";
+  function openDel(id){
+    var s=allSites.filter(function(x){return x.id===id;})[0];if(!s)return;
+    delId=id;
+    document.getElementById('delName').textContent='「'+s.name+'」删掉后不能恢复。';
+    document.getElementById('delErr').textContent='';
+    document.getElementById('delMask').classList.remove('hidden');
+    document.body.style.overflow='hidden';
+  }
+  function closeDel(){
+    document.getElementById('delMask').classList.add('hidden');
+    document.body.style.overflow='';
+  }
+  document.getElementById('delCancel').onclick=closeDel;
+  document.getElementById('delMask').addEventListener('click',function(e){if(e.target===this)closeDel();});
+  document.getElementById('delOk').onclick=function(){
+    var btn=this,err=document.getElementById('delErr');
+    btn.disabled=true;btn.textContent='删除中…';err.textContent='';
+    fetch('/home-api/remove',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:delId})})
+      .then(function(r){return r.json();}).then(function(d){
+        btn.disabled=false;btn.textContent='删除';
+        if(d.ok){closeDel();load();}else err.textContent=d.error||'删除失败';
+      }).catch(function(){btn.disabled=false;btn.textContent='删除';err.textContent='删除失败，请重试';});
+  };
+  document.getElementById('fCat').onchange=function(){
+    document.getElementById('fCatNew').classList.toggle('hidden',this.value!=='__new__');
+    if(this.value==='__new__')document.getElementById('fCatNew').focus();
+  };
+  document.getElementById('eCat').onchange=function(){
+    document.getElementById('eCatNewWrap').classList.toggle('hidden',this.value!=='__new__');
+    if(this.value==='__new__')document.getElementById('eCatNew').focus();
+  };
+  document.getElementById('addCatBtn').onclick=function(){
+    var inp=document.getElementById('newCatName'),msg=document.getElementById('catMsg');
+    var name=inp.value.trim();
+    if(!name){msg.textContent='先填分类名称';return;}
+    msg.textContent='添加中…';
+    fetch('/home-api/category',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:name})})
+      .then(function(r){return r.json();}).then(function(d){
+        if(d.ok){msg.textContent='已新增分类「'+name+'」';inp.value='';allCats=d.categories||allCats;refreshCats();load();}
+        else msg.textContent=d.error||'失败';
+      }).catch(function(){msg.textContent='失败，请重试';});
+  };
   var editId="",editIconData="";
   function openEdit(id){
     var s=allSites.filter(function(x){return x.id===id;})[0];if(!s)return;
@@ -188,11 +263,10 @@ h2{font-size:17px;margin:28px 0 12px}
     document.getElementById('eName').value=s.name||"";
     document.getElementById('eUrl').value=s.url||"";
     document.getElementById('eDesc').value=s.desc||"";
-    var sel=document.getElementById('eCat');
-    if(!Array.prototype.some.call(sel.options,function(o){return o.value===s.cat;})){
-      var o=document.createElement('option');o.textContent=s.cat;sel.appendChild(o);
-    }
-    sel.value=s.cat||"工具";
+    if(s.cat&&allCats.indexOf(s.cat)<0)allCats.push(s.cat);
+    fillCatSelect(document.getElementById('eCat'),s.cat||'工具');
+    document.getElementById('eCatNew').value='';
+    document.getElementById('eCatNewWrap').classList.add('hidden');
     document.getElementById('eIcon').value="";
     document.querySelector('input[name=eIconMode][value='+(s.iconMode==='auto'?'auto':'keep')+']').checked=true;
     document.getElementById('eErr').textContent="";
@@ -210,7 +284,7 @@ h2{font-size:17px;margin:28px 0 12px}
   });
   document.getElementById('eCancel').onclick=closeEdit;
   document.getElementById('editMask').addEventListener('click',function(e){if(e.target===this)closeEdit();});
-  addEventListener('keydown',function(e){if(e.key==='Escape')closeEdit();});
+  addEventListener('keydown',function(e){if(e.key==='Escape'){closeEdit();closeDel();}});
   document.getElementById('eIcon').onchange=function(e){
     var f=e.target.files[0];if(!f)return;
     var img=new Image();img.onload=function(){
@@ -224,10 +298,12 @@ h2{font-size:17px;margin:28px 0 12px}
     var btn=this,err=document.getElementById('eErr');
     var name=document.getElementById('eName').value.trim(),url=document.getElementById('eUrl').value.trim();
     if(!name||!url){err.textContent='名称和网址都要填';return;}
+    var cat=catValue('eCat','eCatNew');
+    if(!cat){err.textContent='新分类名称要填';return;}
     btn.disabled=true;btn.textContent='保存中…';err.textContent='';
     fetch('/home-api/edit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
       id:editId,name:name,url:url,desc:document.getElementById('eDesc').value,
-      cat:document.getElementById('eCat').value,icon:editIconData,
+      cat:cat,icon:editIconData,
       iconMode:document.querySelector('input[name=eIconMode]:checked').value
     })}).then(function(r){return r.json();}).then(function(d){
       btn.disabled=false;btn.textContent='保存';
@@ -242,7 +318,11 @@ h2{font-size:17px;margin:28px 0 12px}
     var inp=document.getElementById('fAnnounce');if(inp&&document.activeElement!==inp)inp.value=t||"";
   }
   function load(){fetch('/home-api/sites').then(function(r){return r.json();}).then(function(d){
-    allSites=d.sites||[];showAnnounce(d.announcement||"");
+    allSites=d.sites||[];
+    if(Array.isArray(d.categories)&&d.categories.length)allCats=d.categories;
+    allSites.forEach(function(s){if(s.cat&&allCats.indexOf(s.cat)<0)allCats.push(s.cat);});
+    refreshCats();
+    showAnnounce(d.announcement||"");
     document.getElementById('siteCount').textContent="共 "+allSites.filter(function(s){return !s.hidden;}).length+" 个工具";
     render(allSites);
   }).catch(function(){document.getElementById('sites').innerHTML='<h2>加载失败，请下拉刷新重试</h2>';});}
@@ -275,10 +355,13 @@ h2{font-size:17px;margin:28px 0 12px}
     };img.src=URL.createObjectURL(f);
   };
   document.getElementById('addBtn').onclick=function(){
-    var msg=document.getElementById('msg');msg.textContent='添加中…';
+    var msg=document.getElementById('msg');
+    var cat=catValue('fCat','fCatNew');
+    if(!cat){msg.textContent='新分类名称要填';return;}
+    msg.textContent='添加中…';
     fetch('/home-api/sites',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
       name:document.getElementById('fName').value,url:document.getElementById('fUrl').value,
-      desc:document.getElementById('fDesc').value,cat:document.getElementById('fCat').value,icon:iconData
+      desc:document.getElementById('fDesc').value,cat:cat,icon:iconData
     })}).then(function(r){return r.json();}).then(function(d){
       msg.textContent=d.ok?'已添加':(d.error||'失败');if(d.ok){iconData="";load();}
     });
