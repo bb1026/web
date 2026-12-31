@@ -57,6 +57,7 @@ META = {
     "com.proxyman.NSProxy":      ("Proxyman", "开发与 AI", "https://proxyman.io/", "App Store 亦有；HTTPS 需装证书"),
     "org.wireshark.Wireshark":   ("Wireshark", "系统工具", "https://www.wireshark.org/download.html", "抓包需授权 BPF 权限"),
     "me.yudaotor.lyrimuse":      ("Lyrimuse", "系统工具", "https://yudaotor.github.io/lyrimuse/zh/", "开源逐字歌词，挂在桌面/菜单栏/刘海，支持 Apple Music、QQ 音乐、网易云等 30 款播放器"),
+    "com.autonavi.amap":         ("高德地图", "系统工具", "https://apps.apple.com/cn/app/id461703208", "App Store 原生 Mac 版（0.6.2），导航/打车/公交地铁；同账号亦有 iPhone iPad 版"),
     "com.meta.endo":             ("Muse", "开发与 AI", "https://www.meta.com/", "Meta 内测原型应用，无公开下载页"),
 
     "com.tencent.xinWeChat":     ("微信 WeChat", "社交与娱乐", "https://mac.weixin.qq.com/", ""),
