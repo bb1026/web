@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         FoFo 播放增强（跳广告 / 清晰度 / 换线路 / 选集 / 小窗 / 连播 / 历史）
 // @namespace    doubao.fofo.enhance
-// @version      1.3.0
-// @description  详情页增强：上一集、下一集、自动连播、片头片尾按秒跳广告、清晰度切换、线路切换、选集面板、小窗播放、倍速、播放进度记忆、播放历史；首页显示"继续观看"卡片。只读页面已有的 urlList / play() / hls，不改动任何接口
+// @version      1.4.0
+// @description  详情页增强：上一集、下一集、自动连播、片头片尾按秒跳广告、清晰度切换、线路切换、选集面板、小窗播放、倍速、播放进度记忆、播放历史（同一部剧只留最近一集，最多 30 条，可单条删除）；首页显示"继续观看"卡片。只读页面已有的 urlList / play() / hls，不改动任何接口
 // @match        *://*/*
 // @updateURL    https://0515364.xyz/scripts/fofo-enhance.user.js
 // @downloadURL  https://0515364.xyz/scripts/fofo-enhance.user.js
@@ -24,10 +24,11 @@
         try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? def : v; } catch (e) { return def; }
     }
 
-    var setting = readJSON(SKEY, { skipStart: 0, skipEnd: 0, rate: 1 });
+    var setting = readJSON(SKEY, { skipStart: 0, skipEnd: 0, rate: 1, histLimit: 30 });
     if (typeof setting.skipStart !== 'number') setting.skipStart = 0;
     if (typeof setting.skipEnd !== 'number') setting.skipEnd = 0;
     if (typeof setting.rate !== 'number') setting.rate = 1;
+    setting.histLimit = Math.min(30, Math.max(1, parseInt(setting.histLimit, 10) || 30));
 
     var state = {
         line: 0, idx: 0, sid: null,
@@ -217,9 +218,11 @@
             id: location.pathname, url: location.origin + location.pathname, title: curTitle,
             line: lineNames[state.line] || '', ep: epTitle(), sid: state.sid, t: Date.now()
         };
-        arr = arr.filter(function (x) { return !(x.id === rec.id && x.ep === rec.ep && x.line === rec.line); });
+        // 同一部影视只保留最近那一集：按详情页路径去重
+        arr = arr.filter(function (x) { return x.id !== rec.id; });
         arr.unshift(rec);
-        if (arr.length > 300) arr = arr.slice(0, 300);
+        var lim = Math.min(30, Math.max(1, parseInt(setting.histLimit, 10) || 30));
+        if (arr.length > lim) arr = arr.slice(0, lim);
         localStorage.setItem(HKEY, JSON.stringify(arr));
         if (histPanel && histPanel.style.display === 'block') renderHistory();
     }
@@ -426,11 +429,15 @@
         if (!arr.length) {
             html += '<div style="padding:16px;color:#888">还没有记录，点一集开始吧</div>';
         } else {
-            arr.slice(0, 100).forEach(function (r, i) {
-                html += '<div data-item="' + i + '" style="padding:8px 10px;border-bottom:1px solid #2b2f36;cursor:pointer">' +
+            arr.slice(0, 30).forEach(function (r, i) {
+                html += '<div data-item="' + i + '" style="display:flex;align-items:center;padding:8px 10px;' +
+                        'border-bottom:1px solid #2b2f36;cursor:pointer">' +
+                        '<div style="flex:1;min-width:0">' +
                         '<div style="color:#ffb400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
                         r.title + ' · ' + r.ep + '</div>' +
-                        '<div style="color:#8b9099;font-size:12px">' + (r.line || '') + ' · ' + ago(r.t) + '</div></div>';
+                        '<div style="color:#8b9099;font-size:12px">' + (r.line || '') + ' · ' + ago(r.t) + '</div></div>' +
+                        '<a href="javascript:;" data-del="' + i + '" title="删除这条" ' +
+                        'style="color:#666;text-decoration:none;padding:0 6px;font-size:13px">✕</a></div>';
             });
             html += '<div style="padding:8px 10px;text-align:center">' +
                     '<a href="javascript:;" data-act="clear" style="color:#888;text-decoration:none">清空历史</a></div>';
@@ -442,6 +449,12 @@
                 if (a.dataset.act === 'clear') {
                     if (confirm('清空全部播放历史？')) { localStorage.removeItem(HKEY); renderHistory(); }
                 } else if (a.dataset.act === 'close') { histPanel.style.display = 'none'; }
+                else if (a.dataset.del != null) {
+                    var all = readHistory();
+                    all.splice(parseInt(a.dataset.del, 10), 1);
+                    try { localStorage.setItem(HKEY, JSON.stringify(all)); } catch (err) {}
+                    renderHistory();
+                }
                 return;
             }
             var item = e.target.closest ? e.target.closest('[data-item]') : null;
@@ -483,6 +496,7 @@
         html += '<div style="padding:12px 10px;line-height:2.1">' +
                 '<div>片头广告跳过 <input data-k="skipStart" type="number" min="0" step="5" value="' + state.skipStart + '" ' + inp + '> 秒</div>' +
                 '<div>片尾广告跳过 <input data-k="skipEnd" type="number" min="0" step="5" value="' + state.skipEnd + '" ' + inp + '> 秒</div>' +
+                '<div>历史最多保留 <input data-k="histLimit" type="number" min="1" max="30" step="1" value="' + setting.histLimit + '" ' + inp + '> 条（上限 30）</div>' +
                 '<div style="color:#8b9099;font-size:12px;line-height:1.6">片头填 90 就每次开局从 90 秒开始；片尾填 30 就是剩 30 秒时直接进下一集（需开着自动连播）。看过的集会自动续到上次进度。填 0 表示不跳。</div>' +
                 '<div style="margin-top:8px"><button data-act="save" style="padding:5px 14px;background:#2c3038;color:#eee;' +
                 'border:1px solid #3a3f47;border-radius:4px;cursor:pointer">保存</button></div></div>';
@@ -493,10 +507,15 @@
             if (t.dataset && t.dataset.act === 'save') {
                 state.skipStart = Math.max(0, parseInt(setPanel.querySelector('[data-k="skipStart"]').value, 10) || 0);
                 state.skipEnd = Math.max(0, parseInt(setPanel.querySelector('[data-k="skipEnd"]').value, 10) || 0);
+                setting.histLimit = Math.min(30, Math.max(1,
+                    parseInt(setPanel.querySelector('[data-k="histLimit"]').value, 10) || 30));
                 if (video) { video.__fofoSkipDone = false; video.__fofoEndDone = false; }
                 saveSetting();
+                // 立刻按新的条数裁剪
+                var a2 = readHistory().slice(0, setting.histLimit);
+                try { localStorage.setItem(HKEY, JSON.stringify(a2)); } catch (e) {}
                 setPanel.style.display = 'none';
-                toast('已保存：片头跳 ' + state.skipStart + ' 秒，片尾跳 ' + state.skipEnd + ' 秒');
+                toast('已保存：片头跳 ' + state.skipStart + ' 秒，片尾跳 ' + state.skipEnd + ' 秒，历史保留 ' + setting.histLimit + ' 条');
             }
         };
     }
@@ -505,6 +524,7 @@
         setting.skipStart = state.skipStart;
         setting.skipEnd = state.skipEnd;
         setting.rate = state.rate;
+        setting.histLimit = Math.min(30, Math.max(1, parseInt(setting.histLimit, 10) || 30));
         try { localStorage.setItem(SKEY, JSON.stringify(setting)); } catch (e) {}
     }
 
