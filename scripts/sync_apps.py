@@ -60,6 +60,7 @@ META = {
     "com.autonavi.amap":         ("高德地图", "系统工具", "https://apps.apple.com/cn/app/id461703208", "App Store 原生 Mac 版（0.6.2），导航/打车/公交地铁；同账号亦有 iPhone iPad 版"),
     "com.userscripts.macos":     ("Userscripts", "系统工具", "https://apps.apple.com/cn/app/id1463298887", "Safari 用户脚本扩展（.user.js），装完到 Safari 设置里启用"),
     "com.meta.endo":             ("Muse", "开发与 AI", "https://www.meta.com/", "Meta 内测原型应用，无公开下载页"),
+    "com.dajiu.stay.pro":        ("Stay", "浏览器与下载", "https://apps.apple.com/cn/app/id1591620171", "Stay for Safari 用户脚本与广告拦截扩展的宿主 App"),
 
     "com.tencent.xinWeChat":     ("微信 WeChat", "社交与娱乐", "https://mac.weixin.qq.com/", ""),
     "com.tencent.qq":            ("QQ", "社交与娱乐", "https://im.qq.com/macqq/index.shtml", ""),
