@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-31",
- "updated_at": "2026-12-31 17:31",
+ "updated_at": "2026-12-31 22:13",
  "device": "MacBook Pro（Apple Silicon，macOS）",
  "login_items": "Stats、Snipaste、Thaw、豆包、FineTune",
  "overrides_updated": "2026-12-21T22:54:08",
@@ -10,9 +10,9 @@
   "check_desc": "在这台 Mac 的「终端」里粘一行命令，直接读出本机，只读 Info.plist，不下载、不安装。"
  },
  "totals": {
-  "count": 50,
-  "size": "31.5 GB",
-  "mas": 5,
+  "count": 51,
+  "size": "31.6 GB",
+  "mas": 6,
   "github": 9,
   "official": 36
  },
@@ -445,7 +445,7 @@
     "cmd": ""
    },
    "days": 7,
-   "share": 8.8,
+   "share": 8.7,
    "first_seen": "2026-12-11"
   },
   {
@@ -792,6 +792,31 @@
    "days": 4,
    "share": 0.1,
    "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.dajiu.stay.pro",
+   "bundle_id": "com.dajiu.stay.pro",
+   "version": "2.9.28",
+   "size_kb": 42604,
+   "installed": "2026-12-31",
+   "name": "Stay",
+   "category": "系统工具",
+   "url": "",
+   "note": "待确认下载地址",
+   "desc": "",
+   "features": [],
+   "size": "42 MB",
+   "repo": null,
+   "source_kind": "App Store",
+   "install": {
+    "mode": "appstore",
+    "url": "",
+    "open_url": "",
+    "cmd": ""
+   },
+   "days": 0,
+   "share": 0.1,
+   "first_seen": "2026-12-31"
   },
   {
    "id": "com.valvesoftware.steam",
@@ -1231,10 +1256,10 @@
    "source_kind": "GitHub",
    "install": {
     "mode": "dmg",
-    "url": "https://github.com/jackotom/hongguo-drama/releases/download/v10.6.9/Hongguo-10.6.9-mac-arm64.dmg",
+    "url": "https://github.com/jackotom/hongguo-drama/releases/download/v10.7.1/Hongguo-10.7.1-mac-arm64.dmg",
     "open_url": "https://github.com/jackotom/hongguo-drama/releases",
-    "tag": "v10.6.9",
-    "cmd": "curl -L \"https://github.com/jackotom/hongguo-drama/releases/download/v10.6.9/Hongguo-10.6.9-mac-arm64.dmg\" -o /tmp/红果短剧.dmg && open /tmp/红果短剧.dmg"
+    "tag": "v10.7.1",
+    "cmd": "curl -L \"https://github.com/jackotom/hongguo-drama/releases/download/v10.7.1/Hongguo-10.7.1-mac-arm64.dmg\" -o /tmp/红果短剧.dmg && open /tmp/红果短剧.dmg"
    },
    "days": 0,
    "share": 1.3,
@@ -1612,6 +1637,14 @@
    "size": "160 MB",
    "source": "App Store",
    "url": "https://apps.apple.com/cn/app/id461703208"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "Stay",
+   "version": "2.9.28",
+   "size": "42 MB",
+   "source": "App Store",
+   "url": ""
   }
  ],
  "removed": [
@@ -1696,9 +1729,9 @@
   },
   "jackotom/hongguo-drama": {
    "checked": "2026-12-31",
-   "asset": "https://github.com/jackotom/hongguo-drama/releases/download/v10.6.9/Hongguo-10.6.9-mac-arm64.dmg",
-   "tag": "v10.6.9",
-   "name": "Hongguo-10.6.9-mac-arm64.dmg"
+   "asset": "https://github.com/jackotom/hongguo-drama/releases/download/v10.7.1/Hongguo-10.7.1-mac-arm64.dmg",
+   "tag": "v10.7.1",
+   "name": "Hongguo-10.7.1-mac-arm64.dmg"
   },
   "thaw-app/Thaw": {
    "checked": "2026-12-31",
