@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         FoFo 播放增强（上一集 / 下一集 / 播放历史 / 自动连播）
 // @namespace    doubao.fofo.enhance
-// @version      1.5.0
+// @version      1.5.1
 // @description  详情页增强：上一集、下一集、自动连播、片头片尾按秒跳广告、清晰度切换、线路切换、选集面板、小窗播放、倍速、播放进度记忆、播放历史（同一部剧只留最近一集，最多 30 条，可单条删除）；首页显示"继续观看"卡片。只读页面已有的 urlList / play() / hls，不改动任何接口
 // @match        *://*/*
-// @updateURL    https://cdn.jsdelivr.net/gh/bb1026/web@latest/scripts/fofo-enhance.user.js
-// @downloadURL  https://cdn.jsdelivr.net/gh/bb1026/web@latest/scripts/fofo-enhance.user.js
+// @updateURL    https://0515364.xyz/scripts/fofo-enhance.user.js
+// @downloadURL  https://0515364.xyz/scripts/fofo-enhance.user.js
 // @homepageURL  https://0515364.xyz/scripts/fofo-enhance.user.js
 // @run-at       document-idle
 // @grant        none
@@ -129,6 +129,20 @@
         }
         window.play(arr[next].sid);
     }
+
+    function flushPos() {
+        if (!video || !state.sid || !video.currentTime) return;
+        var pos = readJSON(PKEY, {});
+        pos[state.sid] = Math.round(video.currentTime);
+        try { localStorage.setItem(PKEY, JSON.stringify(pos)); } catch (e) {}
+        var arr = readHistory();
+        for (var i = 0; i < arr.length; i++) {
+            if (arr[i].id === location.pathname) { arr[i].pos = pos[state.sid]; break; }
+        }
+        try { localStorage.setItem(HKEY, JSON.stringify(arr)); } catch (e) {}
+    }
+    window.addEventListener('pagehide', flushPos);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) flushPos(); });
 
     function hookVideo() {
         if (!video || video.__fofoHooked) return;
@@ -267,11 +281,27 @@
         try { return JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch (e) { return []; }
     }
 
+    function fmtTime(sec) {
+        sec = Math.max(0, Math.floor(sec || 0));
+        var h = Math.floor(sec / 3600);
+        var m = Math.floor((sec % 3600) / 60);
+        var s2 = sec % 60;
+        return (h ? h + ':' + (m < 10 ? '0' : '') + m : m) + ':' + (s2 < 10 ? '0' : '') + s2;
+    }
+
+    /* 这条历史记录看到第几秒 */
+    function progressOf(rec) {
+        var pos = rec && rec.sid ? readJSON(PKEY, {})[rec.sid] : 0;
+        if (!pos && rec && rec.pos) pos = rec.pos;
+        return pos || 0;
+    }
+
     function pushHistory() {
         var arr = readHistory();
         var rec = {
             id: location.pathname, url: location.origin + location.pathname, title: curTitle,
-            line: lineNames[state.line] || '', ep: epTitle(), sid: state.sid, t: Date.now()
+            line: lineNames[state.line] || '', ep: epTitle(), sid: state.sid, t: Date.now(),
+            pos: (readJSON(PKEY, {})[state.sid] || 0)
         };
         // 同一部影视只保留最近那一集：按详情页路径去重
         arr = arr.filter(function (x) { return x.id !== rec.id; });
@@ -355,7 +385,10 @@
             html += '<div data-item="' + i + '" style="padding:8px 10px;border-bottom:1px solid #2b2f36;cursor:pointer">' +
                     '<div style="color:#ffb400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
                     (r.title || '未知影片') + (r.ep ? ' · ' + r.ep : '') + '</div>' +
-                    '<div style="color:#8b9099;font-size:12px">' + (r.line || '') + ' · ' + ago(r.t) + '</div></div>';
+                    '<div style="color:#8b9099;font-size:12px">' +
+                    (r.line ? r.line + ' · ' : '') +
+                    (progressOf(r) ? '看到 ' + fmtTime(progressOf(r)) + ' · ' : '') +
+                    ago(r.t) + '</div></div>';
         });
         box.innerHTML = html;
         box.onclick = function (e) {
@@ -513,7 +546,10 @@
                         '<div style="flex:1;min-width:0">' +
                         '<div style="color:#ffb400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
                         r.title + ' · ' + r.ep + '</div>' +
-                        '<div style="color:#8b9099;font-size:12px">' + (r.line || '') + ' · ' + ago(r.t) + '</div></div>' +
+                        '<div style="color:#8b9099;font-size:12px">' +
+                        (r.line ? r.line + ' · ' : '') +
+                        (progressOf(r) ? '看到 ' + fmtTime(progressOf(r)) + ' · ' : '') +
+                        ago(r.t) + '</div></div>' +
                         '<a href="javascript:;" data-del="' + i + '" title="删除这条" ' +
                         'style="color:#666;text-decoration:none;padding:0 6px;font-size:13px">✕</a></div>';
             });
