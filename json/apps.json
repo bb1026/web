@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-30",
- "updated_at": "2026-12-30 21:44",
+ "updated": "2026-12-31",
+ "updated_at": "2026-12-31 17:30",
  "device": "MacBook Pro（Apple Silicon，macOS）",
  "login_items": "Stats、Snipaste、Thaw、豆包、FineTune",
  "overrides_updated": "2026-12-21T22:54:08",
@@ -10,9 +10,9 @@
   "check_desc": "在这台 Mac 的「终端」里粘一行命令，直接读出本机，只读 Info.plist，不下载、不安装。"
  },
  "totals": {
-  "count": 48,
+  "count": 50,
   "size": "31.5 GB",
-  "mas": 3,
+  "mas": 5,
   "github": 9,
   "official": 36
  },
@@ -43,7 +43,7 @@
     "tag": "v1.2.6",
     "cmd": "curl -L \"https://github.com/Mak5er/AirCard/releases/download/v1.2.6/AirCard.dmg\" -o /tmp/AirCard.dmg && open /tmp/AirCard.dmg"
    },
-   "days": 20,
+   "days": 21,
    "share": 0.0,
    "first_seen": "2026-12-11"
   },
@@ -72,8 +72,8 @@
     "open_url": "https://chatgpt.com/download",
     "cmd": "curl -L \"https://persistent.oaistatic.com/sidekick/public/ChatGPT.dmg\" -o /tmp/ChatGPT.dmg && open /tmp/ChatGPT.dmg"
    },
-   "days": 19,
-   "share": 4.6,
+   "days": 20,
+   "share": 4.7,
    "first_seen": "2026-12-11"
   },
   {
@@ -101,7 +101,7 @@
     "open_url": "https://1.1.1.1/download",
     "cmd": "curl -L \"https://downloads.cloudflareclient.com/v1/download/macos/ga\" -o /tmp/CloudflareWARP.dmg && open /tmp/CloudflareWARP.dmg"
    },
-   "days": 17,
+   "days": 18,
    "share": 1.6,
    "first_seen": "2026-12-13"
   },
@@ -130,45 +130,16 @@
     "open_url": "https://www.comfy.org/download",
     "cmd": ""
    },
-   "days": 20,
+   "days": 21,
    "share": 1.5,
    "first_seen": "2026-12-11"
   },
   {
-   "id": "vip.datatool.datatool",
-   "bundle_id": "vip.datatool.datatool",
-   "version": "3.0.3",
-   "size_kb": 261252,
-   "installed": "2026-12-07",
-   "name": "DataTool",
-   "category": "浏览器与下载",
-   "url": "https://www.datatool.vip/",
-   "note": "视频下载工具（DataTool.vip）",
-   "desc": "视频下载工具",
-   "features": [
-    "多站点视频解析下载",
-    "按清晰度、字幕选择",
-    "批量任务队列"
-   ],
-   "size": "255 MB",
-   "repo": null,
-   "source_kind": "官方网站",
-   "install": {
-    "mode": "page",
-    "url": "https://www.datatool.vip/",
-    "open_url": "https://www.datatool.vip/",
-    "cmd": ""
-   },
-   "days": 23,
-   "share": 0.8,
-   "first_seen": "2026-12-13"
-  },
-  {
    "id": "com.bot.pc.doubao",
    "bundle_id": "com.bot.pc.doubao",
-   "version": "2.41.16",
-   "size_kb": 1448464,
-   "installed": "2026-12-22",
+   "version": "2.43.6",
+   "size_kb": 1329208,
+   "installed": "2026-12-30",
    "name": "豆包",
    "category": "开发与 AI",
    "url": "https://www.doubao.com/download",
@@ -179,7 +150,7 @@
     "文档 / 图片 / PDF 解析",
     "划词与截图问答"
    ],
-   "size": "1.4 GB",
+   "size": "1.3 GB",
    "repo": null,
    "source_kind": "官方网站",
    "install": {
@@ -188,8 +159,8 @@
     "open_url": "https://www.doubao.com/download",
     "cmd": ""
    },
-   "days": 8,
-   "share": 4.5,
+   "days": 1,
+   "share": 4.1,
    "first_seen": "2026-12-11"
   },
   {
@@ -218,7 +189,7 @@
     "tag": "v1.9.0",
     "cmd": "curl -L \"https://github.com/ronitsingh10/FineTune/releases/download/v1.9.0/FineTune.dmg\" -o /tmp/FineTune.dmg && open /tmp/FineTune.dmg"
    },
-   "days": 19,
+   "days": 20,
    "share": 0.0,
    "first_seen": "2026-12-11"
   },
@@ -248,7 +219,7 @@
     "tag": "v4.7.3",
     "cmd": "curl -L \"https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.7.3/Ghost-Downloader-v4.7.3-macOS-arm64.dmg\" -o /tmp/GhostDownloader.dmg && open /tmp/GhostDownloader.dmg"
    },
-   "days": 22,
+   "days": 23,
    "share": 0.4,
    "first_seen": "2026-12-11"
   },
@@ -277,34 +248,9 @@
     "open_url": "https://www.google.com/chrome/",
     "cmd": "curl -L \"https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg\" -o /tmp/GoogleChrome.dmg && open /tmp/GoogleChrome.dmg"
    },
-   "days": 29,
+   "days": 30,
    "share": 4.8,
    "first_seen": "2026-12-11"
-  },
-  {
-   "id": "com.google.drivefs.shortcuts.docs",
-   "bundle_id": "com.google.drivefs.shortcuts.docs",
-   "version": "135.0",
-   "size_kb": 68,
-   "installed": "2026-12-22",
-   "name": "Google Docs",
-   "category": "办公与文档",
-   "url": "https://workspace.google.com/products/docs/",
-   "note": "Google Drive 安装时附加的快捷入口，实际用浏览器打开",
-   "desc": "",
-   "features": [],
-   "size": "0 MB",
-   "repo": null,
-   "source_kind": "官方网站",
-   "install": {
-    "mode": "page",
-    "url": "https://workspace.google.com/products/docs/",
-    "open_url": "https://workspace.google.com/products/docs/",
-    "cmd": ""
-   },
-   "days": 8,
-   "share": 0.0,
-   "first_seen": "2026-12-23"
   },
   {
    "id": "com.google.drivefs",
@@ -327,58 +273,8 @@
     "open_url": "https://www.google.com/drive/download/",
     "cmd": ""
    },
-   "days": 8,
+   "days": 9,
    "share": 1.1,
-   "first_seen": "2026-12-23"
-  },
-  {
-   "id": "com.google.drivefs.shortcuts.sheets",
-   "bundle_id": "com.google.drivefs.shortcuts.sheets",
-   "version": "135.0",
-   "size_kb": 68,
-   "installed": "2026-12-22",
-   "name": "Google Sheets",
-   "category": "办公与文档",
-   "url": "https://workspace.google.com/products/sheets/",
-   "note": "Google Drive 安装时附加的快捷入口，实际用浏览器打开",
-   "desc": "",
-   "features": [],
-   "size": "0 MB",
-   "repo": null,
-   "source_kind": "官方网站",
-   "install": {
-    "mode": "page",
-    "url": "https://workspace.google.com/products/sheets/",
-    "open_url": "https://workspace.google.com/products/sheets/",
-    "cmd": ""
-   },
-   "days": 8,
-   "share": 0.0,
-   "first_seen": "2026-12-23"
-  },
-  {
-   "id": "com.google.drivefs.shortcuts.slides",
-   "bundle_id": "com.google.drivefs.shortcuts.slides",
-   "version": "135.0",
-   "size_kb": 72,
-   "installed": "2026-12-22",
-   "name": "Google Slides",
-   "category": "办公与文档",
-   "url": "https://workspace.google.com/products/slides/",
-   "note": "Google Drive 安装时附加的快捷入口，实际用浏览器打开",
-   "desc": "",
-   "features": [],
-   "size": "0 MB",
-   "repo": null,
-   "source_kind": "官方网站",
-   "install": {
-    "mode": "page",
-    "url": "https://workspace.google.com/products/slides/",
-    "open_url": "https://workspace.google.com/products/slides/",
-    "cmd": ""
-   },
-   "days": 8,
-   "share": 0.0,
    "first_seen": "2026-12-23"
   },
   {
@@ -406,7 +302,7 @@
     "open_url": "https://folivora.ai/keyboardcleantool",
     "cmd": ""
    },
-   "days": 22,
+   "days": 23,
    "share": 0.0,
    "first_seen": "2026-12-11"
   },
@@ -435,7 +331,7 @@
     "open_url": "https://yudaotor.github.io/lyrimuse/zh/",
     "cmd": "curl -L \"https://github.com/Yudaotor/lyrimuse/releases/download/v1.16.0/Lyrimuse-v1.16.0-macos-universal.dmg\" -o /tmp/Lyrimuse.dmg && open /tmp/Lyrimuse.dmg"
    },
-   "days": 5,
+   "days": 6,
    "share": 0.3,
    "first_seen": "2026-12-28"
   },
@@ -465,7 +361,7 @@
     "tag": "2.8.0",
     "cmd": "curl -L \"https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip\" -o /tmp/Maccy.dmg && open /tmp/Maccy.dmg"
    },
-   "days": 22,
+   "days": 23,
    "share": 0.0,
    "first_seen": "2026-12-11"
   },
@@ -490,7 +386,7 @@
     "open_url": "",
     "cmd": ""
    },
-   "days": 17,
+   "days": 18,
    "share": 1.9,
    "first_seen": "2026-12-13"
   },
@@ -519,7 +415,7 @@
     "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
     "cmd": ""
    },
-   "days": 6,
+   "days": 7,
    "share": 8.5,
    "first_seen": "2026-12-11"
   },
@@ -548,8 +444,8 @@
     "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
     "cmd": ""
    },
-   "days": 6,
-   "share": 8.7,
+   "days": 7,
+   "share": 8.8,
    "first_seen": "2026-12-11"
   },
   {
@@ -577,8 +473,8 @@
     "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
     "cmd": ""
    },
-   "days": 22,
-   "share": 7.4,
+   "days": 23,
+   "share": 7.5,
    "first_seen": "2026-12-11"
   },
   {
@@ -606,8 +502,8 @@
     "open_url": "https://www.microsoft.com/zh-cn/microsoft-365",
     "cmd": ""
    },
-   "days": 6,
-   "share": 9.1,
+   "days": 7,
+   "share": 9.2,
    "first_seen": "2026-12-11"
   },
   {
@@ -634,7 +530,7 @@
     "open_url": "https://www.meta.com/",
     "cmd": ""
    },
-   "days": 7,
+   "days": 8,
    "share": 0.9,
    "first_seen": "2026-12-11"
   },
@@ -663,8 +559,8 @@
     "open_url": "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/download",
     "cmd": ""
    },
-   "days": 6,
-   "share": 3.2,
+   "days": 7,
+   "share": 3.3,
    "first_seen": "2026-12-11"
   },
   {
@@ -692,7 +588,7 @@
     "open_url": "macappstore://apps.apple.com/cn/app/id6469021132",
     "cmd": "mas install 6469021132"
    },
-   "days": 11,
+   "days": 12,
    "share": 0.9,
    "first_seen": "2026-12-11"
   },
@@ -721,7 +617,7 @@
     "open_url": "https://proxyman.io/",
     "cmd": "curl -L \"https://proxyman.com/release/osx/Proxyman_latest.dmg\" -o /tmp/Proxyman.dmg && open /tmp/Proxyman.dmg"
    },
-   "days": 17,
+   "days": 18,
    "share": 0.5,
    "first_seen": "2026-12-13"
   },
@@ -750,7 +646,7 @@
     "open_url": "https://im.qq.com/macqq/index.shtml",
     "cmd": ""
    },
-   "days": 22,
+   "days": 23,
    "share": 3.6,
    "first_seen": "2026-12-11"
   },
@@ -775,7 +671,7 @@
     "open_url": "待确认",
     "cmd": ""
    },
-   "days": 13,
+   "days": 14,
    "share": 0.0,
    "first_seen": "2026-12-19"
   },
@@ -804,7 +700,7 @@
     "open_url": "https://apps.apple.com/sg/app/id932747118",
     "cmd": ""
    },
-   "days": 6,
+   "days": 7,
    "share": 0.2,
    "first_seen": "2026-12-13"
   },
@@ -833,7 +729,7 @@
     "open_url": "https://www.snipaste.com/download.html",
     "cmd": ""
    },
-   "days": 21,
+   "days": 22,
    "share": 0.3,
    "first_seen": "2026-12-11"
   },
@@ -863,7 +759,7 @@
     "tag": "v1.0.3",
     "cmd": "curl -L \"https://github.com/zeyu-snowtale/SnowTale/releases/download/v1.0.3/SnowTale.dmg\" -o /tmp/SnowTale.dmg && open /tmp/SnowTale.dmg"
    },
-   "days": 31,
+   "days": 32,
    "share": 0.1,
    "first_seen": "2026-12-11"
   },
@@ -893,7 +789,7 @@
     "tag": "v3.1.6",
     "cmd": "curl -L \"https://github.com/exelban/stats/releases/download/v3.1.6/Stats.dmg\" -o /tmp/Stats.dmg && open /tmp/Stats.dmg"
    },
-   "days": 3,
+   "days": 4,
    "share": 0.1,
    "first_seen": "2026-12-11"
   },
@@ -918,7 +814,7 @@
     "open_url": "https://store.steampowered.com/about/",
     "cmd": ""
    },
-   "days": 302,
+   "days": 303,
    "share": 0.0,
    "first_seen": "2026-12-19"
   },
@@ -947,7 +843,7 @@
     "open_url": "https://tailscale.com/download/mac",
     "cmd": "curl -L \"https://pkgs.tailscale.com/stable/Tailscale-latest-macos.pkg\" -o /tmp/Tailscale.dmg && open /tmp/Tailscale.dmg"
    },
-   "days": 7,
+   "days": 8,
    "share": 0.2,
    "first_seen": "2026-12-13"
   },
@@ -977,7 +873,7 @@
     "tag": "3.1.0-rc.2",
     "cmd": "curl -L \"https://github.com/thaw-app/Thaw/releases/download/3.1.0-rc.2/Thaw.dmg\" -o /tmp/Thaw.dmg && open /tmp/Thaw.dmg"
    },
-   "days": 6,
+   "days": 7,
    "share": 0.1,
    "first_seen": "2026-12-11"
   },
@@ -1002,9 +898,34 @@
     "open_url": "",
     "cmd": ""
    },
-   "days": 64,
+   "days": 65,
    "share": 1.2,
    "first_seen": "2026-12-17"
+  },
+  {
+   "id": "com.userscripts.macos",
+   "bundle_id": "com.userscripts.macos",
+   "version": "4.8.6",
+   "size_kb": 1384,
+   "installed": "2026-12-31",
+   "name": "Userscripts",
+   "category": "系统工具",
+   "url": "",
+   "note": "待确认下载地址",
+   "desc": "",
+   "features": [],
+   "size": "1 MB",
+   "repo": null,
+   "source_kind": "App Store",
+   "install": {
+    "mode": "appstore",
+    "url": "",
+    "open_url": "",
+    "cmd": ""
+   },
+   "days": 0,
+   "share": 0.0,
+   "first_seen": "2026-12-31"
   },
   {
    "id": "com.vmware.fusion",
@@ -1031,7 +952,7 @@
     "open_url": "https://www.vmware.com/products/fusion.html",
     "cmd": ""
    },
-   "days": 134,
+   "days": 135,
    "share": 3.0,
    "first_seen": "2026-12-11"
   },
@@ -1060,8 +981,8 @@
     "open_url": "https://code.visualstudio.com/download",
     "cmd": "curl -L \"https://update.code.visualstudio.com/latest/darwin-arm64/stable\" -o /tmp/VSCode.dmg && open /tmp/VSCode.dmg"
    },
-   "days": 34,
-   "share": 2.9,
+   "days": 35,
+   "share": 3.0,
    "first_seen": "2026-12-11"
   },
   {
@@ -1085,16 +1006,16 @@
     "open_url": "https://github.com/MMFoundation/WallpaperMachine/releases/latest",
     "cmd": ""
    },
-   "days": 6,
+   "days": 7,
    "share": 0.4,
    "first_seen": "2026-12-19"
   },
   {
    "id": "com.tencent.xinWeChat",
    "bundle_id": "com.tencent.xinWeChat",
-   "version": "4.2.1",
-   "size_kb": 1476384,
-   "installed": "2026-12-16",
+   "version": "4.2.2",
+   "size_kb": 1515000,
+   "installed": "2026-12-18",
    "name": "微信 WeChat",
    "category": "社交与娱乐",
    "url": "https://mac.weixin.qq.com/",
@@ -1114,8 +1035,8 @@
     "open_url": "https://mac.weixin.qq.com/",
     "cmd": ""
    },
-   "days": 14,
-   "share": 4.5,
+   "days": 13,
+   "share": 4.7,
    "first_seen": "2026-12-11"
   },
   {
@@ -1143,7 +1064,7 @@
     "open_url": "https://www.whatsapp.com/download",
     "cmd": "curl -L \"https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release\" -o /tmp/WhatsApp.dmg && open /tmp/WhatsApp.dmg"
    },
-   "days": 14,
+   "days": 15,
    "share": 2.9,
    "first_seen": "2026-12-13"
   },
@@ -1172,8 +1093,8 @@
     "open_url": "macappstore://apps.apple.com/cn/app/id497799835",
     "cmd": "mas install 497799835"
    },
-   "days": 15,
-   "share": 12.8,
+   "days": 16,
+   "share": 12.9,
    "first_seen": "2026-12-11"
   },
   {
@@ -1201,7 +1122,7 @@
     "open_url": "https://sj.qq.com/",
     "cmd": ""
    },
-   "days": 11,
+   "days": 12,
    "share": 0.6,
    "first_seen": "2026-12-11"
   },
@@ -1231,34 +1152,9 @@
     "tag": "v1.1.0",
     "cmd": "curl -L \"https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip\" -o /tmp/CloseAll.dmg && open /tmp/CloseAll.dmg"
    },
-   "days": 53,
+   "days": 54,
    "share": 0.0,
    "first_seen": "2026-12-13"
-  },
-  {
-   "id": "me.nabdev.iloader",
-   "bundle_id": "me.nabdev.iloader",
-   "version": "2.4.5",
-   "size_kb": 55572,
-   "installed": "2026-12-14",
-   "name": "iloader",
-   "category": "系统工具",
-   "url": "https://github.com/nab138/iloader/releases/latest",
-   "note": "开源 iOS 侧载工具（SideStore/IPA），官网 iloader.app",
-   "desc": "",
-   "features": [],
-   "size": "54 MB",
-   "repo": null,
-   "source_kind": "官方网站",
-   "install": {
-    "mode": "page",
-    "url": "https://github.com/nab138/iloader/releases/latest",
-    "open_url": "https://github.com/nab138/iloader/releases/latest",
-    "cmd": ""
-   },
-   "days": 16,
-   "share": 0.2,
-   "first_seen": "2026-12-20"
   },
   {
    "id": "com.bytedance.douyin.desktop",
@@ -1285,7 +1181,7 @@
     "open_url": "https://www.douyin.com/downloadpage/pc",
     "cmd": ""
    },
-   "days": 26,
+   "days": 27,
    "share": 2.5,
    "first_seen": "2026-12-11"
   },
@@ -1310,16 +1206,16 @@
     "open_url": "https://www.qishui.com/download",
     "cmd": "curl -L \"https://lf-luna-release.qishui.com/obj/luna-release/4.0.0/604844871/SodaMusic-v4.0.0-official-darwin_universal.dmg\" -o /tmp/汽水音乐.dmg && open /tmp/汽水音乐.dmg"
    },
-   "days": 4,
+   "days": 5,
    "share": 2.4,
    "first_seen": "2026-12-26"
   },
   {
    "id": "io.github.jackotom.hongguo-drama-mac",
    "bundle_id": "io.github.jackotom.hongguo-drama-mac",
-   "version": "10.1.0",
-   "size_kb": 407392,
-   "installed": "2026-12-21",
+   "version": "10.6.7",
+   "size_kb": 409080,
+   "installed": "2026-12-31",
    "name": "红果短剧",
    "category": "社交与娱乐",
    "url": "https://github.com/jackotom/hongguo-drama/releases",
@@ -1330,19 +1226,183 @@
     "在线播放与剧集下载",
     "追剧进度记录（开源第三方）"
    ],
-   "size": "398 MB",
+   "size": "399 MB",
    "repo": "jackotom/hongguo-drama",
    "source_kind": "GitHub",
    "install": {
     "mode": "dmg",
-    "url": "https://github.com/jackotom/hongguo-drama/releases/download/v10.6.4/Hongguo-10.6.4-mac-arm64.dmg",
+    "url": "https://github.com/jackotom/hongguo-drama/releases/download/v10.6.9/Hongguo-10.6.9-mac-arm64.dmg",
     "open_url": "https://github.com/jackotom/hongguo-drama/releases",
-    "tag": "v10.6.4",
-    "cmd": "curl -L \"https://github.com/jackotom/hongguo-drama/releases/download/v10.6.4/Hongguo-10.6.4-mac-arm64.dmg\" -o /tmp/红果短剧.dmg && open /tmp/红果短剧.dmg"
+    "tag": "v10.6.9",
+    "cmd": "curl -L \"https://github.com/jackotom/hongguo-drama/releases/download/v10.6.9/Hongguo-10.6.9-mac-arm64.dmg\" -o /tmp/红果短剧.dmg && open /tmp/红果短剧.dmg"
    },
-   "days": 9,
+   "days": 0,
    "share": 1.3,
    "first_seen": "2026-12-11"
+  },
+  {
+   "id": "com.autonavi.amap",
+   "bundle_id": "com.autonavi.amap",
+   "version": "0.6.2",
+   "size_kb": 164056,
+   "installed": "2026-12-31",
+   "name": "高德地图",
+   "category": "系统工具",
+   "url": "https://apps.apple.com/cn/app/id461703208",
+   "note": "App Store 原生 Mac 版（0.6.2），导航/打车/公交地铁；同账号亦有 iPhone iPad 版",
+   "desc": "",
+   "features": [],
+   "size": "160 MB",
+   "repo": null,
+   "source_kind": "App Store",
+   "install": {
+    "mode": "appstore",
+    "url": "https://apps.apple.com/cn/app/id461703208",
+    "open_url": "https://apps.apple.com/cn/app/id461703208",
+    "cmd": ""
+   },
+   "days": 0,
+   "share": 0.5,
+   "first_seen": "2026-12-31"
+  },
+  {
+   "id": "vip.datatool.datatool",
+   "bundle_id": "vip.datatool.datatool",
+   "version": "3.0.3",
+   "size_kb": 261252,
+   "installed": "2026-12-07",
+   "name": "DataTool",
+   "category": "浏览器与下载",
+   "url": "https://www.datatool.vip/",
+   "note": "视频下载工具（DataTool.vip）；已在 2026-12-31 从本机卸载",
+   "desc": "视频下载工具",
+   "features": [
+    "多站点视频解析下载",
+    "按清晰度、字幕选择",
+    "批量任务队列"
+   ],
+   "size": "255 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://www.datatool.vip/",
+    "open_url": "https://www.datatool.vip/",
+    "cmd": ""
+   },
+   "days": 23,
+   "share": 0.8,
+   "first_seen": "2026-12-13",
+   "uninstalled": true,
+   "uninstalled_date": "2026-12-31"
+  },
+  {
+   "id": "com.google.drivefs.shortcuts.docs",
+   "bundle_id": "com.google.drivefs.shortcuts.docs",
+   "version": "135.0",
+   "size_kb": 68,
+   "installed": "2026-12-22",
+   "name": "Google Docs",
+   "category": "办公与文档",
+   "url": "https://workspace.google.com/products/docs/",
+   "note": "Google Drive 安装时附加的快捷入口，实际用浏览器打开；已在 2026-12-31 从本机卸载",
+   "desc": "",
+   "features": [],
+   "size": "0 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://workspace.google.com/products/docs/",
+    "open_url": "https://workspace.google.com/products/docs/",
+    "cmd": ""
+   },
+   "days": 8,
+   "share": 0.0,
+   "first_seen": "2026-12-23",
+   "uninstalled": true,
+   "uninstalled_date": "2026-12-31"
+  },
+  {
+   "id": "com.google.drivefs.shortcuts.sheets",
+   "bundle_id": "com.google.drivefs.shortcuts.sheets",
+   "version": "135.0",
+   "size_kb": 68,
+   "installed": "2026-12-22",
+   "name": "Google Sheets",
+   "category": "办公与文档",
+   "url": "https://workspace.google.com/products/sheets/",
+   "note": "Google Drive 安装时附加的快捷入口，实际用浏览器打开；已在 2026-12-31 从本机卸载",
+   "desc": "",
+   "features": [],
+   "size": "0 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://workspace.google.com/products/sheets/",
+    "open_url": "https://workspace.google.com/products/sheets/",
+    "cmd": ""
+   },
+   "days": 8,
+   "share": 0.0,
+   "first_seen": "2026-12-23",
+   "uninstalled": true,
+   "uninstalled_date": "2026-12-31"
+  },
+  {
+   "id": "com.google.drivefs.shortcuts.slides",
+   "bundle_id": "com.google.drivefs.shortcuts.slides",
+   "version": "135.0",
+   "size_kb": 72,
+   "installed": "2026-12-22",
+   "name": "Google Slides",
+   "category": "办公与文档",
+   "url": "https://workspace.google.com/products/slides/",
+   "note": "Google Drive 安装时附加的快捷入口，实际用浏览器打开；已在 2026-12-31 从本机卸载",
+   "desc": "",
+   "features": [],
+   "size": "0 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://workspace.google.com/products/slides/",
+    "open_url": "https://workspace.google.com/products/slides/",
+    "cmd": ""
+   },
+   "days": 8,
+   "share": 0.0,
+   "first_seen": "2026-12-23",
+   "uninstalled": true,
+   "uninstalled_date": "2026-12-31"
+  },
+  {
+   "id": "me.nabdev.iloader",
+   "bundle_id": "me.nabdev.iloader",
+   "version": "2.4.5",
+   "size_kb": 55572,
+   "installed": "2026-12-14",
+   "name": "iloader",
+   "category": "系统工具",
+   "url": "https://github.com/nab138/iloader/releases/latest",
+   "note": "开源 iOS 侧载工具（SideStore/IPA），官网 iloader.app；已在 2026-12-31 从本机卸载",
+   "desc": "",
+   "features": [],
+   "size": "54 MB",
+   "repo": null,
+   "source_kind": "官方网站",
+   "install": {
+    "mode": "page",
+    "url": "https://github.com/nab138/iloader/releases/latest",
+    "open_url": "https://github.com/nab138/iloader/releases/latest",
+    "cmd": ""
+   },
+   "days": 16,
+   "share": 0.2,
+   "first_seen": "2026-12-20",
+   "uninstalled": true,
+   "uninstalled_date": "2026-12-31"
   },
   {
    "id": "org.wireshark.Wireshark",
@@ -1536,6 +1596,22 @@
    "size": "103 MB",
    "source": "官方网站",
    "url": "https://yudaotor.github.io/lyrimuse/zh/"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "Userscripts",
+   "version": "4.8.6",
+   "size": "1 MB",
+   "source": "App Store",
+   "url": ""
+  },
+  {
+   "date": "2026-12-31",
+   "name": "高德地图",
+   "version": "0.6.2",
+   "size": "160 MB",
+   "source": "App Store",
+   "url": "https://apps.apple.com/cn/app/id461703208"
   }
  ],
  "removed": [
@@ -1548,59 +1624,84 @@
    "date": "2026-12-28",
    "name": "Wireshark",
    "version": "5.0.0"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "DataTool",
+   "version": "3.0.3"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "Google Docs",
+   "version": "135.0"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "Google Sheets",
+   "version": "135.0"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "Google Slides",
+   "version": "135.0"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "iloader",
+   "version": "2.4.5"
   }
  ],
  "install_cache": {
   "Mak5er/AirCard": {
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "asset": "https://github.com/Mak5er/AirCard/releases/download/v1.2.6/AirCard.dmg",
    "tag": "v1.2.6",
    "name": "AirCard.dmg"
   },
   "Alhamou/closeAll": {
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "asset": "https://github.com/Alhamou/closeAll/releases/download/v1.1.0/closeAll-1.1.0-macos.zip",
    "tag": "v1.1.0",
    "name": "closeAll-1.1.0-macos.zip"
   },
   "ronitsingh10/FineTune": {
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "asset": "https://github.com/ronitsingh10/FineTune/releases/download/v1.9.0/FineTune.dmg",
    "tag": "v1.9.0",
    "name": "FineTune.dmg"
   },
   "XiaoYouChR/Ghost-Downloader-3": {
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "asset": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.7.3/Ghost-Downloader-v4.7.3-macOS-arm64.dmg",
    "tag": "v4.7.3",
    "name": "Ghost-Downloader-v4.7.3-macOS-arm64.dmg"
   },
   "p0deje/Maccy": {
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "asset": "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip",
    "tag": "2.8.0",
    "name": "Maccy.app.zip"
   },
   "zeyu-snowtale/SnowTale": {
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "asset": "https://github.com/zeyu-snowtale/SnowTale/releases/download/v1.0.3/SnowTale.dmg",
    "tag": "v1.0.3",
    "name": "SnowTale.dmg"
   },
   "exelban/stats": {
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "asset": "https://github.com/exelban/stats/releases/download/v3.1.6/Stats.dmg",
    "tag": "v3.1.6",
    "name": "Stats.dmg"
   },
   "jackotom/hongguo-drama": {
-   "checked": "2026-12-30",
-   "asset": "https://github.com/jackotom/hongguo-drama/releases/download/v10.6.4/Hongguo-10.6.4-mac-arm64.dmg",
-   "tag": "v10.6.4",
-   "name": "Hongguo-10.6.4-mac-arm64.dmg"
+   "checked": "2026-12-31",
+   "asset": "https://github.com/jackotom/hongguo-drama/releases/download/v10.6.9/Hongguo-10.6.9-mac-arm64.dmg",
+   "tag": "v10.6.9",
+   "name": "Hongguo-10.6.9-mac-arm64.dmg"
   },
   "thaw-app/Thaw": {
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "asset": "https://github.com/thaw-app/Thaw/releases/download/3.1.0-rc.2/Thaw.dmg",
    "tag": "3.1.0-rc.2",
    "name": "Thaw.dmg"
