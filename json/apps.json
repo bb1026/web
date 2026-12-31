@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-31",
- "updated_at": "2026-12-31 17:30",
+ "updated_at": "2026-12-31 17:31",
  "device": "MacBook Pro（Apple Silicon，macOS）",
  "login_items": "Stats、Snipaste、Thaw、豆包、FineTune",
  "overrides_updated": "2026-12-21T22:54:08",
@@ -910,8 +910,8 @@
    "installed": "2026-12-31",
    "name": "Userscripts",
    "category": "系统工具",
-   "url": "",
-   "note": "待确认下载地址",
+   "url": "https://apps.apple.com/cn/app/id1463298887",
+   "note": "Safari 用户脚本扩展（.user.js），装完到 Safari 设置里启用",
    "desc": "",
    "features": [],
    "size": "1 MB",
@@ -919,8 +919,8 @@
    "source_kind": "App Store",
    "install": {
     "mode": "appstore",
-    "url": "",
-    "open_url": "",
+    "url": "https://apps.apple.com/cn/app/id1463298887",
+    "open_url": "https://apps.apple.com/cn/app/id1463298887",
     "cmd": ""
    },
    "days": 0,
@@ -1603,7 +1603,7 @@
    "version": "4.8.6",
    "size": "1 MB",
    "source": "App Store",
-   "url": ""
+   "url": "https://apps.apple.com/cn/app/id1463298887"
   },
   {
    "date": "2026-12-31",
