@@ -282,8 +282,12 @@ export default {
       });
     }
 
-    const size = parseInt((url.searchParams.get("size") || "300x300").split("x")[0], 10);
-    const margin = parseInt(url.searchParams.get("margin") || "1");
+    const size = Math.min(2000, Math.max(50, parseInt((url.searchParams.get("size") || "300x300").split("x")[0], 10) || 300));
+    const margin = Math.min(20, Math.max(0, parseInt(url.searchParams.get("margin") || "1", 10) || 0));
+    if (data.length > 2000) {
+      return new Response(JSON.stringify({ error: "data too long" }), {
+        status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } });
+    }
     const ecc = (url.searchParams.get("ecc") || "M").toUpperCase();
     const level = ["L","M","Q","H"].includes(ecc) ? ecc : "M";
     const format = (url.searchParams.get("format") || "svg").toLowerCase();
@@ -299,12 +303,18 @@ export default {
         }
       });
     } else {
-      const svg = await QRCode.toString(data, {
+      let svg;
+      try {
+        svg = await QRCode.toString(data, {
         type: "svg",
         width: size,
         margin,
         errorCorrectionLevel: level
-      });
+        });
+      } catch (e) {
+        return new Response(JSON.stringify({ error: "cannot encode data" }), {
+          status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } });
+      }
       return new Response(svg, {
         headers: {
           "Content-Type": "image/svg+xml; charset=utf-8",

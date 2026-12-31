@@ -1,5 +1,29 @@
 const ipCache = new Map();
 
+// SSO 管理员（2026-12-31 加固）：会话 cookie 签名，管理操作只认 SSO 管理员
+const SSO_CALLBACK = 'https://message.0515364.xyz/__sso/callback';
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function signAt(env, username, exp) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.SSO_SECRET||''), {name:'HMAC',hash:'SHA-256'}, false, ['sign']);
+  return b64u(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(username + '.' + exp)));
+}
+async function isAdmin(req, env) {
+  const m = (req.headers.get('Cookie')||'').match(/(?:^|;\s*)message_admin=([^;]+)/);
+  if (!m) return false;
+  const [u, exp, sig] = decodeURIComponent(m[1]).split('.');
+  return !!u && Number(exp) > Date.now() && (await signAt(env, u, exp)) === sig;
+}
+function corsHeaders(req) {
+  const origin = req?.headers.get('Origin') || '';
+  const ok = origin === 'https://0515364.xyz' || /^https:\/\/[a-z0-9-]+\.0515364\.xyz$/.test(origin);
+  return {
+    ...(ok ? {'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Credentials': 'true', 'Vary': 'Origin'} : {}),
+    'Access-Control-Allow-Methods': 'GET,POST,DELETE,OPTIONS,PATCH',
+    'Access-Control-Allow-Headers': 'Content-Type'
+  };
+}
+
+
 export default {
   async fetch(request, env) {
     const bucket = env.BUCKET;
@@ -7,7 +31,44 @@ export default {
     const clientIP = request.headers.get('CF-Connecting-IP') || 'unknown';
 
     if (request.method === 'OPTIONS') {
-      return new Response(null, { headers: corsHeaders() });
+      return new Response(null, { headers: corsHeaders(request) });
+    }
+
+    if (url.pathname === '/__sso/login') {
+      const state = crypto.randomUUID();
+      const ret = url.searchParams.get('return') || 'https://0515364.xyz/pages/message.html';
+      const target = 'https://sso.0515364.xyz/authorize?client_id=message&redirect_uri=' +
+        encodeURIComponent(SSO_CALLBACK) + '&state=' + state;
+      return new Response(null, { status: 302, headers: { Location: target,
+        'Set-Cookie': 'message_state=' + state + '; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600',
+        'X-Return': ret } });
+    }
+    if (url.pathname === '/__sso/callback') {
+      const state = url.searchParams.get('state'), code = url.searchParams.get('code');
+      const cookieState = ((request.headers.get('Cookie')||'').match(/(?:^|;\s*)message_state=([^;]+)/)||[])[1];
+      if (!state || state !== cookieState || !code) return new Response('登录校验失败', { status: 400 });
+      let d = {};
+      try {
+        const doFetch = env.SSO && env.SSO.fetch ? env.SSO.fetch.bind(env.SSO) : fetch;
+        const r = await doFetch('https://sso.0515364.xyz/oauth/token', { method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ code, client_id: 'message', client_secret: env.SSO_SECRET, redirect_uri: SSO_CALLBACK }) });
+        d = await r.json().catch(() => ({})); if (!r.ok) d = {};
+      } catch { d = {}; }
+      if (!d.user) return new Response('登录失败', { status: 401 });
+      if (d.user.role !== 'admin') return new Response('只有管理员可以管理留言', { status: 403 });
+      const exp = Date.now() + 30*864e5;
+      const sess = d.user.username + '.' + exp + '.' + await signAt(env, d.user.username, exp);
+      return new Response(null, { status: 302, headers: {
+        Location: 'https://0515364.xyz/pages/message.html',
+        'Set-Cookie': 'message_admin=' + sess + '; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=' + (30*86400) } });
+    }
+    if (url.pathname === '/__sso/me') {
+      return jsonResponse({ admin: await isAdmin(request, env) }, request);
+    }
+    if (url.pathname === '/__sso/logout') {
+      return new Response(null, { status: 204, headers: { ...corsHeaders(request),
+        'Set-Cookie': 'message_admin=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0' } });
     }
 
     if (request.method === 'GET') {
@@ -37,7 +98,7 @@ export default {
         page,
         limit,
         messages: messages.slice(start, end)
-      });
+      }, request);
     }
 
     if (request.method === 'POST') {
@@ -62,21 +123,21 @@ export default {
       };
 
       await bucket.put(key, JSON.stringify(record));
-      return jsonResponse({ success: true });
+      return jsonResponse({ success: true }, request);
     }
 
     if (request.method === 'DELETE') {
-      const { password, key } = await request.json().catch(() => ({}));
-      if (password !== env.ADMIN_PASSWORD) return new Response('Forbidden', { status: 403 });
+      if (!(await isAdmin(request, env))) return new Response('Forbidden', { status: 403, headers: corsHeaders(request) });
+      const { key } = await request.json().catch(() => ({}));
       if (!key) return new Response('Missing key', { status: 400 });
 
       await bucket.delete(key);
-      return jsonResponse({ deleted: key });
+      return jsonResponse({ deleted: key }, request);
     }
 
     if (request.method === 'PATCH') {
+      if (!(await isAdmin(request, env))) return new Response('Forbidden', { status: 403, headers: corsHeaders(request) });
       const data = await request.json().catch(() => ({}));
-      if (data.password !== env.ADMIN_PASSWORD) return new Response('Forbidden', { status: 403 });
       if (!data.key) return new Response('Missing key', { status: 400 });
 
       const res = await bucket.get(data.key);
@@ -110,23 +171,15 @@ export default {
       }
 
       await bucket.put(data.key, JSON.stringify(record));
-      return jsonResponse({ updated: data.key });
+      return jsonResponse({ updated: data.key }, request);
     }
 
     return new Response('Method Not Allowed', { status: 405 });
   }
 };
 
-function jsonResponse(data) {
+function jsonResponse(data, req) {
   return new Response(JSON.stringify(data), {
-    headers: { 'Content-Type': 'application/json', ...corsHeaders() }
+    headers: { 'Content-Type': 'application/json', ...corsHeaders(req) }
   });
-}
-
-function corsHeaders() {
-  return {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET,POST,DELETE,OPTIONS,PATCH',
-    'Access-Control-Allow-Headers': 'Content-Type'
-  };
 }

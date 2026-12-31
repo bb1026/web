@@ -7,7 +7,7 @@ zone_id = "df09b3a563bde936907cc7c4a710f942"
 
 compatibility_date = "2025-07-08"
 
-workers_dev = true
+workers_dev = false
 
 routes = ["message.0515364.xyz/*"]
 
@@ -18,3 +18,7 @@ enabled = true
 binding = "BUCKET"
 bucket_name = "message"
 preview_bucket_name = "message"
+
+[[services]]
+binding = "SSO"
+service = "sso"
