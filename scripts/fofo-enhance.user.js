@@ -1,12 +1,12 @@
 // ==UserScript==
-// @name         FoFo 播放增强（上一集 / 下一集 / 播放历史 / 自动连播）
+// @name         FoFo 播放增强（跳广告 / 清晰度 / 换线路 / 选集 / 小窗 / 连播 / 历史）
 // @namespace    doubao.fofo.enhance
-// @version      1.2.1
-// @description  在影片详情页加"上一集、下一集"按钮、播放历史面板与自动连播；首页/列表页显示"继续观看"卡片；只读页面已有的 urlList 和 play()，不改动任何接口
+// @version      1.3.0
+// @description  详情页增强：上一集、下一集、自动连播、片头片尾按秒跳广告、清晰度切换、线路切换、选集面板、小窗播放、倍速、播放进度记忆、播放历史；首页显示"继续观看"卡片。只读页面已有的 urlList / play() / hls，不改动任何接口
 // @match        *://*/*
-// @updateURL    https://cdn.jsdelivr.net/gh/bb1026/web@main/scripts/fofo-enhance.user.js
-// @downloadURL  https://cdn.jsdelivr.net/gh/bb1026/web@main/scripts/fofo-enhance.user.js
-// @homepageURL  https://0515364.xyz/scripts/fofo-enhance.user.js
+// @updateURL    https://0515364.xyz/scripts/fofo-enhance.user.js
+// @downloadURL  https://0515364.xyz/scripts/fofo-enhance.user.js
+// @homepageURL  https://cdn.jsdelivr.net/gh/bb1026/web@main/scripts/fofo-enhance.user.js
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==
@@ -15,21 +15,34 @@
     'use strict';
 
     var HKEY = 'fofo_history_v1';     // 播放历史
-    var AKEY = 'fofo_autonext_v1';    // 自动连播开关
+    var AKEY = 'fofo_autonext_v1';    // 自动连播
     var RKEY = 'fofo_resume_v1';      // 跨页续播（sessionStorage）
+    var SKEY = 'fofo_settings_v1';    // 片头/片尾跳过秒数、倍速
+    var PKEY = 'fofo_pos_v1';         // 每集播放进度
 
-    var state = { line: 0, idx: 0, sid: null, autoNext: localStorage.getItem(AKEY) === '1' };
-    var list, lineNames, video, rawPlay, wrapped = false;
+    function readJSON(k, def) {
+        try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? def : v; } catch (e) { return def; }
+    }
 
-    /* ---------------- 等页面把 urlList / play 准备好 ---------------- */
+    var setting = readJSON(SKEY, { skipStart: 0, skipEnd: 0, rate: 1 });
+    if (typeof setting.skipStart !== 'number') setting.skipStart = 0;
+    if (typeof setting.skipEnd !== 'number') setting.skipEnd = 0;
+    if (typeof setting.rate !== 'number') setting.rate = 1;
+
+    var state = {
+        line: 0, idx: 0, sid: null,
+        autoNext: localStorage.getItem(AKEY) === '1',
+        skipStart: setting.skipStart, skipEnd: setting.skipEnd, rate: setting.rate
+    };
+    var list, lineNames, video, rawPlay, wrapped = false, lastPosSave = 0, curTitle = '';
+
     function boot(times) {
         times = times || 0;
         var ok = window.urlList && window.urlList.url_list && window.urlList.url_list.length &&
                  typeof window.play === 'function' && document.getElementById('video');
         if (ok) { init(); return; }
-        // 首页 / 列表页 / 搜索页：没有播放器，3 秒内仍无 #video 就当非详情页，改显示"继续观看"卡片
         if (times >= 12 && !document.getElementById('video')) { showHomeCard(); return; }
-        if (times > 40) return;                       // 10 秒还没好就放弃，非详情页直接退出
+        if (times > 40) return;
         setTimeout(function () { boot(times + 1); }, 250);
     }
 
@@ -40,22 +53,17 @@
         curTitle = pickTitle();
         hookPlay();
         renderBar();
+        hookVideo();
         restoreResume();
-        bindKeys();
-        render();
-        watchEnded();
-        // 页面自己会在 ready 时播第 1 集，那次调用发生在我们接管之前，这里补一条记录
         setTimeout(function () {
             if (!state.sid && list[0] && list[0][0]) {
                 state.sid = String(list[0][0].sid);
                 pushHistory();
                 render();
             }
+            refreshQuality();
         }, 1500);
     }
-
-    /* ---------------- 基本工具 ---------------- */
-    var curTitle = '';
 
     function pickTitle() {
         var t = document.title || '';
@@ -78,7 +86,6 @@
         return it ? (it.title || ('第' + (state.idx + 1) + '集')) : '—';
     }
 
-    /* ---------------- 接管 play() ---------------- */
     function hookPlay() {
         if (wrapped || typeof window.play !== 'function') return;
         rawPlay = window.play;
@@ -88,15 +95,17 @@
                 state.line = p.line;
                 state.idx = p.idx;
                 state.sid = String(sid);
+                if (video) { video.__fofoSkipDone = false; video.__fofoEndDone = false; }
                 render();
                 pushHistory();
             }
-            return rawPlay.apply(this, arguments);
+            var r = rawPlay.apply(this, arguments);
+            setTimeout(function () { refreshQuality(); applyRate(); }, 1200);
+            return r;
         };
         wrapped = true;
     }
 
-    /* ---------------- 上一集 / 下一集 ---------------- */
     function go(delta) {
         var arr = list[state.line];
         if (!arr) return;
@@ -104,27 +113,100 @@
         if (next < 0) { toast('已经是第一集了'); return; }
         if (next >= arr.length) {
             var nl = state.line + 1;
-            if (nl < list.length && list[nl].length) {          // 本线路看完，自动跳到下一条线路的第 1 集
+            if (nl < list.length && list[nl].length) {
                 window.play(list[nl][0].sid);
                 toast('本线路已看完，已切到 ' + (lineNames[nl] || ('线路' + (nl + 1))) + ' 第 1 集');
-            } else {
-                toast('已经是最后一集了');
-            }
+            } else { toast('已经是最后一集了'); }
             return;
         }
         window.play(arr[next].sid);
     }
 
-    /* ---------------- 播放完自动下一集 ---------------- */
-    function watchEnded() {
+    function hookVideo() {
         if (!video || video.__fofoHooked) return;
         video.__fofoHooked = true;
-        video.addEventListener('ended', function () {
-            if (state.autoNext) go(1);
+        video.addEventListener('loadedmetadata', function () { applyStartSkip(); applyRate(); });
+        video.addEventListener('play', function () { applyStartSkip(); applyRate(); });
+        video.addEventListener('timeupdate', function () {
+            if (!video.duration) return;
+            if (state.skipEnd > 0 && !video.__fofoEndDone &&
+                video.duration - video.currentTime <= state.skipEnd) {
+                video.__fofoEndDone = true;
+                if (state.autoNext) { go(1); }
+                else { try { video.currentTime = video.duration; } catch (e) {} }
+            }
+            var now = Date.now();
+            if (now - lastPosSave > 5000 && state.sid) {
+                lastPosSave = now;
+                var pos = readJSON(PKEY, {});
+                pos[state.sid] = Math.round(video.currentTime);
+                try { localStorage.setItem(PKEY, JSON.stringify(pos)); } catch (e) {}
+            }
         });
+        video.addEventListener('ended', function () { if (state.autoNext) go(1); });
     }
 
-    /* ---------------- 播放历史 ---------------- */
+    function applyStartSkip() {
+        if (!video || video.__fofoSkipDone || !video.duration) return;
+        var want = state.skipStart;
+        var pos = readJSON(PKEY, {})[state.sid];
+        if (pos && pos > (want || 0) + 3 && pos < video.duration - 5) want = pos;
+        if (want > 0 && want < video.duration - 5) {
+            video.__fofoSkipDone = true;
+            try { video.currentTime = want; } catch (e) {}
+            if (want === state.skipStart && state.skipStart > 0) toast('已跳过片头 ' + state.skipStart + ' 秒');
+        } else { video.__fofoSkipDone = true; }
+    }
+
+    function applyRate() {
+        if (video && state.rate) { try { video.playbackRate = state.rate; } catch (e) {} }
+    }
+
+    function qualityLevels() {
+        var h = window.hls;
+        if (!h || !h.levels || !h.levels.length) return [];
+        var out = [];
+        for (var i = 0; i < h.levels.length; i++) {
+            var l = h.levels[i];
+            out.push({ i: i, name: l.height ? (l.height + 'P') : (Math.round((l.bitrate || 0) / 1000) + 'k') });
+        }
+        return out;
+    }
+
+    function refreshQuality() {
+        if (!selQuality) return;
+        var lv = qualityLevels();
+        var h = window.hls;
+        var cur = h && typeof h.currentLevel === 'number' ? h.currentLevel : -1;
+        var html = '<option value="-1">自动</option>';
+        for (var k = 0; k < lv.length; k++) {
+            html += '<option value="' + lv[k].i + '"' + (lv[k].i === cur ? ' selected' : '') + '>' + lv[k].name + '</option>';
+        }
+        selQuality.innerHTML = html;
+        selQuality.disabled = lv.length === 0;
+    }
+
+    function switchLine(lineIdx) {
+        var arr = list[lineIdx];
+        if (!arr || !arr.length) return;
+        var idx = Math.min(state.idx, arr.length - 1);
+        window.play(arr[idx].sid);
+        toast('已切到 ' + (lineNames[lineIdx] || ('线路' + (lineIdx + 1))) + ' 第 ' + (idx + 1) + ' 集');
+    }
+
+    function pip() {
+        if (!video) return;
+        if (document.pictureInPictureElement) { document.exitPictureInPicture(); return; }
+        if (video.requestPictureInPicture) {
+            video.requestPictureInPicture().catch(function () { toast('这个浏览器不支持小窗'); });
+        } else if (video.webkitSetPresentationMode) {
+            try {
+                video.webkitSetPresentationMode(
+                    video.webkitPresentationMode === 'picture-in-picture' ? 'inline' : 'picture-in-picture');
+            } catch (e) { toast('这个浏览器不支持小窗'); }
+        } else { toast('这个浏览器不支持小窗'); }
+    }
+
     function readHistory() {
         try { return JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch (e) { return []; }
     }
@@ -132,19 +214,14 @@
     function pushHistory() {
         var arr = readHistory();
         var rec = {
-            id: location.pathname,
-            url: location.origin + location.pathname,
-            title: curTitle,
-            line: lineNames[state.line] || '',
-            ep: epTitle(),
-            sid: state.sid,
-            t: Date.now()
+            id: location.pathname, url: location.origin + location.pathname, title: curTitle,
+            line: lineNames[state.line] || '', ep: epTitle(), sid: state.sid, t: Date.now()
         };
         arr = arr.filter(function (x) { return !(x.id === rec.id && x.ep === rec.ep && x.line === rec.line); });
         arr.unshift(rec);
         if (arr.length > 300) arr = arr.slice(0, 300);
         localStorage.setItem(HKEY, JSON.stringify(arr));
-        if (panel && panel.style.display === 'block') renderHistory();
+        if (histPanel && histPanel.style.display === 'block') renderHistory();
     }
 
     function ago(ts) {
@@ -158,10 +235,7 @@
     }
 
     function jump(rec) {
-        if (rec.id === location.pathname && locate(rec.sid)) {
-            window.play(rec.sid);
-            return;
-        }
+        if (rec.id === location.pathname && locate(rec.sid)) { window.play(rec.sid); return; }
         sessionStorage.setItem(RKEY, JSON.stringify({ id: rec.id, sid: rec.sid }));
         location.href = rec.url;
     }
@@ -178,15 +252,13 @@
         } catch (e) {}
     }
 
-    /* ---------------- 首页 / 列表页：继续观看卡片 ---------------- */
     var homeCard;
 
     function showHomeCard() {
         if (homeCard || document.querySelector('.fofo-home-card')) return;
         if (sessionStorage.getItem('fofo_home_off') === '1' || !document.body) return;
         var arr = readHistory();
-        if (!arr.length) return;                      // 没看过东西就不打扰
-
+        if (!arr.length) return;
         var box = document.createElement('div');
         box.className = 'fofo-home-card';
         css(box, {
@@ -195,49 +267,39 @@
             borderRadius: '8px', boxShadow: '0 8px 24px rgba(0,0,0,.45)',
             zIndex: '999999', fontSize: '13px', overflow: 'hidden', lineHeight: '1.5'
         });
-
         var html = '<div style="display:flex;align-items:center;justify-content:space-between;' +
-                   'padding:8px 10px;border-bottom:1px solid #3a3f47;background:#272b33">' +
-                   '<b>继续观看</b>' +
-                   '<a href="javascript:;" data-act="close" style="color:#888;text-decoration:none;font-size:12px">收起</a>' +
-                   '</div>';
+                   'padding:8px 10px;border-bottom:1px solid #3a3f47;background:#272b33"><b>继续观看</b>' +
+                   '<a href="javascript:;" data-act="close" style="color:#888;text-decoration:none;font-size:12px">收起</a></div>';
         arr.slice(0, 6).forEach(function (r, i) {
             html += '<div data-item="' + i + '" style="padding:8px 10px;border-bottom:1px solid #2b2f36;cursor:pointer">' +
                     '<div style="color:#ffb400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
                     (r.title || '未知影片') + (r.ep ? ' · ' + r.ep : '') + '</div>' +
-                    '<div style="color:#8b9099;font-size:12px">' + (r.line || '') + ' · ' + ago(r.t) + '</div>' +
-                    '</div>';
+                    '<div style="color:#8b9099;font-size:12px">' + (r.line || '') + ' · ' + ago(r.t) + '</div></div>';
         });
         box.innerHTML = html;
-
         box.onclick = function (e) {
             var a = e.target.closest ? e.target.closest('a') : null;
             if (a) {
-                if (a.dataset.act === 'close') {
-                    sessionStorage.setItem('fofo_home_off', '1');
-                    box.style.display = 'none';
-                }
+                if (a.dataset.act === 'close') { sessionStorage.setItem('fofo_home_off', '1'); box.style.display = 'none'; }
                 return;
             }
             var item = e.target.closest ? e.target.closest('[data-item]') : null;
             if (!item) return;
             var rec = readHistory()[parseInt(item.dataset.item, 10)];
-            if (rec) jump(rec);                       // 跳到详情页并自动播到那一集
+            if (rec) jump(rec);
         };
-
         document.body.appendChild(box);
         homeCard = box;
     }
 
-    /* ---------------- UI ---------------- */
-    var bar, btnPrev, btnNext, labNow, btnAuto, btnHist, panel;
+    var bar, btnPrev, btnNext, labNow, btnAuto, btnHist, btnEp, btnSet, btnPip,
+        selLine, selQuality, selRate, histPanel, epPanel, setPanel;
 
     function css(el, obj) { for (var k in obj) el.style[k] = obj[k]; }
 
     function renderBar() {
         var anchor = document.querySelector('article.article-content') || video;
         if (!anchor || document.querySelector('.fofo-enh-bar')) return;
-
         bar = document.createElement('div');
         bar.className = 'fofo-enh-bar';
         css(bar, {
@@ -245,26 +307,44 @@
             margin: '8px 0 12px', padding: '8px 10px', background: '#20232a',
             borderRadius: '6px', color: '#eee', fontSize: '14px', lineHeight: '1.6'
         });
-
         btnPrev = mkBtn('⏮ 上一集', function () { go(-1); });
         labNow = document.createElement('span');
         css(labNow, { padding: '4px 8px', color: '#ffb400', fontWeight: 'bold' });
         btnNext = mkBtn('下一集 ⏭', function () { go(1); });
+        selLine = mkSelect(function (v) { switchLine(parseInt(v, 10)); });
+        selQuality = mkSelect(function (v) {
+            var h = window.hls;
+            if (!h) return;
+            var n = parseInt(v, 10);
+            h.currentLevel = n >= 0 ? n : -1;
+            toast(n < 0 ? '清晰度：自动' : '已切到 ' + selQuality.options[selQuality.selectedIndex].text);
+        });
+        selQuality.disabled = true;
+        selQuality.title = '等播放开始后可切换清晰度';
+        selRate = mkSelect(function (v) {
+            state.rate = parseFloat(v); setting.rate = state.rate; saveSetting(); applyRate();
+            toast('倍速：' + state.rate + '×');
+        });
+        [0.75, 1, 1.25, 1.5, 2].forEach(function (r) {
+            var o = document.createElement('option');
+            o.value = r; o.textContent = r + '×';
+            selRate.appendChild(o);
+        });
+        selRate.value = String(state.rate || 1);
+        btnEp = mkBtn('📑 选集', function () { togglePanel('ep'); });
+        btnSet = mkBtn('⚙ 设置', function () { togglePanel('set'); });
+        btnPip = mkBtn('🪟 小窗', pip);
         btnAuto = mkBtn('', function () {
             state.autoNext = !state.autoNext;
             localStorage.setItem(AKEY, state.autoNext ? '1' : '0');
             render();
         });
-        btnHist = mkBtn('📜 播放历史', function () { togglePanel(); });
-
-        bar.appendChild(btnPrev);
-        bar.appendChild(labNow);
-        bar.appendChild(btnNext);
-        bar.appendChild(btnAuto);
-        bar.appendChild(btnHist);
+        btnHist = mkBtn('📜 历史', function () { togglePanel('hist'); });
+        [btnPrev, labNow, btnNext, selLine, selQuality, selRate, btnEp, btnPip, btnAuto, btnHist, btnSet]
+            .forEach(function (el) { bar.appendChild(el); });
         anchor.parentNode.insertBefore(bar, anchor.nextSibling);
-
-        buildPanel();
+        buildPanels();
+        fillLines();
     }
 
     function mkBtn(text, fn) {
@@ -272,7 +352,7 @@
         b.type = 'button';
         b.textContent = text;
         css(b, {
-            padding: '5px 12px', border: '1px solid #3a3f47', borderRadius: '4px',
+            padding: '5px 10px', border: '1px solid #3a3f47', borderRadius: '4px',
             background: '#2c3038', color: '#eee', cursor: 'pointer', fontSize: '13px'
         });
         b.onmouseenter = function () { b.style.background = '#3a4048'; };
@@ -281,73 +361,165 @@
         return b;
     }
 
-    function buildPanel() {
-        panel = document.createElement('div');
-        panel.className = 'fofo-enh-panel';
-        css(panel, {
-            display: 'none', position: 'fixed', right: '20px', bottom: '20px', width: '320px',
-            maxHeight: '55vh', overflowY: 'auto', background: '#20232a', color: '#eee',
+    function mkSelect(fn) {
+        var s = document.createElement('select');
+        css(s, {
+            padding: '5px 6px', border: '1px solid #3a3f47', borderRadius: '4px',
+            background: '#2c3038', color: '#eee', fontSize: '13px', maxWidth: '130px'
+        });
+        s.onchange = function () { fn(s.value); };
+        return s;
+    }
+
+    function fillLines() {
+        selLine.innerHTML = '';
+        for (var i = 0; i < list.length; i++) {
+            var o = document.createElement('option');
+            o.value = i;
+            o.textContent = lineNames[i] || ('线路' + (i + 1));
+            selLine.appendChild(o);
+        }
+        selLine.value = String(state.line);
+    }
+
+    function mkPanel() {
+        var p = document.createElement('div');
+        css(p, {
+            display: 'none', position: 'fixed', right: '20px', bottom: '20px', width: '340px',
+            maxHeight: '60vh', overflowY: 'auto', background: '#20232a', color: '#eee',
             border: '1px solid #3a3f47', borderRadius: '8px', boxShadow: '0 8px 24px rgba(0,0,0,.45)',
             zIndex: '999999', fontSize: '13px'
         });
-        document.body.appendChild(panel);
+        return p;
     }
 
-    function togglePanel() {
-        if (!panel) return;
-        panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
-        if (panel.style.display === 'block') renderHistory();
+    function buildPanels() {
+        histPanel = mkPanel(); epPanel = mkPanel(); setPanel = mkPanel();
+        document.body.appendChild(histPanel);
+        document.body.appendChild(epPanel);
+        document.body.appendChild(setPanel);
+    }
+
+    function head(title) {
+        return '<div style="display:flex;align-items:center;justify-content:space-between;' +
+               'padding:8px 10px;border-bottom:1px solid #3a3f47;background:#272b33"><b>' + title + '</b>' +
+               '<a href="javascript:;" data-act="close" style="color:#888;text-decoration:none;font-size:12px">关闭</a></div>';
+    }
+
+    function togglePanel(which) {
+        var map = { hist: histPanel, ep: epPanel, set: setPanel };
+        var target = map[which];
+        ['hist', 'ep', 'set'].forEach(function (k) {
+            if (map[k] && map[k] !== target) map[k].style.display = 'none';
+        });
+        if (!target) return;
+        if (target.style.display === 'block') { target.style.display = 'none'; return; }
+        target.style.display = 'block';
+        if (which === 'hist') renderHistory();
+        if (which === 'ep') renderEpisodes();
+        if (which === 'set') renderSettings();
     }
 
     function renderHistory() {
         var arr = readHistory();
-        var html = '<div style="display:flex;align-items:center;justify-content:space-between;' +
-                   'padding:8px 10px;border-bottom:1px solid #3a3f47">' +
-                   '<b>播放历史</b><span>' +
-                   '<a href="javascript:;" data-act="clear" style="color:#888;margin-right:10px">清空</a>' +
-                   '<a href="javascript:;" data-act="close" style="color:#888">关闭</a></span></div>';
+        var html = head('播放历史');
         if (!arr.length) {
             html += '<div style="padding:16px;color:#888">还没有记录，点一集开始吧</div>';
         } else {
-            html += '<div>';
             arr.slice(0, 100).forEach(function (r, i) {
                 html += '<div data-item="' + i + '" style="padding:8px 10px;border-bottom:1px solid #2b2f36;cursor:pointer">' +
                         '<div style="color:#ffb400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
                         r.title + ' · ' + r.ep + '</div>' +
-                        '<div style="color:#8b9099;font-size:12px">' + (r.line || '') + ' · ' + ago(r.t) + '</div>' +
-                        '</div>';
+                        '<div style="color:#8b9099;font-size:12px">' + (r.line || '') + ' · ' + ago(r.t) + '</div></div>';
             });
-            html += '</div>';
+            html += '<div style="padding:8px 10px;text-align:center">' +
+                    '<a href="javascript:;" data-act="clear" style="color:#888;text-decoration:none">清空历史</a></div>';
         }
-        panel.innerHTML = html;
-        panel.onclick = function (e) {
+        histPanel.innerHTML = html;
+        histPanel.onclick = function (e) {
             var a = e.target.closest ? e.target.closest('a') : null;
             if (a) {
                 if (a.dataset.act === 'clear') {
                     if (confirm('清空全部播放历史？')) { localStorage.removeItem(HKEY); renderHistory(); }
-                } else if (a.dataset.act === 'close') {
-                    panel.style.display = 'none';
-                }
+                } else if (a.dataset.act === 'close') { histPanel.style.display = 'none'; }
                 return;
             }
             var item = e.target.closest ? e.target.closest('[data-item]') : null;
             if (item) {
                 var rec = readHistory()[parseInt(item.dataset.item, 10)];
-                if (rec) { togglePanel(); jump(rec); }
+                if (rec) { histPanel.style.display = 'none'; jump(rec); }
             }
         };
+    }
+
+    function renderEpisodes() {
+        var arr = list[state.line] || [];
+        var html = head('选集 · ' + (lineNames[state.line] || '') + '（共 ' + arr.length + ' 集）');
+        html += '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px">';
+        arr.forEach(function (it, i) {
+            var on = i === state.idx;
+            html += '<a href="javascript:;" data-ep="' + i + '" style="text-align:center;padding:6px 2px;border-radius:4px;' +
+                    'border:1px solid ' + (on ? '#ffb400' : '#3a3f47') + ';color:' + (on ? '#ffb400' : '#ddd') +
+                    ';text-decoration:none;font-size:12px">' + (i + 1) + '</a>';
+        });
+        html += '</div>';
+        epPanel.innerHTML = html;
+        epPanel.onclick = function (e) {
+            var a = e.target.closest ? e.target.closest('a') : null;
+            if (!a) return;
+            if (a.dataset.act === 'close') { epPanel.style.display = 'none'; return; }
+            if (a.dataset.ep != null) {
+                var it = list[state.line][parseInt(a.dataset.ep, 10)];
+                if (it) window.play(it.sid);
+            }
+        };
+        var cur = epPanel.querySelector('[data-ep="' + state.idx + '"]');
+        if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'center' });
+    }
+
+    function renderSettings() {
+        var inp = 'style="width:70px;background:#2c3038;color:#eee;border:1px solid #3a3f47;border-radius:4px;padding:2px 6px"';
+        var html = head('设置');
+        html += '<div style="padding:12px 10px;line-height:2.1">' +
+                '<div>片头广告跳过 <input data-k="skipStart" type="number" min="0" step="5" value="' + state.skipStart + '" ' + inp + '> 秒</div>' +
+                '<div>片尾广告跳过 <input data-k="skipEnd" type="number" min="0" step="5" value="' + state.skipEnd + '" ' + inp + '> 秒</div>' +
+                '<div style="color:#8b9099;font-size:12px;line-height:1.6">片头填 90 就每次开局从 90 秒开始；片尾填 30 就是剩 30 秒时直接进下一集（需开着自动连播）。看过的集会自动续到上次进度。填 0 表示不跳。</div>' +
+                '<div style="margin-top:8px"><button data-act="save" style="padding:5px 14px;background:#2c3038;color:#eee;' +
+                'border:1px solid #3a3f47;border-radius:4px;cursor:pointer">保存</button></div></div>';
+        setPanel.innerHTML = html;
+        setPanel.onclick = function (e) {
+            var t = e.target;
+            if (t.dataset && t.dataset.act === 'close') { setPanel.style.display = 'none'; return; }
+            if (t.dataset && t.dataset.act === 'save') {
+                state.skipStart = Math.max(0, parseInt(setPanel.querySelector('[data-k="skipStart"]').value, 10) || 0);
+                state.skipEnd = Math.max(0, parseInt(setPanel.querySelector('[data-k="skipEnd"]').value, 10) || 0);
+                if (video) { video.__fofoSkipDone = false; video.__fofoEndDone = false; }
+                saveSetting();
+                setPanel.style.display = 'none';
+                toast('已保存：片头跳 ' + state.skipStart + ' 秒，片尾跳 ' + state.skipEnd + ' 秒');
+            }
+        };
+    }
+
+    function saveSetting() {
+        setting.skipStart = state.skipStart;
+        setting.skipEnd = state.skipEnd;
+        setting.rate = state.rate;
+        try { localStorage.setItem(SKEY, JSON.stringify(setting)); } catch (e) {}
     }
 
     function render() {
         if (!bar) return;
         var arr = list[state.line] || [];
         labNow.textContent = epTitle() + (lineNames[state.line] ? ' · ' + lineNames[state.line] : '');
+        if (selLine) selLine.value = String(state.line);
         btnAuto.textContent = '自动连播：' + (state.autoNext ? '开' : '关');
         btnAuto.style.borderColor = state.autoNext ? '#ffb400' : '#3a3f47';
         btnPrev.disabled = state.idx <= 0;
         btnPrev.style.opacity = state.idx <= 0 ? 0.45 : 1;
         btnNext.disabled = state.idx >= arr.length - 1;
         btnNext.style.opacity = state.idx >= arr.length - 1 ? 0.45 : 1;
+        refreshQuality();
     }
 
     function toast(msg) {
@@ -362,14 +534,11 @@
         setTimeout(function () { d.remove(); }, 1800);
     }
 
-    /* ---------------- 快捷键 ---------------- */
-    function bindKeys() {
-        document.addEventListener('keydown', function (e) {
-            if (!e.altKey || e.ctrlKey || e.metaKey) return;
-            if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-            if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-        });
-    }
+    document.addEventListener('keydown', function (e) {
+        if (!e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    });
 
     boot();
 })();
