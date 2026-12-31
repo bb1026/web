@@ -1,11 +1,12 @@
 // ==UserScript==
 // @name         FoFo 播放增强（上一集 / 下一集 / 播放历史 / 自动连播）
 // @namespace    doubao.fofo.enhance
-// @version      1.2.0
+// @version      1.2.1
 // @description  在影片详情页加"上一集、下一集"按钮、播放历史面板与自动连播；首页/列表页显示"继续观看"卡片；只读页面已有的 urlList 和 play()，不改动任何接口
 // @match        *://*/*
-// @updateURL    https://0515364.xyz/scripts/fofo-enhance.user.js
-// @downloadURL  https://0515364.xyz/scripts/fofo-enhance.user.js
+// @updateURL    https://cdn.jsdelivr.net/gh/bb1026/web@main/scripts/fofo-enhance.user.js
+// @downloadURL  https://cdn.jsdelivr.net/gh/bb1026/web@main/scripts/fofo-enhance.user.js
+// @homepageURL  https://0515364.xyz/scripts/fofo-enhance.user.js
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==
