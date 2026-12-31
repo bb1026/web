@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FoFo 播放增强（上一集 / 下一集 / 播放历史 / 自动连播）
 // @namespace    doubao.fofo.enhance
-// @version      1.4.2
+// @version      1.4.3
 // @description  详情页增强：上一集、下一集、自动连播、片头片尾按秒跳广告、清晰度切换、线路切换、选集面板、小窗播放、倍速、播放进度记忆、播放历史（同一部剧只留最近一集，最多 30 条，可单条删除）；首页显示"继续观看"卡片。只读页面已有的 urlList / play() / hls，不改动任何接口
 // @match        *://*/*
 // @updateURL    https://cdn.jsdelivr.net/gh/bb1026/web@main/scripts/fofo-enhance.user.js
@@ -503,21 +503,68 @@
         setPanel.innerHTML = html;
         setPanel.onclick = function (e) {
             var t = e.target;
-            if (t.dataset && t.dataset.act === 'close') { setPanel.style.display = 'none'; return; }
-            if (t.dataset && t.dataset.act === 'save') {
-                state.skipStart = Math.max(0, parseInt(setPanel.querySelector('[data-k="skipStart"]').value, 10) || 0);
-                state.skipEnd = Math.max(0, parseInt(setPanel.querySelector('[data-k="skipEnd"]').value, 10) || 0);
-                setting.histLimit = Math.min(30, Math.max(1,
-                    parseInt(setPanel.querySelector('[data-k="histLimit"]').value, 10) || 30));
-                if (video) { video.__fofoSkipDone = false; video.__fofoEndDone = false; }
-                saveSetting();
-                // 立刻按新的条数裁剪
-                var a2 = readHistory().slice(0, setting.histLimit);
-                try { localStorage.setItem(HKEY, JSON.stringify(a2)); } catch (e) {}
-                setPanel.style.display = 'none';
-                toast('已保存：片头跳 ' + state.skipStart + ' 秒，片尾跳 ' + state.skipEnd + ' 秒，历史保留 ' + setting.histLimit + ' 条');
+            if (t.dataset && t.dataset.act === 'close') {
+                if (hasSettingChanged()) commitSettings(); else cancelPanel();
+                return;
             }
+            if (t.dataset && t.dataset.act === 'save') { commitSettings(); }
         };
+    }
+
+    /* 设置面板里填的值真正落地；silent=true 表示被"点外面/按 Esc"触发的自动保存 */
+    function commitSettings() {
+        if (!setPanel || setPanel.style.display !== 'block') return;
+        var i1 = setPanel.querySelector('[data-k="skipStart"]');
+        var i2 = setPanel.querySelector('[data-k="skipEnd"]');
+        var i3 = setPanel.querySelector('[data-k="histLimit"]');
+        if (i1) state.skipStart = Math.max(0, parseInt(i1.value, 10) || 0);
+        if (i2) state.skipEnd = Math.max(0, parseInt(i2.value, 10) || 0);
+        if (i3) setting.histLimit = Math.min(30, Math.max(1, parseInt(i3.value, 10) || 30));
+        if (video) { video.__fofoSkipDone = false; video.__fofoEndDone = false; }
+        saveSetting();
+        var a2 = readHistory().slice(0, setting.histLimit);
+        try { localStorage.setItem(HKEY, JSON.stringify(a2)); } catch (e) {}
+        setPanel.style.display = 'none';
+        toast('已保存：片头跳 ' + state.skipStart + ' 秒，片尾跳 ' + state.skipEnd + ' 秒，历史保留 ' + setting.histLimit + ' 条');
+    }
+
+    /* 关闭所有面板；设置面板还有改动就直接保存，等于"点旁边就保存" */
+    function closePanels() {
+        if (setPanel && setPanel.style.display === 'block' && hasSettingChanged()) commitSettings();
+        [histPanel, epPanel, setPanel].forEach(function (p) { if (p) p.style.display = 'none'; });
+    }
+
+    function cancelPanel() {
+        setPanel.style.display = 'none';
+    }
+
+    function hasSettingChanged() {
+        if (!setPanel) return false;
+        var i1 = setPanel.querySelector('[data-k="skipStart"]');
+        var i2 = setPanel.querySelector('[data-k="skipEnd"]');
+        var i3 = setPanel.querySelector('[data-k="histLimit"]');
+        if (!i1 || !i2 || !i3) return false;
+        var a = Math.max(0, parseInt(i1.value, 10) || 0);
+        var b = Math.max(0, parseInt(i2.value, 10) || 0);
+        var c = Math.min(30, Math.max(1, parseInt(i3.value, 10) || 30));
+        return a !== state.skipStart || b !== state.skipEnd || c !== setting.histLimit;
+    }
+
+    /* 点击页面任何别的地方（工具条和面板以外）就收起面板 */
+    function bindOutsideClick() {
+        document.addEventListener('mousedown', function (e) {
+            var t = e.target;
+            if (!t || !t.closest) return;
+            if (t.closest('.fofo-enh-bar')) return;
+            if (t.closest('.fofo-home-card')) return;
+            if (histPanel && histPanel.contains(t)) return;
+            if (epPanel && epPanel.contains(t)) return;
+            if (setPanel && setPanel.contains(t)) return;
+            closePanels();
+        }, true);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closePanels();
+        });
     }
 
     function saveSetting() {
@@ -561,4 +608,5 @@
     });
 
     boot();
+    bindOutsideClick();
 })();
