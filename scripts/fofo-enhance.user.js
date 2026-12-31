@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FoFo 播放增强（上一集 / 下一集 / 播放历史 / 自动连播）
 // @namespace    doubao.fofo.enhance
-// @version      1.4.4
+// @version      1.5.0
 // @description  详情页增强：上一集、下一集、自动连播、片头片尾按秒跳广告、清晰度切换、线路切换、选集面板、小窗播放、倍速、播放进度记忆、播放历史（同一部剧只留最近一集，最多 30 条，可单条删除）；首页显示"继续观看"卡片。只读页面已有的 urlList / play() / hls，不改动任何接口
 // @match        *://*/*
 // @updateURL    https://cdn.jsdelivr.net/gh/bb1026/web@latest/scripts/fofo-enhance.user.js
@@ -14,9 +14,13 @@
 (function () {
     'use strict';
 
+    var BOOT_TS = Date.now();   // 页面加载时刻
+    var userActed = false;      // 用户有没有真的点过东西
+
     var HKEY = 'fofo_history_v1';     // 播放历史
     var AKEY = 'fofo_autonext_v1';    // 自动连播
     var RKEY = 'fofo_resume_v1';      // 跨页续播（sessionStorage）
+    var LKEY = 'fofo_last_v1';        // 每部剧最近看的集（刷新后回到这一集）
     var SKEY = 'fofo_settings_v1';    // 片头/片尾跳过秒数、倍速
     var PKEY = 'fofo_pos_v1';         // 每集播放进度
 
@@ -63,6 +67,7 @@
                 render();
             }
             refreshQuality();
+            maybeRestore();
         }, 1500);
     }
 
@@ -99,6 +104,8 @@
                 if (video) { video.__fofoSkipDone = false; video.__fofoEndDone = false; }
                 render();
                 pushHistory();
+                saveLast(sid, p.line, p.idx);
+                if (seekWatch) { clearInterval(seekWatch); seekWatch = null; }
             }
             var r = rawPlay.apply(this, arguments);
             setTimeout(function () { refreshQuality(); applyRate(); }, 1200);
@@ -147,16 +154,64 @@
         video.addEventListener('ended', function () { if (state.autoNext) go(1); });
     }
 
+    var lastUserAct = 0;
+    function markUserAct() { lastUserAct = Date.now(); userActed = true; }
+    document.addEventListener('mousedown', markUserAct, true);
+    document.addEventListener('keydown', markUserAct, true);
+    document.addEventListener('touchstart', markUserAct, true);
+
+    var seekWatch = null;
+    /* 跳到指定位置并守护几秒：被播放器回退就再跳一次，莫名暂停就再播一次 */
+    function skipTo(dest) {
+        if (!video) return;
+        if (seekWatch) { clearInterval(seekWatch); seekWatch = null; }
+        var attempts = 0;
+        function seekOnce() {
+            attempts++;
+            try { video.currentTime = dest; } catch (e) {}
+            try { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+            var tick = 0;
+            seekWatch = setInterval(function () {
+                tick++;
+                if (!video || tick > 15) { clearInterval(seekWatch); seekWatch = null; return; }
+                if (Date.now() - lastUserAct < 3000) { clearInterval(seekWatch); seekWatch = null; return; }
+                if (!video.seeking && video.currentTime < dest - 8) {
+                    clearInterval(seekWatch); seekWatch = null;
+                    if (attempts < 3) seekOnce();
+                    return;
+                }
+                if (video.paused && video.currentTime > dest - 8) {
+                    try { var pr2 = video.play(); if (pr2 && pr2.catch) pr2.catch(function () {}); } catch (e) {}
+                }
+            }, 400);
+        }
+        seekOnce();
+    }
+
     function applyStartSkip() {
         if (!video || video.__fofoSkipDone || !video.duration) return;
         var want = state.skipStart;
+        var fromPos = false;
         var pos = readJSON(PKEY, {})[state.sid];
-        if (pos && pos > (want || 0) + 3 && pos < video.duration - 5) want = pos;
-        if (want > 0 && want < video.duration - 5) {
-            video.__fofoSkipDone = true;
-            try { video.currentTime = want; } catch (e) {}
-            if (want === state.skipStart && state.skipStart > 0) toast('已跳过片头 ' + state.skipStart + ' 秒');
-        } else { video.__fofoSkipDone = true; }
+        if (pos && pos > (want || 0) + 3 && pos < video.duration - 30) { want = pos; fromPos = true; }
+        if (!(want > 0 && want < video.duration - 5)) { video.__fofoSkipDone = true; return; }
+        /* 等播放器真把流接上再跳；太早 seek 会被丢弃，画面卡在 0 秒且暂停 */
+        if (video.readyState < 2 && video.currentTime === 0) {
+            if (!video.__fofoSkipWait) {
+                video.__fofoSkipWait = true;
+                var n = 0;
+                var iv = setInterval(function () {
+                    n++;
+                    if (!video || video.__fofoSkipDone || n > 40) { clearInterval(iv); return; }
+                    if (video.readyState >= 2) { clearInterval(iv); video.__fofoSkipWait = false; applyStartSkip(); }
+                }, 500);
+            }
+            return;
+        }
+        video.__fofoSkipDone = true;
+        video.__fofoSkipWait = false;
+        skipTo(want);
+        if (!fromPos && state.skipStart > 0) toast('已跳过片头 ' + state.skipStart + ' 秒');
     }
 
     function applyRate() {
@@ -241,6 +296,29 @@
         if (rec.id === location.pathname && locate(rec.sid)) { window.play(rec.sid); return; }
         sessionStorage.setItem(RKEY, JSON.stringify({ id: rec.id, sid: rec.sid }));
         location.href = rec.url;
+    }
+
+    function saveLast(sid, line, idx) {
+        /* 页面刚打开时的自动起播（通常是第 1 集）不能盖掉上次的集数 */
+        if (!userActed && Date.now() - BOOT_TS < 3000) return;
+        var m = readJSON(LKEY, {});
+        m[location.pathname] = { sid: String(sid), line: line, idx: idx, t: Date.now() };
+        try { localStorage.setItem(LKEY, JSON.stringify(m)); } catch (e) {}
+    }
+
+    var restoredAny = false;
+    /* 刷新或重进详情页：上次看第 N 集，就从第 N 集开始，不要跳回第一集 */
+    function maybeRestore() {
+        if (restoredAny) return;
+        restoredAny = true;
+        var rec = readJSON(LKEY, {})[location.pathname];
+        if (!rec || !rec.sid) return;
+        if (String(rec.sid) === String(state.sid)) return;
+        var p = locate(rec.sid);
+        if (!p) return;
+        window.play(rec.sid);
+        var it = list[p.line] && list[p.line][p.idx];
+        toast('已回到上次看的 ' + (it && it.title ? it.title : ('第' + (p.idx + 1) + '集')));
     }
 
     function restoreResume() {
