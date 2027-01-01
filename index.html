@@ -18,7 +18,11 @@
 html[data-theme=dark]{--bg:#0b0b10;--card:#17171f;--text:#f3f4f6;--muted:#9ca3af;--border:#262633}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
 .wrap{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 40px}
-.top{display:flex;align-items:center;gap:12px;margin-top:14px}
+.top{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.topActions{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-left:auto;margin-top:14px}
+.topActionsMain,.topActionsSub{display:flex;align-items:center;gap:6px}
+.topActions .theme{margin:0}
+.ssoIdentity{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw;font-size:14px;color:var(--muted)}
 .logo{width:52px;height:52px;border-radius:14px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
 h1{font-size:26px;margin:0;white-space:nowrap}.sub{color:var(--muted);margin-top:4px;font-size:14px;white-space:nowrap}
 .theme{margin-left:auto;margin-top:14px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
@@ -74,7 +78,7 @@ h2{font-size:17px;margin:28px 0 12px}
   <div class="top">
     <div class="logo"><i class="fa-solid fa-house"></i></div>
     <div><h1>0515364.xyz</h1><div class="sub">小工具合集 · 点开就能用</div></div>
-    <button class="theme" id="loginBtn">登录</button><button class="theme" id="themeBtn">自动</button>
+    <div class="topActions"><div class="topActionsMain"><span class="ssoIdentity hidden" id="ssoIdentity" data-sso-identity></span><button class="theme" id="loginBtn">登录</button></div><div class="topActionsSub"><button class="theme" id="themeBtn">自动</button></div></div>
   </div>
 
   <div class="announce hidden" id="announce"><i class="fa-solid fa-bullhorn"></i><div class="track"><span class="scroll" id="announceText"></span></div></div>
@@ -341,7 +345,7 @@ h2{font-size:17px;margin:28px 0 12px}
   };
   fetch('/home-api/me').then(function(r){return r.json();}).then(function(d){
     var btn=document.getElementById('loginBtn');
-    if(d.user){isAdmin=true;btn.textContent='退出';document.getElementById('adminPanel').classList.remove('hidden');
+    if(d.user){isAdmin=true;btn.textContent='退出';var idEl=document.getElementById('ssoIdentity');idEl.textContent=(d.user.display||d.user.username||'')+' '+(d.user.role==='admin'?'管理员':d.user.role==='senior'?'高级用户':'普通用户');idEl.classList.remove('hidden');document.getElementById('adminPanel').classList.remove('hidden');
       btn.onclick=function(){fetch('/home-api/logout',{method:'POST'}).then(function(){location.reload();});};}
     else btn.onclick=function(){location.href='/home-api/login';};
     load();
