@@ -223,13 +223,25 @@ async function logoutAdmin() {
 }
 
 async function checkAdmin() {
+  let who = '';
   try {
     const r = await fetch(API_URL + '/__sso/me', { credentials: 'include' });
     const d = await r.json();
     isAdmin = !!d.admin;
+    who = d.who || '';
   } catch { isAdmin = false; }
   if (isAdmin) {
-    document.getElementById('adminEntry').innerHTML = `<button onclick="logoutAdmin()">退出管理</button>`;
+    const span = document.createElement('span');
+    span.textContent = who;
+    span.style.cssText = 'white-space:nowrap;font-size:14px';
+    const btn = document.createElement('button');
+    btn.textContent = '退出管理';
+    btn.style.whiteSpace = 'nowrap';
+    btn.onclick = logoutAdmin;
+    const entry = document.getElementById('adminEntry');
+    entry.innerHTML = '';
+    if (who) entry.appendChild(span);
+    entry.appendChild(btn);
     loadMessages();
   }
 }
