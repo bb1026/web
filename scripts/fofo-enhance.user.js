@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FoFo 播放增强（上一集 / 下一集 / 播放历史 / 自动连播）
 // @namespace    doubao.fofo.enhance
-// @version      1.5.4
+// @version      1.5.5
 // @description  详情页增强：上一集、下一集、自动连播、片头片尾按秒跳广告、清晰度切换、线路切换、选集面板、小窗播放、倍速、播放进度记忆、播放历史（同一部剧只留最近一集，最多 30 条，可单条删除）；首页显示"继续观看"卡片。只读页面已有的 urlList / play() / hls，不改动任何接口
 // @match        *://*/*
 // @updateURL    https://0515364.xyz/scripts/fofo-enhance.user.js
@@ -60,6 +60,9 @@
         renderBar();
         hookVideo();
         restoreResume();
+        ensureCss();
+        markSiteEpisodes();
+        setInterval(markSiteEpisodes, 4000);
         setTimeout(function () {
             if (!state.sid && list[0] && list[0][0]) {
                 state.sid = String(list[0][0].sid);
@@ -105,6 +108,7 @@
                 render();
                 pushHistory();
                 saveLast(sid, p.line, p.idx);
+                markSiteEpisodes();
                 if (seekWatch) { clearInterval(seekWatch); seekWatch = null; }
             }
             var r = rawPlay.apply(this, arguments);
@@ -453,6 +457,39 @@
 
     function css(el, obj) { for (var k in obj) el.style[k] = obj[k]; }
 
+    function ensureCss() {
+        if (document.getElementById('fofo-enh-style')) return;
+        var st = document.createElement('style');
+        st.id = 'fofo-enh-style';
+        st.textContent =
+            'a.fofo-ep-cur{background:#ffb400!important;color:#111!important;font-weight:700!important;' +
+            'border-radius:4px;padding:1px 5px!important}' +
+            'a.fofo-ep-seen{color:#0a8f4a!important;font-weight:600!important}' +
+            'a.fofo-ep-seen.fofo-ep-cur{color:#111!important}';
+        (document.head || document.documentElement).appendChild(st);
+    }
+
+    /* 给站点自己那一排选集按钮打标：当前集 / 看过 / 没看过 */
+    function markSiteEpisodes() {
+        ensureCss();
+        var as = document.querySelectorAll('a[onclick^="play("]');
+        if (!as.length) return;
+        var pos = readJSON(PKEY, {});
+        var cur = String(state.sid || '');
+        for (var i = 0; i < as.length; i++) {
+            var a = as[i];
+            var m = (a.getAttribute('onclick') || '').match(/play\(['"]?(\d+)/);
+            if (!m) continue;
+            var sid = m[1];
+            var seen = (pos[sid] || 0) > 60;
+            var isCur = sid === cur;
+            if (a.classList) {
+                a.classList.toggle('fofo-ep-cur', isCur);
+                a.classList.toggle('fofo-ep-seen', seen && !isCur);
+            }
+        }
+    }
+
     function renderBar() {
         var anchor = document.querySelector('article.article-content') || video;
         if (!anchor || document.querySelector('.fofo-enh-bar')) return;
@@ -624,12 +661,18 @@
     function renderEpisodes() {
         var arr = list[state.line] || [];
         var html = head('选集 · ' + (lineNames[state.line] || '') + '（共 ' + arr.length + ' 集）');
+        var seenMap = readJSON(PKEY, {});
+        html += '<div style="padding:6px 12px 0;color:#8b9099;font-size:12px">橙底=正在播 · 绿字=看过 · 灰字=没看过</div>';
         html += '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px">';
         arr.forEach(function (it, i) {
             var on = i === state.idx;
+            var seen = (seenMap[String(it.sid)] || 0) > 60;
+            var bg = on ? '#ffb400' : (seen ? '#22322a' : 'transparent');
+            var bd = on ? '#ffb400' : (seen ? '#2f6b46' : '#3a3f47');
+            var col = on ? '#111' : (seen ? '#3ddc84' : '#ddd');
             html += '<a href="javascript:;" data-ep="' + i + '" style="text-align:center;padding:6px 2px;border-radius:4px;' +
-                    'border:1px solid ' + (on ? '#ffb400' : '#3a3f47') + ';color:' + (on ? '#ffb400' : '#ddd') +
-                    ';text-decoration:none;font-size:12px">' + (i + 1) + '</a>';
+                    'background:' + bg + ';border:1px solid ' + bd + ';color:' + col +
+                    ';text-decoration:none;font-size:12px' + (on ? ';font-weight:700' : '') + '">' + (i + 1) + '</a>';
         });
         html += '</div>';
         epPanel.innerHTML = html;
