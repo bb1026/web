@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FoFo 播放增强（上一集 / 下一集 / 播放历史 / 自动连播）
 // @namespace    doubao.fofo.enhance
-// @version      1.5.2
+// @version      1.5.3
 // @description  详情页增强：上一集、下一集、自动连播、片头片尾按秒跳广告、清晰度切换、线路切换、选集面板、小窗播放、倍速、播放进度记忆、播放历史（同一部剧只留最近一集，最多 30 条，可单条删除）；首页显示"继续观看"卡片。只读页面已有的 urlList / play() / hls，不改动任何接口
 // @match        *://*/*
 // @updateURL    https://0515364.xyz/scripts/fofo-enhance.user.js
@@ -101,7 +101,7 @@
                 state.line = p.line;
                 state.idx = p.idx;
                 state.sid = String(sid);
-                if (video) { video.__fofoSkipDone = false; video.__fofoEndDone = false; }
+                if (video) { video.__fofoSkipDone = false; video.__fofoEndDone = false; video.__fofoMuted = false; }
                 render();
                 pushHistory();
                 saveLast(sid, p.line, p.idx);
@@ -153,6 +153,8 @@
         video.addEventListener('timeupdate', function () {
             if (!video.duration) return;
             if (state.skipEnd > 0 && !video.__fofoEndDone &&
+                isFinite(video.duration) && video.duration > 180 &&
+                video.currentTime > 30 && state.skipEnd < video.duration * 0.5 &&
                 video.duration - video.currentTime <= state.skipEnd) {
                 video.__fofoEndDone = true;
                 if (state.autoNext) { go(1); }
@@ -176,41 +178,29 @@
     document.addEventListener('touchstart', markUserAct, true);
 
     var seekWatch = null;
-    /* 跳到指定位置并守护几秒：被播放器回退就再跳一次，莫名暂停就再播一次 */
+    var lastAutoPlay = 0;
+    /* 只跳一次，2 秒后仍停在开头才补第二次；全程不碰 play，交给下面的 keepPlaying */
     function skipTo(dest) {
         if (!video) return;
-        if (seekWatch) { clearInterval(seekWatch); seekWatch = null; }
-        var attempts = 0;
-        function seekOnce() {
-            attempts++;
-            try { video.currentTime = dest; } catch (e) {}
-            try { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
-            var tick = 0;
-            seekWatch = setInterval(function () {
-                tick++;
-                if (!video || tick > 15) { clearInterval(seekWatch); seekWatch = null; return; }
-                if (Date.now() - lastUserAct < 3000) { clearInterval(seekWatch); seekWatch = null; return; }
-                if (!video.seeking && video.currentTime < dest - 8) {
-                    clearInterval(seekWatch); seekWatch = null;
-                    if (attempts < 3) seekOnce();
-                    return;
-                }
-                if (video.paused && video.currentTime > dest - 8) {
-                    try { var pr2 = video.play(); if (pr2 && pr2.catch) pr2.catch(function () {}); } catch (e) {}
-                }
-            }, 400);
-        }
-        seekOnce();
+        if (seekWatch) { clearTimeout(seekWatch); seekWatch = null; }
+        try { video.currentTime = dest; } catch (e) {}
+        seekWatch = setTimeout(function () {
+            seekWatch = null;
+            if (!video || video.seeking) return;
+            if (Date.now() - lastUserAct < 3000) return;
+            if (video.currentTime < dest - 15) { try { video.currentTime = dest; } catch (e) {} }
+        }, 2000);
     }
 
     function applyStartSkip() {
         if (!video || video.__fofoSkipDone || !video.duration) return;
+        if (!isFinite(video.duration) || video.duration <= 60) { video.__fofoSkipDone = true; return; }
         var want = state.skipStart;
         var fromPos = false;
         var pos = readJSON(PKEY, {})[state.sid];
         if (pos && pos > (want || 0) + 3 && pos < video.duration - 30) { want = pos; fromPos = true; }
+        /* 目标位置必须落在正片区间，别贴着头尾乱跳 */
         if (!(want > 0 && want < video.duration - 5)) { video.__fofoSkipDone = true; return; }
-        /* 等播放器真把流接上再跳；太早 seek 会被丢弃，画面卡在 0 秒且暂停 */
         if (video.readyState < 2 && video.currentTime === 0) {
             if (!video.__fofoSkipWait) {
                 video.__fofoSkipWait = true;
@@ -230,33 +220,37 @@
     }
 
     var playWatch = null;
-    /* 程序触发的起播：被浏览器拦、被播放器暂停，就反复补 play；用户手动操作过就让位 */
+    /* 只在"我们刚刚发起起播"时补一两次：一播起来就彻底收手，绝不到处抢 play */
     function keepPlaying(ms) {
         if (!video) return;
-        var t0 = Date.now();
+        lastAutoPlay = Date.now();
         if (playWatch) { clearInterval(playWatch); playWatch = null; }
+        var waited = 0;
+        var limit = ms || 8000;
+        var tries = 0;
         playWatch = setInterval(function () {
-            if (!video || Date.now() - t0 > (ms || 10000)) { clearInterval(playWatch); playWatch = null; return; }
-            if (Date.now() - lastUserAct < 2000) { clearInterval(playWatch); playWatch = null; return; }
-            if (!video.paused) return;
+            waited += 800;
+            if (!video || waited > limit) { clearInterval(playWatch); playWatch = null; return; }
+            if (Date.now() - lastUserAct < 2500) { clearInterval(playWatch); playWatch = null; return; }
+            if (!video.paused) { clearInterval(playWatch); playWatch = null; return; }
             if (video.readyState < 2) return;
+            if (tries >= 2) { clearInterval(playWatch); playWatch = null; return; }
+            tries++;
             try {
                 var pr = video.play();
                 if (pr && pr.catch) pr.catch(function () {
-                    /* 带声音的自动播放被浏览器拦了，就先静音起播再恢复声音 */
+                    if (video.__fofoMuted) return;
+                    video.__fofoMuted = true;
                     try {
                         video.muted = true;
                         var p2 = video.play();
                         if (p2 && p2.catch) p2.catch(function () {});
                         setTimeout(function () { try { video.muted = false; } catch (e) {} }, 900);
-                        if (!video.__fofoMuteToast) {
-                            video.__fofoMuteToast = true;
-                            toast('浏览器拦了带声音的自动播放，已静音起播，点一下音量可恢复');
-                        }
+                        toast('浏览器拦了带声音的自动播放，已静音起播，点一下音量可恢复');
                     } catch (e) {}
                 });
             } catch (e) {}
-        }, 500);
+        }, 800);
     }
 
     function applyRate() {
