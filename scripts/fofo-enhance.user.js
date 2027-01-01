@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FoFo 播放增强（上一集 / 下一集 / 播放历史 / 自动连播）
 // @namespace    doubao.fofo.enhance
-// @version      1.5.3
+// @version      1.5.4
 // @description  详情页增强：上一集、下一集、自动连播、片头片尾按秒跳广告、清晰度切换、线路切换、选集面板、小窗播放、倍速、播放进度记忆、播放历史（同一部剧只留最近一集，最多 30 条，可单条删除）；首页显示"继续观看"卡片。只读页面已有的 urlList / play() / hls，不改动任何接口
 // @match        *://*/*
 // @updateURL    https://0515364.xyz/scripts/fofo-enhance.user.js
@@ -172,7 +172,16 @@
     }
 
     var lastUserAct = 0;
-    function markUserAct() { lastUserAct = Date.now(); userActed = true; }
+    var pendingUnmute = false;
+    function markUserAct() {
+        lastUserAct = Date.now();
+        userActed = true;
+        if (pendingUnmute && video) {
+            pendingUnmute = false;
+            try { video.muted = false; } catch (e) {}
+            toast('声音已恢复');
+        }
+    }
     document.addEventListener('mousedown', markUserAct, true);
     document.addEventListener('keydown', markUserAct, true);
     document.addEventListener('touchstart', markUserAct, true);
@@ -245,8 +254,8 @@
                         video.muted = true;
                         var p2 = video.play();
                         if (p2 && p2.catch) p2.catch(function () {});
-                        setTimeout(function () { try { video.muted = false; } catch (e) {} }, 900);
-                        toast('浏览器拦了带声音的自动播放，已静音起播，点一下音量可恢复');
+                        pendingUnmute = true;
+                        toast('已静音自动播放，点一下页面任意处即可恢复声音');
                     } catch (e) {}
                 });
             } catch (e) {}
