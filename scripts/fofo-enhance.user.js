@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FoFo 播放增强（上一集 / 下一集 / 播放历史 / 自动连播）
 // @namespace    doubao.fofo.enhance
-// @version      1.5.1
+// @version      1.5.2
 // @description  详情页增强：上一集、下一集、自动连播、片头片尾按秒跳广告、清晰度切换、线路切换、选集面板、小窗播放、倍速、播放进度记忆、播放历史（同一部剧只留最近一集，最多 30 条，可单条删除）；首页显示"继续观看"卡片。只读页面已有的 urlList / play() / hls，不改动任何接口
 // @match        *://*/*
 // @updateURL    https://0515364.xyz/scripts/fofo-enhance.user.js
@@ -109,6 +109,7 @@
             }
             var r = rawPlay.apply(this, arguments);
             setTimeout(function () { refreshQuality(); applyRate(); }, 1200);
+            setTimeout(function () { keepPlaying(12000); }, 900);
             return r;
         };
         wrapped = true;
@@ -228,6 +229,36 @@
         if (!fromPos && state.skipStart > 0) toast('已跳过片头 ' + state.skipStart + ' 秒');
     }
 
+    var playWatch = null;
+    /* 程序触发的起播：被浏览器拦、被播放器暂停，就反复补 play；用户手动操作过就让位 */
+    function keepPlaying(ms) {
+        if (!video) return;
+        var t0 = Date.now();
+        if (playWatch) { clearInterval(playWatch); playWatch = null; }
+        playWatch = setInterval(function () {
+            if (!video || Date.now() - t0 > (ms || 10000)) { clearInterval(playWatch); playWatch = null; return; }
+            if (Date.now() - lastUserAct < 2000) { clearInterval(playWatch); playWatch = null; return; }
+            if (!video.paused) return;
+            if (video.readyState < 2) return;
+            try {
+                var pr = video.play();
+                if (pr && pr.catch) pr.catch(function () {
+                    /* 带声音的自动播放被浏览器拦了，就先静音起播再恢复声音 */
+                    try {
+                        video.muted = true;
+                        var p2 = video.play();
+                        if (p2 && p2.catch) p2.catch(function () {});
+                        setTimeout(function () { try { video.muted = false; } catch (e) {} }, 900);
+                        if (!video.__fofoMuteToast) {
+                            video.__fofoMuteToast = true;
+                            toast('浏览器拦了带声音的自动播放，已静音起播，点一下音量可恢复');
+                        }
+                    } catch (e) {}
+                });
+            } catch (e) {}
+        }, 500);
+    }
+
     function applyRate() {
         if (video && state.rate) { try { video.playbackRate = state.rate; } catch (e) {} }
     }
@@ -323,7 +354,7 @@
     }
 
     function jump(rec) {
-        if (rec.id === location.pathname && locate(rec.sid)) { window.play(rec.sid); return; }
+        if (rec.id === location.pathname && locate(rec.sid)) { window.play(rec.sid); keepPlaying(12000); return; }
         sessionStorage.setItem(RKEY, JSON.stringify({ id: rec.id, sid: rec.sid }));
         location.href = rec.url;
     }
@@ -357,9 +388,17 @@
         sessionStorage.removeItem(RKEY);
         try {
             var r = JSON.parse(raw);
-            if (r.id === location.pathname && locate(r.sid)) {
-                setTimeout(function () { window.play(r.sid); }, 300);
-            }
+            if (r.id !== location.pathname || !locate(r.sid)) return;
+            var tries = 0;
+            var iv = setInterval(function () {
+                tries++;
+                var ready = !!window.hls || (video && video.readyState >= 1);
+                if (!ready && tries <= 12) return;
+                clearInterval(iv);
+                if (String(state.sid) === String(r.sid)) { keepPlaying(12000); return; }
+                window.play(r.sid);
+                toast('继续上次那一集');
+            }, 250);
         } catch (e) {}
     }
 
